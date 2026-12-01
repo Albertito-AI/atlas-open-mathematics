@@ -17,7 +17,7 @@ A five-minute Target Forge challenge from Albert Tan Sin Hon’s Atlas Maths Arc
 
 [Play the fixed hand on Albert’s website](https://alberttansinhon.com/math-arcade/#match/forge/1/4157623561) · [Play on GitHub Pages](https://albertito-ai.github.io/Albertito-AI/math-arcade/#match/forge/1/4157623561)
 
-You have **2, 6, 9 and 8**. Combine two tiles at a time. Use all four once to make 48. For the tie-break, look only at the first two results. For a whole number count its size, ignoring its sign. For a fraction in lowest terms count the larger of the numerator’s size and the denominator. Your **working peak** is the larger score from those two steps. Try to get it down to six. On paper, cross out used tiles and write each result as a new tile.
+You have **2, 6, 9 and 8**. Combine two tiles at a time. Use all four once to make 48. For the tie-break, look only at the first two results. Write each result as a fraction in lowest terms (a whole number has denominator 1). Count the larger of the numerator’s size, ignoring its sign, and the denominator. Your **working peak** is the larger score from those two steps. Try to get it down to six. On paper, cross out used tiles and write each result as a new tile.
 
 <details>
 <summary>Hint: leave the 8 for last</summary>
