@@ -43,3 +43,7 @@ exists and depends nontrivially on $\lambda$. Identify the limiting function or 
 **First decisive test.** In genus one each graph contributes the empty subset and three nonempty even subsets. Record their lengths for all pairings at successive $k$. Derive their scaling from a pruned one-face graph before exchanging the limit with the sum over genera. Lengths of order $\sqrt{k}$ would single out $\alpha=1/3$ since $u^\ell$ then has a nontrivial limit. That exponent is a candidate to test.
 
 Aharony and colleagues §1.2 explain topological large-$N$ counting in gauge theory. The polygon model follows Harer and Zagier. The Gaussian ensemble here fixes all details of the test without a strong-coupling assumption. [Sources and pinpoints](sources.md#topology-causal-order-and-replicas)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r07` reproduces this investigation from the repository root. [Read the calculations](experiments/networks.md) · [Compare all ten experiments](experiments/README.md)

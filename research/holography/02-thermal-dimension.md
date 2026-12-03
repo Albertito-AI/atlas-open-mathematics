@@ -47,3 +47,7 @@ For three circles, take offsets $a(-7,0,7)$ and $a(-5,-3,8)$ about the same $s$.
 **First decisive test.** Seek a matching lower bound for three circles when $\rho$ and $\delta$ are comparable. It must account for how weak the third derivative becomes when the observation band misses the radii.
 
 The motivation is the compact factor in Maldacena's near-horizon geometry. The observable here is classical diffusion. Its normalisation and the exact self-dual time follow from the theta transformation. [Sources and pinpoints](sources.md#compact-geometry-and-boundary-response)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r02` reproduces this investigation from the repository root. [Read the calculations](experiments/geometry.md) · [Compare all ten experiments](experiments/README.md)

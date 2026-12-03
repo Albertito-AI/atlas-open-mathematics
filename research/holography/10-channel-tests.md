@@ -56,3 +56,7 @@ Process fidelity multiplies across the blocks. Hofmann's two-basis bound and $1-
 **First decisive test.** At depth two, disjoint gates within one layer can overlap gates of the next. Establish a replacement for the product estimate or construct a family with two-basis defect $o(1/n)$. This is where the depth-one argument loses its essential hypothesis.
 
 Shapoval and colleagues' implemented protocol motivates the distinction between a bit and a qubit. Hofmann bounds process fidelity from two complementary bases. Neither result asserts the depth-dependent diamond-distance bound posed here. [Sources and pinpoints](sources.md#channel-certification)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r10` reproduces this investigation from the repository root. [Read the calculations](experiments/information.md) · [Compare all ten experiments](experiments/README.md) · [Play the associated case](https://albertito-ai.github.io/Albertito-AI/math-arcade/boundary-detective/?case=circuits&seed=7)

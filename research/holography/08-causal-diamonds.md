@@ -45,3 +45,7 @@ To see the coefficient, write $D$ for the torus diameter and $v$ for its volume.
 **First decisive test.** Compare rectangular two-tori with the same mean distance after rescaling. Follow $P_3$ through the first spatial wrap. Three comparable events share a middle event, so pair probabilities cannot simply be multiplied. A pair of nonisometric tori with identical full curves would defeat reconstruction. Matching only the leading large-$T$ coefficient would show the limits of that coefficient.
 
 Maldacena's quantum-gravity lecture motivates the restriction to an observer's accessible region. Roy, Sinha and Surya derive chain-abundance observables for causal diamonds. [Sources and pinpoints](sources.md#topology-causal-order-and-replicas)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r08` reproduces this investigation from the repository root. [Read the calculations](experiments/information.md) · [Compare all ten experiments](experiments/README.md)

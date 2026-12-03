@@ -57,3 +57,7 @@ This family supplies an upper bound on the weakest detectable signal for large $
 **First decisive test.** For $n=3,p=2$ allow the middle eigenspaces to rotate while the deepest layer changes. Use the exact rational recurrence on the whole band to bound the best attainable cancellation. Agreement at a few sample frequencies alone cannot establish a bound in the uniform norm.
 
 The radial coordinate in Maldacena's lecture motivates the layer model. The established inverse-spectral comparison is block Jacobi coefficient stripping. [Sources and pinpoints](sources.md#compact-geometry-and-boundary-response)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r03` reproduces this investigation from the repository root. [Read the calculations](experiments/geometry.md) · [Compare all ten experiments](experiments/README.md) · [Play the associated case](https://albertito-ai.github.io/Albertito-AI/math-arcade/boundary-detective/?case=springs&seed=7)

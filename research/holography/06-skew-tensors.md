@@ -42,3 +42,7 @@ At three copies the same rule gives a leading $24\times24$ determinant of $96\bm
 **First decisive test.** Build a rank-preserving extension from $n$ to $n+2$. Simply tensoring with $K_3$ turns a one-dimensional kernel into a nine-dimensional one. A successful induction must remove eight kernel directions while preserving the last one. One can start by compressing an allowed perturbation to that nine-dimensional kernel and testing whether its skew form has rank eight. The size of the smallest nonzero singular value after normalisation would then have to be controlled uniformly in $n$.
 
 The tensor-network analogy comes from Maldacena's 2014 lecture. The two-copy theorem and the matrix-space formulation have explicit prior art. Priority for the five-copy witness and the proposed extensions has not been assessed. [Sources and pinpoints](sources.md#entanglement-reconstruction-and-tensor-rank)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r06` reproduces this investigation from the repository root. [Read the calculations](experiments/README.md#a-nine-copy-rank-certificate) · [Compare all ten experiments](experiments/README.md)
