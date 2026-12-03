@@ -1,0 +1,82 @@
+{
+  "source_commit": "d65c9e52c068badedfab6802a207a3ca9633af0a",
+  "run": "https://github.com/Albertito-AI/atlas-open-mathematics/actions/runs/47043968006",
+  "seventh_power_modular_checks": [
+    {
+      "copies": 5,
+      "dimension": 243,
+      "minor": 242,
+      "residues": [
+        {
+          "prime": 101,
+          "pfaffian": 8,
+          "determinant": 64
+        },
+        {
+          "prime": 103,
+          "pfaffian": 69,
+          "determinant": 23
+        }
+      ]
+    },
+    {
+      "copies": 7,
+      "dimension": 2187,
+      "minor": 2186,
+      "residues": [
+        {
+          "prime": 101,
+          "pfaffian": 45,
+          "determinant": 5
+        },
+        {
+          "prime": 103,
+          "pfaffian": 18,
+          "determinant": 15
+        }
+      ]
+    }
+  ],
+  "cubic_binary_leading_minor": {
+    "copies": 9,
+    "dimension": 19683,
+    "minor": 19682,
+    "nonzero_entries": 5020644,
+    "rank": 19682,
+    "determinant_mod_2": 1
+  },
+  "genus_one_holdout": {
+    "enumerated": [
+      60060,
+      40040,
+      56056,
+      45864,
+      25480,
+      9800,
+      2520,
+      392,
+      28
+    ],
+    "genus_counts": {
+      "0": 1430,
+      "1": 60060,
+      "2": 570570,
+      "3": 1169740,
+      "4": 225225
+    },
+    "k": 8,
+    "matches": true,
+    "pairings": 2027025,
+    "predicted": [
+      60060,
+      40040,
+      56056,
+      45864,
+      25480,
+      9800,
+      2520,
+      392,
+      28
+    ]
+  }
+}

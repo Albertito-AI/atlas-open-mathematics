@@ -21,11 +21,17 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Replay all ten experiments and the seeded evolution
         run: |
-          python -m atlas_math boundary-lab all --large > "$RUNNER_TEMP/boundary.json"
+          python --version
+          c++ --version | head -n 1
+          node --version
+          /usr/bin/time -f 'full campaign elapsed=%e s, peak RSS=%M KiB' python -m atlas_math boundary-lab all --large > "$RUNNER_TEMP/boundary.json"
           python - <<'PY'
           import json, os
           from pathlib import Path
           data = json.loads((Path(os.environ["RUNNER_TEMP"]) / "boundary.json").read_text())
+          retained = json.loads(Path("research/holography/experiments/results.json").read_text())
+          if data != retained:
+              raise ValueError("Campaign output differs from the retained results; inspect the data before updating them")
           print("ATLAS_DESIGN", data["design"])
           for key, case in data["results"].items():
               line = json.dumps(case, separators=(",", ":"), sort_keys=True)
@@ -44,7 +50,11 @@ jobs:
           python - <<'PY'
           import json
           from atlas_math.boundary_lab.networks import r07_holdout
-          print("ATLAS_HOLDOUT", json.dumps(r07_holdout(), sort_keys=True))
+          from pathlib import Path
+          holdout = r07_holdout()
+          frozen = json.loads(Path("research/holography/experiments/certificates.json").read_text())
+          assert json.loads(json.dumps(holdout)) == frozen["genus_one_holdout"]
+          print("ATLAS_HOLDOUT", json.dumps(holdout, sort_keys=True))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
