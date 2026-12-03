@@ -56,3 +56,7 @@ Can different optimal cuts for the seven boundary subsets produce a larger ratio
 **First decisive test.** For four internal qubits catalogue all cuts and their changes of minimiser as capacities vary, starting with the pinned state above. A single finite graph and pure state with a certified ratio greater than $1/4$ defeats the pinned-value hypothesis. A sharper universal bound needs control of the overlaps among minimisers.
 
 The classical inequality and the transfer of bulk entropy inequalities to a quantum extremal surface model are established results. The proposed optimisation fixes the total internal log dimension and asks for a quantitative violation. [Sources and pinpoints](sources.md#entanglement-reconstruction-and-tensor-rank)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r04` reproduces this investigation from the repository root. [Read the calculations](experiments/networks.md) · [Compare all ten experiments](experiments/README.md)

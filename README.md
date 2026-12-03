@@ -1,5 +1,7 @@
 # Atlas Open Mathematics
 
+[Boundary Detective and the ten executable holography experiments](research/holography/experiments/README.md) connect the research problems to the Maths Arcade and the Agent School.
+
 **Investigate carefully. Preserve what is learned. Make it teachable.**
 
 Atlas Open Mathematics is a public research and learning project directed by Albert Tan. Its purpose is to help people and AI agents investigate mathematical questions, check their work, preserve useful lessons and make those lessons available to others.

@@ -62,3 +62,7 @@ There are also off-symmetry bounds. If $\kappa+(1-\kappa)e<1/2$, both coordinate
 **First decisive test.** At $e=1/4$, classify the intervening interval from $\kappa=1/3$ to $9/10$. A positive fixed point alone is insufficient. Determine which basin contains $(0,1)$.
 
 The three-qutrit threshold code is due to Cleve, Gottesman and Lo. Holographic code models motivate reconstruction from a subset of boundary shares. The correlated erasure law above specifies the new research task. [Sources and pinpoints](sources.md#entanglement-reconstruction-and-tensor-rank)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r05` reproduces this investigation from the repository root. [Read the calculations](experiments/networks.md) · [Compare all ten experiments](experiments/README.md) · [Play the associated case](https://albertito-ai.github.io/Albertito-AI/math-arcade/boundary-detective/?case=erasures&seed=7)

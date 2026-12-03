@@ -51,8 +51,16 @@ def main(argv=None) -> int:
     check.add_argument("--candidate", type=Path, required=True)
     applications = subparsers.add_parser("applications", help="replay exact synthetic application warm-ups; no learning or frontier claim")
     applications.add_argument("--output", type=Path, help="optional new or byte-identical report JSON file")
+    lab = subparsers.add_parser("boundary-lab", help="run the boundary-observables experiments and mutation controls")
+    lab.add_argument("experiment", nargs="?", default="all",
+                     choices=("all", "evolution", *(f"r{i:02d}" for i in range(1, 11))))
+    lab.add_argument("--large", action="store_true", help="also measure two nine-copy, 19,683-dimensional tensor variants")
     args = parser.parse_args(argv)
     try:
+        if args.command == "boundary-lab":
+            from .boundary_lab.runner import report
+            print(json.dumps(report(args.experiment, args.large), indent=2, sort_keys=True, allow_nan=False))
+            return 0
         if args.command == "applications":
             result = write_applications_report(args.output) if args.output else applications_report()
             print(json.dumps(result, sort_keys=True, indent=2))

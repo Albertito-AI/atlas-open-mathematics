@@ -1,5 +1,7 @@
 # What can a boundary observer know?
 
+[Run the ten experiments, compare mutations and play Boundary Detective](experiments/README.md).
+
 A boundary measurement can reveal a fifth compact dimension, miss the order of two material layers or transmit every classical symbol perfectly while erasing quantum coherence. Each outcome depends on what the observer may vary and what is held fixed. These ten proof challenges and ten research problems develop that question through geometry, probability, algebra and quantum information.
 
 Maldacena's treatment of bulk and boundary, compact internal spaces and restricted observers supplies the point of departure. Each challenge specifies a mathematical model in which the question can be answered. Each research problem changes a hypothesis, states the resulting equation and identifies a calculation, obstruction or counterexample that could decide it. [Primary texts and mathematical precedents](sources.md)

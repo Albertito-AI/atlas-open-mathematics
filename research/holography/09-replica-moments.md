@@ -43,3 +43,7 @@ For tolerances $|P_j(p)-P_j(q)|\le\eta_j$, a polynomial $Q=\sum a_j x^j$ adds at
 **First decisive test.** Partition the integers $0,\ldots,2^{k+1}-1$ by the parity of their binary digit sums. Their signed generating polynomial is $\prod_{r=0}^k(1-z^{2^r})$, which has a zero of order $k+1$ at one. Applying $(z\,d/dz)^j$ proves equality of the two sums of $j$th powers for each $j\le k$. Divide the entries in each class by their common positive sum to obtain two spectra of length $2^k$. Compute their entropy gap before taking tensor powers. Equal algebraic moments alone do not quantify that gap.
 
 The replica motivation comes from the Hawking-radiation literature. Polynomial approximation and moment matching in entropy estimation have a substantial prior literature with related statistical observation models. [Sources and pinpoints](sources.md#topology-causal-order-and-replicas)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r09` reproduces this investigation from the repository root. [Read the calculations](experiments/information.md) · [Compare all ten experiments](experiments/README.md) · [Play the associated case](https://albertito-ai.github.io/Albertito-AI/math-arcade/boundary-detective/?case=spectra&seed=7)

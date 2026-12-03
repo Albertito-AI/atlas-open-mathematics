@@ -45,3 +45,7 @@ $$
 **First decisive test.** In two dimensions use support $\pm e_1,\pm e_2,\pm(e_1+e_2)$. Translations remove two phases. Determine whether a cubic trace coefficient detects the real part of $\hat u(e_1)\hat u(e_2)\overline{\hat u(e_1+e_2)}$. Its imaginary sign is already identified by inversion. Translation symmetry allows this coefficient, but an explicit nonzero heat-kernel integral is needed before any reconstruction claim.
 
 The bulk motivation comes from Maldacena §2 and the mass/dimension dictionary in Aharony and colleagues §§2.2.2 and 3.3.1. Twisted inverse spectral problems have an existing literature, including Gordon and colleagues on connections and potentials over even-dimensional flat tori. Their unknown is different from the conformal metric varied here. [Sources and pinpoints](sources.md#compact-geometry-and-boundary-response)
+
+## Replay the experiment
+
+`python -m atlas_math boundary-lab r01` reproduces this investigation from the repository root. [Read the calculations](experiments/geometry.md) · [Compare all ten experiments](experiments/README.md)
