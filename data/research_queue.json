@@ -76,6 +76,126 @@
       "prior_work": "research/agent-attempts/0005/record.md",
       "next_step": "Audit and reuse the existing applications/challenge lab; freeze bounded and unbounded cases before attempting the result.",
       "novelty": "Known mathematics; no novelty claim"
+    },
+    {
+      "id": "Q0007",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Metric recovery from twisted heat traces",
+      "statement": "Determine which finite Fourier supports allow generic recovery, up to translation and inversion, of a conformal torus perturbation from its second and third twisted heat-trace variations.",
+      "prior_work": "research/holography/01-radial-spectrum.md#r01",
+      "next_step": "Compute the cubic response on the two-frequency triangle and test whether its phase coefficient vanishes.",
+      "acceptance": "Reconstruct under stated equivalences or exhibit inequivalent perturbations with identical data.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0008",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Resolution of compact radii on a finite time band",
+      "statement": "Find sharp resolution bounds for a collection of separated log radii from the excess heat dimension on a fixed finite band.",
+      "prior_work": "research/holography/02-thermal-dimension.md#r02",
+      "next_step": "Match the three-circle cubic collision bound or exhibit a more severe collision.",
+      "acceptance": "Bound the minimum profile distance from above and below, with explicit parameter and band dependence.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0009",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Noisy recovery of deeply buried matrix layers",
+      "statement": "Bound the weakest boundary-response signal of a terminal stiffness change when shallower positive-definite layers may be retuned.",
+      "prior_work": "research/holography/03-layered-response.md#r03",
+      "next_step": "Analyse three two-component layers and a rotation of the middle eigenspaces.",
+      "acceptance": "Certify the supremum error on the full specified frequency band or give a rigorous asymptotic bound.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0010",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Maximum monogamy violation per internal bit",
+      "statement": "Determine the sharp positive tripartite-information violation in area-plus-bulk-entropy graph cuts per unit of internal log dimension.",
+      "prior_work": "research/holography/04-entropy-cuts.md#r04",
+      "next_step": "Test whether four qubits and changes of minimising cut can exceed the pinned-state ratio 1/4.",
+      "acceptance": "Supply a certified example improving the lower bound or prove an improved upper bound for all admitted graphs and states.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0011",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Critical correlations in a recursive erasure code",
+      "statement": "Classify the zero-failure basin for a ternary threshold decoder with a two-state Markov environment at the leaves.",
+      "prior_work": "research/holography/05-erasure-tree.md#r05",
+      "next_step": "At marginal erasure 1/4, bound the critical persistence between the proved recovery and persistence regimes.",
+      "acceptance": "Show where the specified initial orbit converges or construct invariant regions with explicit bounds.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0012",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Odd tensor powers and stability of transmission",
+      "statement": "Determine whether the maximum skew-space rank is 3^n-1 for every odd n >= 5 and whether near-full-rank witnesses can be uniformly well-conditioned.",
+      "prior_work": "research/holography/06-skew-tensors.md#r06",
+      "next_step": "Test the compression of an allowed perturbation to the nine-dimensional kernel after appending two tensor factors.",
+      "acceptance": "Supply a general rank construction, a space-wide obstruction or a quantitative upper or lower singular-value bound.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0013",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "A two-block crossover at the spectral edge",
+      "statement": "Find the crossover exponent and limiting Catalan-normalised high moments of the two-colour Hermitian Gaussian ensemble as its two blocks decouple.",
+      "prior_work": "research/holography/07-large-n-topology.md#r07",
+      "next_step": "Analyse lengths of even edge sets on genus-one quotient graphs.",
+      "acceptance": "Prove a limit with its order of limits justified, or give a counterexample to the candidate scaling.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0014",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Recovering a torus from pair and triple order",
+      "statement": "Decide whether pair and triple total-order probabilities over all calibrated diamond durations determine a flat spatial torus up to isometry.",
+      "prior_work": "research/holography/08-causal-diamonds.md#r08",
+      "next_step": "Compare the first wrapping regime of two rectangular tori matched in mean distance.",
+      "acceptance": "Give a reconstruction theorem on a stated class or exhibit nonisometric tori with identical full curves.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0015",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "The number of replicas needed for entropy density",
+      "statement": "Bound the minimum number of integer power sums needed to certify entropy density in dimension D, with exact or noisy moments.",
+      "prior_work": "research/holography/09-replica-moments.md#r09",
+      "next_step": "Compute entropy gaps of explicit equal-moment finite spectra and compare with polynomial upper bounds.",
+      "acceptance": "State how the bound scales with dimension, tolerance and moment order in the specified observation model.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
+    },
+    {
+      "id": "Q0016",
+      "priority": 5,
+      "stage": "theoretical-research-question",
+      "status": "open",
+      "title": "Circuit depth and worst-case channel certification",
+      "statement": "Determine the minimum two-basis defect compatible with perfect single-use distinguishability from identity for nearest-neighbour circuits beyond depth one.",
+      "prior_work": "research/holography/10-channel-tests.md#r10",
+      "next_step": "For depth two replace the disjoint-block estimate or construct a defect smaller than order 1/n.",
+      "acceptance": "Prove a depth-dependent lower bound or supply a matching explicit family meeting the diamond-distance constraint.",
+      "novelty": "Research target with scoped baselines. Priority has not been assessed."
     }
   ]
 }

@@ -29,6 +29,8 @@ In [The Odd Parcel](research/olympiad/labs/odd-parcel.md), find a heavier parcel
 
 ## Mathematics at work, then harder questions
 
+What can a boundary measurement reveal about a hidden system? Recover a compact dimension from three radial exponents, build a full-rank map from singular layers, or find a quantum channel that passes every classical basis test. The collection pairs ten proof challenges with ten equation-led research problems, worked derivations and reproducible checks. [Explore the Maldacena-inspired mathematics collection](research/holography/README.md)
+
 The [application guide](docs/APPLICATIONS.md) connects the project's existing
 integer-solvability, constructive-certificate and evaluation work to whole-unit
 planning, inconsistent totals and the assessment of a proposed teaching method.
