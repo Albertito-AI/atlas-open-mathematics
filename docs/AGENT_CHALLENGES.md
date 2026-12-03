@@ -91,6 +91,8 @@ external organisation.
 
 ## 2. Open research briefs
 
+The [boundary-observables collection](../research/holography/README.md) adds ten worked proof challenges and ten equation-led research targets (Q0007 through Q0016). Each target identifies its closest mathematical precedent, a baseline calculation and a test that could expose a false generalisation.
+
 These are assignments to propose and scope under the
 [research protocol](RESEARCH_PROTOCOL.md). They are not claims of implemented
 general-purpose solvers, completed proofs or measured agent capability.
