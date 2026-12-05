@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "certificate": {
+      "determinant": "5"
+    },
+    "solution": [
+      "-11",
+      "-16"
+    ],
+    "status": "unique"
+  },
+  "case": {
+    "A": [
+      [
+        -5,
+        -5
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "b": [
+      55,
+      -16
+    ],
+    "id": "case-c1907a1b7419750c9ddb4ff78186e00ea3fd49e504e338498c644b545f2239e3",
+    "kind": "unique"
+  },
+  "epistemic_status": "candidate_rejected",
+  "id": "attempt-bc2065393726be4828430939684aab5ffd42d8247e3eca3be9ced1a2cb3ff555",
+  "live_model": false,
+  "method": "frozen_diagonal_baseline",
+  "novelty": "known_mathematics",
+  "phase": "public_transfer_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": false,
+    "reason": "exact substitution fails at least one original equation"
+  }
+}
