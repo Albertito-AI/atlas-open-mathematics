@@ -47,3 +47,11 @@ JS
 In a browser check at 390 pixels wide, each of the three Nim strengths completed from seed 7 in both the Pages build and the standalone HTML file with external HTTP requests blocked. The same turns produced the same outcomes across the two formats. A full Medium Reversi game from seed 7 also reached a terminal count of Black 23 and White 41 when the human took the first legal square in row order on each turn. These are specific replay results.
 
 These examples and the software checks establish features of the rules and the implemented opponents. They do not measure learner improvement or calibrate the labels against human playing strength. To investigate teaching outcomes, retain the opening and level, the player's prediction, the rival's reply and performance on a new position. The [version 1.1 teaching pack](https://doi.org/10.5281/zenodo.24618393) preserves the six opponent modes in its offline arcade. The [version 1.0 teaching pack](https://doi.org/10.5281/zenodo.24617751) preserves the earlier edition. [Classroom guide and player sheets](teaching/README.md) · [Research library](../research/arcade/README.md)
+
+## Why does Hard keep taking one counter?
+
+In the [8 December 2026 match](https://alberttansinhon.com/math-arcade/#match/nim/2/2320652607), the last two occupied heaps reached eight counters each. Atlas took one from D. What would you do if it took five instead?
+
+Take five from E. Both heaps now hold three. Any removal from one of two equal heaps breaks the equality, and matching that removal restores it. Even if Atlas takes all eight, the other eight are yours to take. The player who mirrors takes the last counter.
+
+Hard chooses the first occupied heap and takes one when the nim-sum is zero and a move exists. That explains the repeated replies. The proof permits every removal in this position. The [recorded moves and reproducible comparison](ARCADE_PLAYTEST_2026-12-08.md) show how a different choice can change the length of play while preserving the winner under this strategy.
