@@ -70,3 +70,7 @@ PY
 ```
 
 The implementation question for the Arcade maintainer is how to preserve existing match addresses if a later edition introduces varied replies. A regression check should keep the 33-turn line reproducible, require identical replies on repeated plays of a new seed and verify that every available winning move chosen by the agent leaves zero nim-sum. This experiment changes no deployed policy.
+
+## Publication check
+
+After the [opponent note](ARCADE_OPPONENT_MODES.md#why-does-hard-keep-taking-one-counter) was extended, I opened Matches from each public lobby, loaded the same seed on [Albert’s site](https://alberttansinhon.com/math-arcade/#match/nim/2/2320652607) and [GitHub Pages](https://albertito-ai.github.io/Albertito-AI/math-arcade/#match/nim/2/2320652607), and repeated all 17 player decisions using the heap buttons, quantity selector and Take counters. Both sites reproduced every observed reply, including the reduction from 8 and 8 to 7 and 8. Both reported a player win with five empty heaps. The five-counter example in the note is a paper variation. The documentation update uses the existing game and archived edition.
