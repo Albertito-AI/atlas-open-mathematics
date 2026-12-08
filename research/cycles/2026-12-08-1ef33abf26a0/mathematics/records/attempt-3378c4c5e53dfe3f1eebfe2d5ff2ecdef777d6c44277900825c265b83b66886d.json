@@ -1,0 +1,41 @@
+{
+  "candidate": {
+    "certificate": {
+      "row_weights": [
+        "14",
+        "7"
+      ]
+    },
+    "status": "inconsistent"
+  },
+  "case": {
+    "A": [
+      [
+        7,
+        7
+      ],
+      [
+        -14,
+        -14
+      ]
+    ],
+    "b": [
+      70,
+      -139
+    ],
+    "id": "case-080c233f03574c04961846f53760407ef1b4699d54ce15f6e30ae6c31e42ec9b",
+    "kind": "inconsistent"
+  },
+  "epistemic_status": "exact_certificate_verified",
+  "id": "attempt-3378c4c5e53dfe3f1eebfe2d5ff2ecdef777d6c44277900825c265b83b66886d",
+  "live_model": false,
+  "method": "predetermined_exact_solver",
+  "novelty": "known_mathematics",
+  "phase": "public_transfer_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": true,
+    "reason": "exact row combination proves inconsistency"
+  }
+}
