@@ -1,0 +1,45 @@
+{
+  "candidate": {
+    "certificate": {
+      "null_vector": [
+        "-1",
+        "-6"
+      ]
+    },
+    "solution": [
+      "47/6",
+      "0"
+    ],
+    "status": "underdetermined"
+  },
+  "case": {
+    "A": [
+      [
+        -6,
+        1
+      ],
+      [
+        -6,
+        1
+      ]
+    ],
+    "b": [
+      -47,
+      -47
+    ],
+    "id": "case-e35db74b4ec12b03c8608cf5afc9d68e75df089c72dd547dcdb85b54a68c9303",
+    "kind": "underdetermined"
+  },
+  "epistemic_status": "exact_certificate_verified",
+  "id": "attempt-31a988354e1cc1afab8df32978be855d3328867156b233492083d0987bbcee12",
+  "live_model": false,
+  "method": "predetermined_exact_solver",
+  "novelty": "known_mathematics",
+  "phase": "public_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": true,
+    "reason": "exact particular solution and nonzero null vector prove nonuniqueness"
+  }
+}
