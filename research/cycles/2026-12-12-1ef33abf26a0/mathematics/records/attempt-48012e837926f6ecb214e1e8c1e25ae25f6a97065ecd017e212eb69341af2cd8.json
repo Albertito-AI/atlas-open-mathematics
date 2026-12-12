@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "certificate": {
+      "determinant": "0"
+    },
+    "solution": [
+      "-25",
+      "25/3"
+    ],
+    "status": "unique"
+  },
+  "case": {
+    "A": [
+      [
+        -3,
+        9
+      ],
+      [
+        -24,
+        72
+      ]
+    ],
+    "b": [
+      75,
+      600
+    ],
+    "id": "case-c267f06e0ffb1a9a34e3fe5990c78a0baa03395467d681853a0c242f33cbc549",
+    "kind": "underdetermined"
+  },
+  "epistemic_status": "candidate_rejected",
+  "id": "attempt-48012e837926f6ecb214e1e8c1e25ae25f6a97065ecd017e212eb69341af2cd8",
+  "live_model": false,
+  "method": "frozen_diagonal_baseline",
+  "novelty": "known_mathematics",
+  "phase": "public_transfer_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": false,
+    "reason": "exact substitution fails at least one original equation"
+  }
+}
