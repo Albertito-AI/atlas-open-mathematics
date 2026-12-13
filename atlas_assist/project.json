@@ -1,0 +1,11 @@
+{
+  "project": "atlas-open-mathematics",
+  "sources": [
+    "README.md",
+    "docs/RESEARCH_PROTOCOL.md",
+    "docs/VERIFICATION.md",
+    "docs/JOURNAL_HANDOFF.md",
+    "docs/CHALLENGE_PROTOCOL.md"
+  ],
+  "sample_query": "integer challenge"
+}
