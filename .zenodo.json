@@ -1,6 +1,6 @@
 {
-  "title": "Atlas Open Mathematics",
-  "description": "Open mathematical research, verified learning and public teaching. Reproducible agent workflows with Atlas Opsbook and a reviewed publication route to The Human Question. This deposit preserves a dated source snapshot of the implementation and documentation, with the limitations stated in the repository.",
+  "title": "Atlas Open Mathematics with Tan Rank Lab",
+  "description": "Software for bounded conjecture searches, exact rank certificates, counterexamples and replayable research receipts. Includes a preliminary note on alternating matrix spaces and an invitation to check the mixed-size argument. Albert Tan Sin Hon directs the project. OpenAI Codex assisted with the mathematics, software and exposition. This is a software archive. The general proof and priority remain open to independent assessment.",
   "creators": [
     {
       "name": "Tan, Sin Hon Albert",
@@ -9,12 +9,20 @@
   ],
   "upload_type": "software",
   "access_right": "open",
-  "license": "MIT",
-  "notes": "MIT applies to original code; original educational prose and diagrams are CC BY 4.0. Vendored files retain their notices. This deposit does not claim solutions to the Millennium Prize Problems or independent peer review. Archival publication does not establish peer review, independent validation or production readiness.",
+  "license": "other-closed",
+  "notes": "Mixed rights. Albert Tan Sin Hon reserves rights in the new Tan Rank Lab materials to the extent protected. See research/rank_lab/RIGHTS.md for research verification permission. Other original repository code remains MIT and prior educational content CC BY 4.0. Third-party notices and earlier licences remain in force. The deposit does not certify peer review, priority or exclusive rights in mathematics.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/Albertito-AI/atlas-open-mathematics",
       "relation": "isSupplementTo"
     }
+  ],
+  "keywords": [
+    "linear algebra",
+    "alternating matrices",
+    "maximum matrix rank",
+    "reproducible research",
+    "conjecture generation",
+    "mathematics education"
   ]
 }

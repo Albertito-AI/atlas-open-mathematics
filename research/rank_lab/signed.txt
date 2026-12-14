@@ -1,0 +1,7 @@
+27 terms, negate (), determinant 1
+26 terms, negate (), determinant 9
+26 terms, negate (16,), determinant 1
+25 terms, negate (108,), determinant 256
+24 terms, negate (80,), determinant 1
+21 terms, negate (), determinant 25
+21 terms, negate (16,), determinant 1

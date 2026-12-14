@@ -20,6 +20,10 @@ For longer written arguments, the [Olympiad proof edition](../olympiad/README.md
 
 The [public playtest record](../../docs/ARCADE_PLAYTEST_2026-11-28.md) describes the moves tried on the website, the feedback shown and the changes prompted by play.
 
+## Rank Rescue
+
+[Find a high-rank combination](https://alberttansinhon.com/math-arcade/rank/) and investigate why the last board has an exceptional maximum. [Check the five-term calculation](../rank_lab/five.md) or [take the Olympiad route](../olympiad/labs/rank.md). This extra investigation leaves the archived game snapshots intact.
+
 ## Reproduce the results
 
 Run these commands from the repository root with Python 3.10 or later and Node.js. The checks use only the standard libraries and run offline. This edition was checked with Python 3.12.14 and Node.js 24.22.3.

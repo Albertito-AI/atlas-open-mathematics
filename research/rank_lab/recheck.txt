@@ -1,0 +1,46 @@
+Four distinct tiles, all 17,550 supports
+Covered rows, maximum matching, number of supports
+16 12 324
+16 16 81
+18 12 405
+18 16 324
+18 18 324
+20 14 1836
+20 16 2106
+21 14 1134
+21 16 2592
+21 18 1944
+22 16 972
+22 18 2268
+22 20 162
+23 14 54
+23 18 1296
+23 21 648
+23 22 648
+23 23 216
+24 20 216
+5 terms [0, 7, 13, 15, 20]
+Deleted [6, 16, 17]. Principal determinant 1.
+27 terms [0, 16, 24, 49, 55, 66, 80, 83, 88, 92, 108, 114, 126, 129, 135, 147, 151, 155, 166, 182, 184, 204, 205, 206, 218, 224, 228]
+Deleted [242]. Principal determinant 1.
+26 terms [0, 16, 24, 49, 55, 66, 80, 83, 92, 108, 114, 126, 129, 135, 147, 151, 155, 166, 182, 184, 204, 205, 206, 218, 224, 228]
+Deleted [242]. Principal determinant 9.
+26 terms. Omit (88,), add None, proposal None.
+Delete row and column 242. All positive gives 9.
+Negate only tile 16. Determinant 1.
+25 terms. Omit (0, 66), add 3, proposal 871.
+Delete row and column 239. All positive gives 25.
+Negate only tile 55. Determinant 1.
+24 terms. Omit (24, 108), add 0, proposal 6323.
+Delete row and column 242. All positive gives 49.
+Negate only tile 80. Determinant 1.
+23 terms. Omit (83, 206), add 47, proposal 21726.
+Delete row and column 242. All positive gives 1849.
+Negate only tile 55. Determinant 1.
+22 terms. Omit (92, 126), add 119, proposal 18371.
+Delete row and column 242. All positive gives 225.
+Negate only tile 55. Determinant 1.
+21 terms. Omit (135, 218), add 154, proposal 26441.
+Delete row and column 242. All positive gives 25.
+Negate only tile 16. Determinant 1.
+Final support [0, 3, 16, 47, 49, 55, 80, 114, 119, 129, 147, 151, 154, 155, 166, 182, 184, 204, 205, 224, 228]

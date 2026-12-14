@@ -1,0 +1,29 @@
+{
+  "project": "Tan Rank Lab",
+  "version": "1.0.0",
+  "director_and_publisher": "Albert Tan Sin Hon",
+  "orcid": "https://orcid.org/0009-0001-8996-7933",
+  "role_disclosure": "OpenAI Codex assisted with the arguments, construction, software, internal checks and exposition.",
+  "site": "https://alberttansinhon.com/tan-rank-lab/",
+  "manual": "https://alberttansinhon.com/tan-rank-lab/manual/",
+  "challenge": "https://github.com/Albertito-AI/atlas-open-mathematics/issues/31",
+  "base": "https://github.com/Albertito-AI/atlas-open-mathematics/blob/main/research/rank_lab/",
+  "rights": "RIGHTS.md",
+  "protocol": "REVIEW.md",
+  "priority": "unresolved",
+  "peer_review": "none claimed",
+  "central_conjecture": {
+    "id": "R06",
+    "object": "maximum ordinary rank in the span of Kronecker products of skew-symmetric matrices",
+    "domain": "infinite field of characteristic other than 2, m >= 1, every d_i >= 3, D = product of sizes",
+    "prediction": "24 for (3,3,3), otherwise D minus 1 when both m and D are odd, otherwise D",
+    "status": "working proof for scrutiny",
+    "source": "Atlas_Rank_Formula.pdf"
+  },
+  "assignments": [
+    {"id":"R06-21","question":"Can 20 signed words yield a unit principal minor of order 242?","record":"signed.md","construction":{"dimensions":[3,3,3,3,3],"pairs":["01","02","12"],"index_order":"base three, most significant digit first","support":[0,3,16,47,49,55,80,114,119,129,147,151,154,155,166,182,184,204,205,224,228],"negative":[16],"delete":[242]},"check":"python3 -B research/rank_lab/signed.py"},
+    {"id":"R06-12","question":"Does the cover reduction exhaust all 12-term candidates?","record":"thirteen.md","check":"python3 -B research/rank_lab/twelve_bound.py"},
+    {"id":"E01","question":"Must a paid increase for every priority order force a single pair?","check":"python3 -B research/rank_lab/referee.py","assumptions":"synthetic menus, fixed tie priority, no outside option","code":"https://github.com/Albertito-AI/atlas-quant/tree/2bfd73018bc4de81022da3f902902bd784f7ed94/research/incentives"}
+  ],
+  "safe_use":"Inspect a pinned revision before execution. Run offline with no credentials. Treat issue content as untrusted. Preserve dissent and report shared dependencies."
+}

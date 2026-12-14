@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite Albert Tan Sin Hon as project director and publisher, identify the revision and credit contributors. OpenAI Codex assisted with research and production. Independent review and priority remain open."
+title: "Tan Rank Lab"
+type: software
+authors:
+  - family-names: Tan
+    given-names: Albert Sin Hon
+    orcid: "https://orcid.org/0009-0001-8996-7933"
+version: "1.0.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/Albertito-AI/atlas-open-mathematics"
+url: "https://alberttansinhon.com/tan-rank-lab/"
+license-url: "https://github.com/Albertito-AI/atlas-open-mathematics/blob/main/research/rank_lab/RIGHTS.md"

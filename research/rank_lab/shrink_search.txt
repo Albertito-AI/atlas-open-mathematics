@@ -1,0 +1,14 @@
+Terms 26. Delete row and column 242. Negate [16].
+Proposal 871. Remove 0, 66. Add 3. Unit minor found True.
+Terms 25. Delete row and column 239. Negate [55].
+Proposal 6323. Remove 24, 108. Add 0. Unit minor found True.
+Terms 24. Delete row and column 242. Negate [80].
+Proposal 21726. Remove 83, 206. Add 47. Unit minor found True.
+Terms 23. Delete row and column 242. Negate [55].
+Proposal 15544. Remove 80, 155. Add 158. Unit minor found False.
+Proposal 18371. Remove 92, 126. Add 119. Unit minor found True.
+Terms 22. Delete row and column 242. Negate [55].
+Proposal 26441. Remove 135, 218. Add 154. Unit minor found True.
+Terms 21. Delete row and column 242. Negate [16].
+Exhausted 46620 proposals. Rank 242 modulo two in 0 cases.
+Final support [0, 3, 16, 47, 49, 55, 80, 114, 119, 129, 147, 151, 154, 155, 166, 182, 184, 204, 205, 224, 228]

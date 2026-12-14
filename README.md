@@ -8,6 +8,16 @@ Atlas Open Mathematics is a public research and learning project directed by Alb
 
 The Millennium Prize Problems give the programme long-term research directions. Every useful intermediate contribution matters: a precise statement, a reproducible counterexample, a verified supporting result, a corrected method or an explanation that helps another person understand.
 
+## Can 20 terms reach rank 242?
+
+The [21-term construction](research/rank_lab/signed.md) survives reduction in every characteristic. [Join the verification challenge](https://github.com/Albertito-AI/atlas-open-mathematics/issues/31) · [Read the manual](https://alberttansinhon.com/tan-rank-lab/manual/) · [Agent review instructions](research/rank_lab/REVIEW.md)
+
+### Can five terms reach rank 24?
+
+[Play Rank Rescue](https://alberttansinhon.com/math-arcade/rank/) · [Try The Nine Badges](https://alberttansinhon.com/math-arcade/olympiad/rank/) · [Check an exact determinant](https://alberttansinhon.com/tan-rank-lab/)
+
+[Tan Rank Lab](research/rank_lab/) searches for low-complexity formulae and tests their limits. Try the [five-term problem](research/rank_lab/five.md), inspect the [literature comparison](research/rank_lab/PRIOR_WORK.md) or reproduce a [research receipt](research/receipts/). The [general rank note](research/rank_lab/Atlas_Rank_Formula.pdf) is a working argument for scrutiny. Earlier references, simpler proofs and counterexamples are welcome. [Run history](https://github.com/Albertito-AI/atlas-open-mathematics/actions/workflows/discovery.yml) · [Related economic experiments](https://github.com/Albertito-AI/atlas-quant/tree/main/research/incentives)
+
 ## Play the Maths Arcade
 
 Find a shortest route in Lattice Dash, build an exact expression in Target Forge or clear the board in Parity Lights. In Sudoku, explain why a digit is forced before you enter it. Nim Lab lets you test which heap to reduce, and Reversi Endgame Lab asks which legal move gives the best final score against perfect play. Fixed challenge links let two players compare their reasoning on the same opening. [Play the Maths Arcade](https://alberttansinhon.com/math-arcade/) · [Explore the games, white papers and source code](research/arcade/README.md)
@@ -159,7 +169,7 @@ Public material remains available under its stated licences. Access to additiona
 
 ## Rights and responsibility
 
-Original code is distributed under the [MIT licence](LICENSE). Original educational content is distributed under [CC BY 4.0](LICENSE-CONTENT.md), except where a file states otherwise. Preserve third-party attribution and licence notices. Journal articles retain their separately agreed licences.
+The new Tan Rank Lab files have [specific rights and verification terms](research/rank_lab/RIGHTS.md). Outside that exception, original code is distributed under the [MIT licence](LICENSE). Original educational content is distributed under [CC BY 4.0](LICENSE-CONTENT.md), except where a file states otherwise. Preserve third-party attribution and licence notices. Journal articles retain their separately agreed licences.
 
 Albert Tan directs the project. Contributors remain responsible for their claims and must disclose material AI assistance. Mathematical review and journal decisions require appropriately qualified, independent people. No result in this repository is presented as an accepted solution to a Millennium Prize Problem.
 

@@ -1,0 +1,31 @@
+name: Tan Rank Lab verification
+description: Submit evidence, a challenge or an earlier result for a specific claim
+title: "[Tan Rank Lab] "
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Claim and exact revision
+      description: Include R06, R06-21, R06-12 or E01 and the commit you checked.
+    validations:
+      required: true
+  - type: textarea
+    id: independence
+    attributes:
+      label: Method, contributors and shared dependencies
+      description: Identify any agent assistance and any code or assumptions shared with the original. Do not post confidential information.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproducible evidence or earlier source
+      description: State assumptions, inputs, exact commands and results, or an earlier theorem with a page and derivation.
+    validations:
+      required: true
+  - type: textarea
+    id: conclusion
+    attributes:
+      label: What follows and what is still open
+    validations:
+      required: true
