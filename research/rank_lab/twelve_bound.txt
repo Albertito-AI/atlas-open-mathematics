@@ -1,0 +1,6 @@
+Complete five-tile covers of the three-copy board 54
+Complete eight-tile covers of the four-copy board 972
+Twelve-tile cases after fixing first-digit slice order 3888
+Every case has 132 singleton rows using 96 columns.
+Maximum row-column matching size 192
+At least 13 fixed-basis terms are needed for rank 242.

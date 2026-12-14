@@ -1,0 +1,76 @@
+name: Rank discovery and challenge
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['research/rank_lab/**', 'research/receipts/**', '.github/workflows/discovery.yml']
+  pull_request:
+    paths: ['research/rank_lab/**', 'research/receipts/**', '.github/workflows/discovery.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  challenge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Freeze inputs and run bounded searches
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          seed="$GITHUB_RUN_ID"
+          printf '%s\n' "commit=$GITHUB_SHA" "seed=$seed" "attempt=$GITHUB_RUN_ATTEMPT" > evidence/context.txt
+          python -VV >> evidence/context.txt
+          python -B -m unittest discover -s research/rank_lab -v 2>&1 | tee evidence/tests.txt
+          python -B -m unittest discover -s research/receipts -v 2>&1 | tee -a evidence/tests.txt
+          python -B research/rank_lab/check_five.py
+          for name in signed recheck twelve_bound referee; do
+            timeout 120s python -B "research/rank_lab/$name.py" > "evidence/$name.txt"
+            cmp "evidence/$name.txt" "research/rank_lab/$name.txt"
+          done
+          timeout 120s python -B research/rank_lab/frontier.py --seed "$seed" > evidence/frontier.json
+          timeout 120s python -B research/rank_lab/frontier.py --seed "$seed" > "$RUNNER_TEMP/frontier.json"
+          cmp evidence/frontier.json "$RUNNER_TEMP/frontier.json"
+          python -c 'import json; r=json.load(open("evidence/frontier.json")); print("Twenty-term search",r["status"],r["counts"])' >> "$GITHUB_STEP_SUMMARY"
+          python -B research/olympiad/labs/check_rank.py
+          timeout 120s python -B research/rank_lab/discover.py --seed "$seed" > evidence/result.json
+          timeout 120s python -B research/rank_lab/discover.py --seed "$seed" > "$RUNNER_TEMP/repeat.json"
+          cmp evidence/result.json "$RUNNER_TEMP/repeat.json"
+          python - <<'PYCODE'
+          import json, os
+          from pathlib import Path
+          item = json.loads(Path("evidence/result.json").read_bytes())
+          if item['seed'] != int(os.environ['GITHUB_RUN_ID']) or item['novelty'] != 'unassessed':
+              raise SystemExit("Wrong seed or invalid originality status")
+          if item["status"] not in {"candidate_refuted", "finite_checks_only", "inconclusive"}:
+              raise SystemExit("Unexpected outcome")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              print("## Rank experiment", file=out)
+              print("Seed", item['seed'], "at", os.environ["GITHUB_SHA"], file=out)
+              print("\nOutcome", item["status"], file=out)
+              print("\nTwo matching executions. See the artefact for the full research record. Originality remains open.",file=out)
+              print("\n~~~json\n"+json.dumps(item.get("summary") or item["challenge"]["counts"], indent=2)+"\n~~~", file=out)
+          PYCODE
+          python research/receipts/receipt.py build result=evidence/result.json signed=evidence/signed.txt frontier=evidence/frontier.json lower=evidence/twelve_bound.txt referee=evidence/referee.txt recheck=evidence/recheck.txt context=evidence/context.txt tests=evidence/tests.txt > evidence/receipt.json
+          root=$(python -c 'import json; print(json.load(open("evidence/receipt.json"))["root"])')
+          node research/receipts/verify.mjs evidence/receipt.json --root "$root" result=evidence/result.json signed=evidence/signed.txt frontier=evidence/frontier.json lower=evidence/twelve_bound.txt referee=evidence/referee.txt recheck=evidence/recheck.txt context=evidence/context.txt tests=evidence/tests.txt
+          echo "Receipt root $root" >> "$GITHUB_STEP_SUMMARY"
+          (cd evidence && sha256sum context.txt tests.txt result.json signed.txt frontier.json twelve_bound.txt referee.txt recheck.txt receipt.json > SHA256SUMS)
+      - name: Retain evidence including incomplete attempts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rank_lab-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

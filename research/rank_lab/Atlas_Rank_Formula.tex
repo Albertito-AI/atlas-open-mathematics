@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C3D}
+\definecolor{ocean}{HTML}{006762}
+\definecolor{slate}{HTML}{455C6B}
+\definecolor{wash}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,pdftitle={Maximum rank in tensor products of alternating matrix spaces},pdfauthor={Atlas Open Mathematics | Research note for Albert Tan Sin Hon}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ocean}ATLAS OPEN MATHEMATICS}
+\fancyhead[R]{\sffamily\small\color{slate}Proof for review\quad / \quad 14 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\quad / \quad Research programme\qquad\textbullet\qquad Working note 0.1}
+\fancyfoot[R]{\sffamily\bfseries\color{ocean}\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 0.4pt}
+\linespread{1.065}\setlength{\emergencystretch}{1.2em}
+\newcommand{\parttitle}[2]{\noindent{\sffamily\bfseries\color{ocean}\small #1}\par\vspace{0pt}{\fontsize{21}{25}\selectfont\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\large\bfseries\color{ocean}#1}\par\nobreak}
+\newcommand{\important}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\refi}[1]{\textcolor{ocean}{\sffamily[#1]}}
+\newcommand{\F}{\mathbb{F}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\loc}[1]{\href{https://github.com/Albertito-AI/atlas-open-mathematics/blob/3caaf55e75a3ff6c8f82967ff1006abcfa31fd73/research/holography/experiments/#1.md}{\texttt{\detokenize{#1}.md}}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{ocean}\bfseries RESEARCH NOTE\qquad LINEAR ALGEBRA}\par
+{\fontsize{25}{29}\selectfont\bfseries\raggedright Maximum rank in tensor products\\of alternating matrix spaces\par}
+\vspace{4pt}
+{\large Prepared for Albert Tan Sin Hon}\par
+{\small\color{slate}Candidate result developed from Atlas question R06. The proof and priority await independent review.}\par
+\vspace{3pt}
+A $3\times3$ skew-symmetric matrix always sends at least one nonzero vector to zero. Combine two such matrices by a single Kronecker product and at most four of the nine directions survive. Allow sums of those products and all nine can survive. What happens when we add a third factor?
+
+One might expect to lose a single direction. The proposed answer is three. Adding a fourth factor restores full rank. At five factors the loss falls to one. Changing just one size in the exceptional triple from three to five has the same effect.
+
+\sub{The proposed formula}
+Let $\F$ be an infinite field of characteristic other than two. For $d\geq 3$ write $W_d$ for the space of $d\times d$ matrices $A$ with $A^\T=-A$. Let $m\geq1$, $\dd=(d_1,\ldots,d_m)$ and $D=\prod_i d_i$. Define
+\[
+  \A(\dd)=\operatorname{span}_{\F}\{A_1\otimes\cdots\otimes A_m\mid A_i\in W_{d_i}\},
+  \qquad R(\dd)=\max_{T\in\A(\dd)}\rk T.
+\]
+The rank here counts the dimension of the image of an ordinary $D\times D$ matrix. The question allows arbitrary linear combinations. It does not ask how many products are needed to express a given sum.
+
+\important{\textbf{Claim.} For every list of dimensions $d_i\geq3$,
+\[
+ R(\dd)=\begin{cases}
+ 24 &\text{if }\dd=(3,3,3),\\
+ D-1 &\text{otherwise, if both }m\text{ and }D\text{ are odd},\\
+ D &\text{otherwise}.
+ \end{cases}
+\]
+The fields covered include $\Q$, $\mathbb R$ and $\C$.}
+\begin{center}
+\begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Number of factors, all of size three &1&2&3&4&5&6\\\midrule
+Matrix order &3&9&27&81&243&729\\
+Proposed maximum rank &2&9&24&81&242&729\\
+Directions lost at the maximum &1&0&3&0&1&0\\\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Why it matters.} Over $\C$, in the matrix-space description of entanglement conversion, this maximum gives the largest Schmidt rank obtainable in the corresponding support \refi{1}. An exact rank says nothing about how likely a physical protocol is to succeed. A very small nonzero singular value still counts.
+
+\newpage
+\parttitle{01 \quad REDUCTION}{How a handful of examples can suffice}
+Write $A_{ij}=E_{ij}-E_{ji}$ for $0\leq i<j<d$. When $m$ is odd every allowed sum is skew-symmetric. Its rank is even, so if $D$ is odd the rank is at most $D-1$. One factor attains the bound by using $2\times2$ alternating blocks with one zero coordinate if necessary.
+
+\sub{Two factors of different sizes}
+A full-rank example for a pair $(a,c)$ and one for $(b,c)$ give a full-rank example for $(a+b,c)$. Extend each first-factor matrix by zeros on the other block and add the two sums. In the basis grouped by blocks the result is a direct sum. Either factor admits this construction.
+
+Every integer at least three is a sum of threes, fours and fives. For $(d,d)$ with $d=3,5$, take $K_d=\sum_{i<j} A_{ij}\otimes A_{ij}$. Under row-major vectorisation this sends $X$ to $\tr(X)I-X^\T$. Its inverse sends $Y$ to $\tr(Y)I/(d-1)-Y^\T$. Here $d-1$ is either two or four. For $(4,4)$ and $(4,2)$ take products of invertible alternating matrices. Split $(4,5)$ into $(4,3)$ and $(4,2)$. The first two rows below settle $(3,4)$ and $(3,5)$. Swapping factors only permutes coordinates. Related two-factor constructions appear in \refi{3} and \refi{4}.
+
+\sub{Five exact integer checks}
+Order the pairs $(i,j)$ lexicographically in each factor. List their Cartesian product with the last factor varying fastest. Number the resulting Kronecker products from \emph{zero}. Each row specifies a sum of the products at the listed indices, all with coefficient $+1$. Take the first $s$ rows and columns, also in lexicographic order.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrp{0.56\linewidth}@{}}
+\toprule
+Dimensions & $s$ & Determinant & Indices of included terms\\\midrule
+$(3,4)$ &12&1&0, 11, 14, 15\\
+$(3,5)$ &15&2&2, 4, 15, 18, 23, 27\\
+$(3,3,3)$ &24&1&0, 5, 7, 13, 15, 20\\
+$(3,3,5)$ &44&1&0, 3, 17, 24, 28, 32, 44, 51, 59, 63, 69, 72, 86\\
+$(3,3,3,3,3)$ &242&1&0, 16, 24, 49, 55, 66, 80, 83, 88, 92, 108, 114, 126, 129, 135, 147, 151, 155, 166, 182, 184, 204, 205, 206, 218, 224, 228\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{The remaining reductions}
+Pairing the factors gives full rank for even $m$. If $m$ is odd and some $d_i$ is even, tensor an invertible matrix in $W_{d_i}$ with the full-rank construction for the rest.
+
+Suppose all sizes and $m\geq3$ are odd. Increasing any one size by two preserves an attainable loss of one. Keep the old matrix on its block and use $A_{01}$ of size two tensored with an invertible matrix on the remaining even number of factors on the new block. Thus $(3,3,5)$ settles every odd triple except $(3,3,3)$, up to permutation. For odd $m\geq5$ it remains to treat only the list of $m$ threes.
+
+\textbf{Smaller dimensions.} A size-one factor makes the whole space zero. A size-two factor contributes a fixed invertible alternating matrix up to scale. Remove every such factor, apply the formula to the remaining list and multiply the result by two for each removal. An empty list has rank one by convention.
+
+\newpage
+\parttitle{02 \quad THE EXCEPTION}{Why three threes lose three directions}
+Put $V=\F^3$ and $V_n=V^{\otimes n}$. On three pure tensors define
+\[
+ F_n(a,b,c)=\prod_{j=1}^n\det(a_j,b_j,c_j),
+ \qquad y^\T C_n(x)z=F_n(y,z,x).
+\]
+Extend by multilinearity. The columns in each determinant have the order displayed. At one factor, $e_0,e_1,e_2$ map to $A_{12},-A_{02},A_{01}$. Tensoring gives a linear isomorphism $C_n$ from $V_n$ onto $W_3^{\otimes n}$. At odd $n$ the form is alternating, so
+\[
+ C_n(x)x=0,\qquad C_n(y)x=-C_n(x)y. \tag{1}
+\]
+
+\sub{A three-dimensional kernel on a family}
+Work first over $\mathbb R$. With indices in the subscripts taken modulo three, set
+\[
+ h_t=\sum_{i=0}^{2} e_i\otimes e_{i+t}\otimes e_{i-t}\quad(t=0,1,2),
+ \qquad S=\operatorname{span}\{h_0,h_1,h_2\}.
+\]
+The supports are disjoint. For $t\ne u$, any word in $h_t$ agrees in some position with every word in $h_u$. Indeed the coordinate differences are $\delta,\delta+(t-u),\delta-(t-u)$, which run through all three residues. A determinant in the product therefore vanishes. When $t=u$, alternation applies directly to the two equal sums. Thus $S\subseteq\ker C_3(x)$ for $x\in S$.
+
+\sub{Why the family gives an upper bound everywhere}
+Let $g=g_1\otimes g_2\otimes g_3$ with all $g_i$ invertible. The determinant rule gives
+\[
+ g^\T C_3(gx)g=(\det g_1)(\det g_2)(\det g_3) C_3(x).
+\]
+Consequently the rank bound of 24 holds throughout the translates of $S$. This is the familiar three-qutrit normal form \refi{2}. A short check of the size of this family makes the argument self-contained.
+
+Vary $g_1,g_2,g_3$ near the identity and $(a,b,c)$ near $(1,1,2)$ in the map $g(ah_0+bh_1+ch_2)$. In each matrix fix the entry $(2,2)$ at one. In lexicographic output coordinates the Jacobian columns, in order, are $h_0,h_1,h_2$, then $E_{ij}$ acting on $x=h_0+h_1+2h_2$ in each successive factor, with $(i,j)$ in row-major order omitting $(2,2)$. The integer determinant of these 27 columns is
+\[
+  -66\,382\,848\ne 0.
+\]
+The inverse function theorem supplies a real open subset in the image. Every minor of order 25 of $C_3(x)$ vanishes on that subset. Each minor is a polynomial with integer coefficients, hence is identically zero and stays zero over every field. This argument uses the Jacobian only over the reals, even when its determinant vanishes in the field of interest.
+
+The order-24 determinant on page 2 is one. This gives the matching lower bound. The exceptional triple is settled. A related kernel calculation for exterior multiplication in nine variables appears in \refi{5}.
+
+\newpage
+\parttitle{03 \quad THE INDUCTION}{Recovering eight directions at a time}
+Suppose $n\geq5$ is odd and $T=C_n(x)$ has rank $d-1$ with $d=3^n$. The last row of the table on page 2 starts the induction. By (1), $\ker T=\F x$. Write $U$ for the columns of a basis of a complement and $H=U^\T TU$. This restriction is invertible. A vector in its radical annihilates the complement and also $x$, so lies in both the kernel and the complement.
+
+Set $K=K_3$. The matrix $T\otimes K$ has a nine-dimensional kernel. Perturb it within the allowed space by adding $t\sum_{i=1}^4 C_n(y_i)\otimes B_i$, where, in order,
+\[
+ (B_1,B_2,B_3,B_4)=(A_{01}\otimes A_{01},\,A_{01}\otimes A_{02},\,
+ A_{02}\otimes A_{01},\,A_{02}\otimes A_{02}).
+\]
+Use the columns of $U$ followed by $x$, each tensored with the nine standard vectors. In this basis the matrix of the bilinear form is
+\[
+ \begin{pmatrix}H\otimes K+tL&tY\\-tY^\T&0\end{pmatrix},
+ \qquad Y=\sum_i w_i\otimes B_i,\quad w_i=U^\T C_n(y_i)x.
+\]
+Here $L$ is the restriction of the perturbation coefficient to the first block. The lower-right block vanishes because $x^\T C_n(y_i)x=0$. By (1), $y_i=U v_i$ gives $w_i=-Hv_i$, so we can choose each $w_i$ freely.
+
+\sub{The first nonzero contribution}
+For the nondegenerate alternating form $H^{-1}$ take two symplectic pairs. Choose $w_1^\T H^{-1}w_2=w_3^\T H^{-1}w_4=1$ with all cross pairings zero. Choose a nonzero vector, scale a partner to give pairing one, then repeat on their orthogonal complement. There are at least four dimensions available.
+
+The upper block is invertible at $t=0$. Over formal power series its Schur complement is $t^2Y^\T(H\otimes K+tL)^{-1}Y$. The coefficient of $t^2$ is
+\[
+ M=B_1K^{-1}B_2-B_2K^{-1}B_1+B_3K^{-1}B_4-B_4K^{-1}B_3.
+\]
+The inverse on page 2 gives the following complete list above the diagonal of $2M$, omitting zeros and numbering from zero.
+\begin{center}
+\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Position & $(0,5)$ & $(0,7)$ & $(1,6)$ & $(2,3)$ & $(4,5)$ & $(7,8)$\\
+Value & 1 & $-1$ & $-2$ & 2 & $-1$ & $-1$\\\bottomrule
+\end{tabular}
+\end{center}
+The first eight coordinates admit just one nonzero perfect matching, $(0,7),(1,6),(2,3),(4,5)$. The determinant there is $16$ for $2M$, hence $1/16$ for $M$.
+
+Retain the entire upper block and those eight kernel coordinates. The determinant of this restriction has first term $t^{16}\det(H\otimes K)/16$. It is a nonzero polynomial, so some $t\in\F$ makes the restriction invertible. The change of basis preserves rank. The original specialised matrix is in the required space. Here the infinitude of the field suffices. The resulting rank is at least $9(d-1)+8=3^{n+2}-1$. Skew symmetry gives equality. This completes the proposed induction and, with the reductions on page 2, the argument for the formula.
+
+\newpage
+\parttitle{04 \quad REPRODUCTION AND PRIOR WORK}{What remains to be checked}
+\sub{A reproducible calculation}
+Run \texttt{python3 -B certify.py} in the mathematics directory of the companion package. The script expands each selected product and uses fraction-free integer elimination. To reconstruct an entry by hand, read the row and column as words in the prescribed dimensions. A repeated digit in the same position gives zero. Otherwise sort the two digits at each position to identify a unique product. Its contribution is zero if absent and $(-1)^r$ if present, where $r$ counts positions in which the row digit exceeds the column digit.
+
+The companion search implements this second construction. It checks agreement entry by entry and tests the minors modulo 3 and 101. The determinant values on page 2 also survived a separate exact computation with SymPy. The Jacobian and the nine-dimensional identity are explicit finite checks. The inference from those checks to an infinite family requires the argument on pages 2--4.
+
+\sub{Scope and attribution}
+The \href{https://github.com/Albertito-AI/atlas-open-mathematics/blob/d5a3748b2b15fde61dc2f9c176f96b155393ff63/research/holography/06-skew-tensors.md}{Atlas R06 question} and \href{https://github.com/Albertito-AI/atlas-open-mathematics/pull/26}{pull request 26} precede this note. The latter proposes the second-order induction for equal sizes three in characteristic zero. Its fixed text is \loc{second_order_induction}. This draft adds mixed sizes, the triple calculation, a sparse integer seed and an argument for infinite fields of characteristic other than two. Albert Tan Sin Hon directs the project. OpenAI Codex prepared the earlier induction and developed this extension and its checks for review. Scientific authorship and priority require separate assessment.
+
+\textbf{Questions for a referee.} Does an earlier theorem already imply the mixed-size claim? Does the second-order calculation retain all eight independent directions after specialisation? Can the argument be made uniform over small finite fields? The last question is outside the claim. No bound on numerical conditioning or minimality of the 27-term example is asserted.
+
+\sub{Selected sources}
+{\small
+\refi{1} Yinan Li, Youming Qiao, Xin Wang and Runyao Duan. \href{https://arxiv.org/pdf/1612.06491\#page=9}{\emph{Tripartite-to-bipartite Entanglement Transformation by Stochastic Local Operations and Classical Communication and the Structure of Matrix Spaces}}, arXiv:1612.06491v2, Theorem 12, pp.~9--10. Equal odd dimensions at one and two copies.
+
+\refi{2} Emmanuel Briand, Jean-Gabriel Luque, Jean-Yves Thibon and Frank Verstraete. \href{https://arxiv.org/pdf/quant-ph/0306122\#page=9}{\emph{The moduli space of three qutrit states}}, arXiv:quant-ph/0306122v4, \S IV, eq.~(55), pp.~9--10. The three-parameter normal form.
+
+\refi{3} Roland Abuaf and Ada Boralevi. \href{https://arxiv.org/pdf/1312.0963\#page=28}{\emph{Orthogonal bundles and skew-Hamiltonian matrices}}, arXiv:1312.0963, eq.~(6.6), p.~28. A related full-rank three-block construction.
+
+\refi{4} Aline V. Andrade, Simone Marchesi and Rosa M. Mir\'o-Roig. \href{https://arxiv.org/pdf/1803.11237\#page=13}{\emph{Irreducibility of the moduli space of orthogonal instanton bundles on $\mathbb P^n$}}, arXiv:1803.11237v3, Example 3.7, p.~13. A related construction with sizes five and four.
+
+\refi{5} Samuel Lundqvist and Lisa Nicklasson. \href{https://arxiv.org/pdf/1803.03563\#page=11}{\emph{On generic principal ideals in the exterior algebra}}, arXiv:1803.03563, Proposition 4.4, p.~11. A related exceptional kernel for multiplication in a different, larger space.
+}
+\end{document}

@@ -1,0 +1,81 @@
+{
+  "code_sha256": {
+    "frontier.py": "e8c5447d58d06df8700e0b87993b44890cf0dab017f555573e339e1baf09cdf2",
+    "rank_cert.py": "4fc45f68b0ae4f868c173ef1481f9321a2c4e18b5ff23cc2cef7040e2f069445",
+    "recheck.py": "ccf7306b7afe898c586182b53bcbe035d553e17bbbe9324360ea5cbe0181138c",
+    "shrink_search.py": "025fbfcc56a862995db634492ea92d13516c37f49193162760218f4438a12978"
+  },
+  "counts": {
+    "distinct": 3610,
+    "draws": 12288,
+    "duplicates": 16,
+    "no_completion": 8662,
+    "rank_mod_2": {
+      "210": 1,
+      "214": 1,
+      "216": 3,
+      "218": 11,
+      "220": 32,
+      "222": 59,
+      "224": 130,
+      "226": 272,
+      "228": 460,
+      "230": 620,
+      "232": 750,
+      "234": 719,
+      "236": 379,
+      "238": 153,
+      "240": 20
+    },
+    "tested": 3610
+  },
+  "exact_trials": [],
+  "novelty": "unassessed",
+  "plan_and_draws_sha256": "3f530dbc472d061618883ef3f8d9df9983e0a873f4b3081dc03576ff8842feb9",
+  "publication": "working_record",
+  "python": "3.12.16",
+  "ranks_sha256": "baea09ee5fe44d10cce0e91422742e59e78db87734f37dceafb53adde5d717cb",
+  "record_sha256": "cf536085c186016f962b58a873321f1df3d1b031d1814e97be5365fc7b5e2de5",
+  "scope": "Fixed basis and sign search only. A failed search does not prove minimality or exclude other nonzero minors.",
+  "seed": 20261214,
+  "status": "no_witness_in_sample",
+  "target": {
+    "add": "One fewer than removed, from outside the start. The last addition must leave at most one untouched row.",
+    "draws": 12288,
+    "max_exact_supports": 3,
+    "minor": "Delete row and column 242 minus the smallest tile index.",
+    "question": "Can 20 signed elementary tiles on five copies of size 3 give a principal minor of order 242 and determinant 1?",
+    "remove_cycle": [
+      3,
+      3,
+      4,
+      5
+    ],
+    "signs": "All positive, then one negative in ascending tile order.",
+    "start": [
+      0,
+      3,
+      16,
+      47,
+      49,
+      55,
+      80,
+      114,
+      119,
+      129,
+      147,
+      151,
+      154,
+      155,
+      166,
+      182,
+      184,
+      204,
+      205,
+      224,
+      228
+    ],
+    "stop": "First verified witness or after testing the first three distinct supports of binary rank 242, or exhaustion of the frozen sample."
+  },
+  "witness": null
+}
