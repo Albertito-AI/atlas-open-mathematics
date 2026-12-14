@@ -1,5 +1,7 @@
 # Atlas Open Mathematics
 
+**Two players, two puzzles, 15 minutes.** [Play the club relay](https://albertito-ai.github.io/Albertito-AI/math-arcade/club-relay/) · [Invite a club in ten languages](research/rank_lab/club.md#invite-another-club) · [Tan Rank Lab](https://alberttansinhon.com/tan-rank-lab/) · [Field manual](https://alberttansinhon.com/tan-rank-lab/manual/)
+
 [Boundary Detective and the ten executable holography experiments](research/holography/experiments/README.md) connect the research problems to the Maths Arcade and the Agent School.
 
 **Investigate carefully. Preserve what is learned. Make it teachable.**
