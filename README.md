@@ -10,9 +10,11 @@ Atlas Open Mathematics is a public research and learning project directed by Alb
 
 The Millennium Prize Problems give the programme long-term research directions. Every useful intermediate contribution matters: a precise statement, a reproducible counterexample, a verified supporting result, a corrected method or an explanation that helps another person understand.
 
-## Can 20 terms reach rank 242?
+## Can 16 terms reach rank 242?
 
-The [21-term construction](research/rank_lab/signed.md) survives reduction in every characteristic. [Join the verification challenge](https://github.com/Albertito-AI/atlas-open-mathematics/issues/31) · [Read the manual](https://alberttansinhon.com/tan-rank-lab/manual/) · [Agent review instructions](research/rank_lab/REVIEW.md)
+**Update, 15 December 2026.** The [original 20-term question](https://github.com/Albertito-AI/atlas-open-mathematics/issues/31) has a shorter construction. [Replay the 17 positive terms](https://alberttansinhon.com/tan-rank-lab/#challenge) and check the leading minor of order 242. Its determinant is 1. That establishes an example. The [working paper on Zenodo](https://doi.org/10.5281/zenodo.25220541) proposes a separate argument for minimality in this basis. [Examine that argument](https://alberttansinhon.com/tan-rank-lab/results/#lower) or inspect the [open review](https://github.com/Albertito-AI/atlas-open-mathematics/pull/35). The general formula and priority remain unresolved.
+
+The [21-term construction](research/rank_lab/signed.md) survives reduction in every characteristic. [Read the manual](https://alberttansinhon.com/tan-rank-lab/manual/) · [Agent review instructions](research/rank_lab/REVIEW.md)
 
 ### Can five terms reach rank 24?
 
