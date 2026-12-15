@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "certificate": {
+      "determinant": "0"
+    },
+    "solution": [
+      "-17/2",
+      "205/4"
+    ],
+    "status": "unique"
+  },
+  "case": {
+    "A": [
+      [
+        -6,
+        1
+      ],
+      [
+        -24,
+        4
+      ]
+    ],
+    "b": [
+      51,
+      205
+    ],
+    "id": "case-bf51328c8e467952e8dd3181d0deb68973c0b867eac33dbc1fa6ad7d72b1c432",
+    "kind": "inconsistent"
+  },
+  "epistemic_status": "candidate_rejected",
+  "id": "attempt-4a38c9d6d20c2aeb601da7592159710a61e3ff203cffeb55710f4afe88c5f06c",
+  "live_model": false,
+  "method": "frozen_diagonal_baseline",
+  "novelty": "known_mathematics",
+  "phase": "public_transfer_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": false,
+    "reason": "exact substitution fails at least one original equation"
+  }
+}
