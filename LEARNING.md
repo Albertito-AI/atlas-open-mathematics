@@ -84,6 +84,17 @@ Each term occurs in two of three slices. With 31 terms the total is 62, short of
 
 </details>
 
+### Update to lesson 6 · 15 December 2026
+
+The calculation above preserves the earlier 50-term result. [Two new constructions](research/rank_lab/fortynine/README.md) reduce the upper bound to **49**. In one of them the positive square roots of the two determinants are 374270823 and 231667991. How can you check the conclusion without squaring them? What happens at nine factors? Why might a search that keeps 47 words of the original 50 fail?
+
+<details>
+<summary>Check the new evidence</summary>
+
+The Euclidean algorithm gives greatest common divisor one. A prime divides a square exactly when it divides its root. At least one determinant therefore survives in every field. The proposed lift gives at most $3(49)+2=149$ terms at nine factors under the same assumptions as before. The [exchange calculation](research/rank_lab/fortynine/compress50.txt) found just six covers keeping at least 47 old words, all with dependent rows. Replacing more terms can escape this obstruction. At the other end, the [pair-frequency exercise](research/rank_lab/seven_factors/frequency.md) gives a test any 32-term solution would have to pass if the reductions hold.
+
+</details>
+
 ## 7. Choose a useful measurement
 
 [Sections 11 to 14 of the paper](research/rank_lab/dec15/Paper.md) compare three idealised systems at equal squared matrix norm. The slowest periods for 21, 18 and 17 A are respectively 264.01, 1,946.55 and 51.25 reference cycles. Their largest connected groups contain 239, 217 and 225 coordinates. Which design wins if your concern is the slowest oscillation? What if you need the widest connected group?

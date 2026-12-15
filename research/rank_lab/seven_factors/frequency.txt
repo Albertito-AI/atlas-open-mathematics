@@ -1,0 +1,1 @@
+Splits 1000, kept 71, covers 492, early 7, collision tests 2193

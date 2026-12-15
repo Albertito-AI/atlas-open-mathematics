@@ -1,0 +1,9 @@
+Removed 1 cases 50 covers 0 collisions 0
+Removed 2 cases 1225 covers 0 collisions 0
+Remove (22, 31, 859) add (4, 130) singleton rows 704 1604 column 1023
+Remove (22, 1273, 1858) add (400, 1516) singleton rows 164 677 column 1050
+Remove (62, 1241, 1862) add (1034, 2105) singleton rows 361 379 column 1236
+Remove (504, 540, 1368) add (486, 639) singleton rows 239 1634 column 1006
+Remove (504, 756, 1827) add (369, 1971) singleton rows 221 653 column 1024
+Remove (863, 1241, 1250) add (1223, 1349) singleton rows 415 694 column 1515
+Removed 3 cases 19600 covers 6 collisions 6
