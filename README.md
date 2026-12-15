@@ -179,4 +179,6 @@ Albert Tan directs the project. Contributors remain responsible for their claims
 
 ## Sport governance teaching application
 
+[Can we award the trophy?](https://alberttansinhon.com/sport-governance/#certify) Read Chapters 6 and 15 of Albert Tan’s *Sport Governance and Administration*. Decide which placings survive a disputed scorecard in case S05. Then ask [how many matchdays prove who won](https://github.com/Albertito-AI/atlas-open-mathematics/blob/f2af65aa1f0b33e7b1f7bcdd7ff8221682afd9be/research/five_questions/league/README.md) when a result may be reversed. The league problem is a separate working paper.
+
 Reproduce the feasibility calculation under both weather scenarios. Derive the £101 change that eliminates the last affordable plan. [Exercise and records](https://github.com/Albertito-AI/sport-governance-and-administration/blob/main/lab/README.md) · [Albert Tan’s book and teaching companion](https://alberttansinhon.com/sport-governance/).
