@@ -1,5 +1,7 @@
 # Five questions about missing information
 
+[**Open the second research record for F01 and F02**](next/README.md). It extends the finite tables, proposes stronger bounds and [identifies earlier results](next/audit/PRIOR_ART.md). The table below describes the original investigation.
+
 **Atlas Open Mathematics · Research and teaching series · Albert Tan Sin Hon · 15 December 2026**
 
 A clock loses its label. A ruler loses a mark. A league keeps only some of its results. A station misses a turn. A trader loses a place. In each case a small change in the rules turns an ordinary calculation into a question about what can still be guaranteed.

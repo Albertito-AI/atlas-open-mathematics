@@ -1,5 +1,7 @@
 # Which mark went missing?
 
+**Literature update, 15 December 2026.** The zero-error identification consequence below already follows from Marcelo and colleagues' 2022 path-colouring lemma. The substitution criterion is established multiset coding theory. [Read the source comparison](../next/audit/PRIOR_ART.md), [exact spans through 18 marks](../next/rulerscan/README.md) and [the improved proposed lower bound](../next/lower/ruler420.md). The original investigation follows.
+
 **F02 · Discrete geometry and error correction · White paper for review · Revision 1 · 15 December 2026**
 
 A machine reads every distance between the marks on a strip. It prints the numbers in increasing order and forgets which marks produced them. One internal mark rubs off. The machine reads the strip again and misprints one number. How short could we have made the strip and still be certain which mark disappeared?

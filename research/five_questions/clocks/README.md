@@ -1,5 +1,7 @@
 # What time is it if the clocks lose their labels?
 
+[**Further work, 15 December 2026**](../next/README.md) · [First repeats through period 46](../next/clockscan/README.md) · [A larger interval of certainty](../next/signal/note.md) · [Advanced argument](../next/signal/harmonic.md). See also [Sun's theorem on periodic maps](../next/audit/PRIOR_ART.md) for the earlier general result related to the fixed-quotient step below.
+
 **F01 · Number theory and information · White paper for review · Revision 1 · 15 December 2026**
 
 Two clocks start at zero. One counts 0, 1 and starts again. The other counts 0, 1, 2 and starts again. A wire carries both numbers to your desk. You cannot tell which clock sent which number.
