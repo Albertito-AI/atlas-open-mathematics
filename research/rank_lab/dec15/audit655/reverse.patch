@@ -1,0 +1,37 @@
+--- sixteen655.cpp
++++ reversed.cpp
+@@ -190,7 +190,7 @@
+     }
+ };
+ inline int first(Bits x){
+-    return (uint64_t)x?__builtin_ctzll((uint64_t)x):64+__builtin_ctzll((uint64_t)(x>>64));
++    return (x>>64)?127-__builtin_clzll((uint64_t)(x>>64)):63-__builtin_clzll((uint64_t)x);
+ }
+ struct Case {
+     Five c;
+@@ -232,14 +232,14 @@
+             choices &= mask[first(left)];
+             // With one slot left, a single tile must cover every gap.
+             if(depth==N-1){
+-                for(left&=left-1;left&&choices;left&=left-1)
++                for(left^=Bits(1)<<first(left);left&&choices;left^=Bits(1)<<first(left))
+                     // Row r touches tile t iff row t touches tile r.
+             choices &= mask[first(left)];
+             }
+         }
+         while(choices){
+             int t=first(choices);
+-            choices &= choices-1;
++            choices ^= Bits(1)<<t;
+             pool &= ~(Bits(1)<<t);
+             chosen[depth]=t;
+             search<N>(depth+1,pool,gap&~mask[t],cnt+f[t]);
+@@ -268,7 +268,7 @@
+             r.add(b.words,0,162);r.add(b.words,162,0);
+             r.add(c,0,81);r.add(c,81,0);
+             if(r.loss(243))continue;
+-            stats.global++;
++            stats.global++; {char buf[1024]; int z=0; for(int t:a.words) z+=sprintf(buf+z,"%d ",t); for(int t:b.words) z+=sprintf(buf+z,"%d ",81+t); for(int t:c) z+=sprintf(buf+z,"%d ",162+t); fprintf(stderr,"%s\n",buf);}
+             Graph g;
+             g.add(a.words,81,162);g.add(a.words,162,81);
+             g.add(b.words,0,162);g.add(b.words,162,0);

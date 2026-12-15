@@ -1,0 +1,3 @@
+Three-digit five-sets, full and one short: 54 648
+Unordered retained cases, fully covered: 162 162
+Minimum of the largest forced-column multiplicity: 4
