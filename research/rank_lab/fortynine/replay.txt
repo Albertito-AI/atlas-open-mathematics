@@ -1,0 +1,7 @@
+A delete 1 negate None binary rank 2186, minor 58612004531830126018221633677510061660291102247922571441
+A delete 1 negate 1 binary rank 2186, minor 37941076608472134776509152685302104198146310735372661841
+A gcd 1
+B delete 11 negate None binary rank 2186, minor 140078648949097329
+B delete 11 negate 11 binary rank 2186, minor 53670058053976081
+B gcd 1
+Two small controls passed

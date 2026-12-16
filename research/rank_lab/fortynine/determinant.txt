@@ -1,0 +1,13 @@
+Residual order 94
+A delete 1 negate None determinant 58612004531830126018221633677510061660291102247922571441
+Residual order 102
+A delete 1 negate 1 determinant 37941076608472134776509152685302104198146310735372661841
+A gcd 1
+Residual order 16
+B delete 11 negate None determinant 140078648949097329
+Residual order 21
+B delete 11 negate 11 determinant 53670058053976081
+B gcd 1
+Residual order 2
+Residual order 1
+Two small controls passed

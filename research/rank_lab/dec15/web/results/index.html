@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seventeen terms for 242 directions | Tan Rank Lab</title>
+<meta name="description" content="Trace the five-dimensional construction and check the evidence for a proposed fixed-basis minimum."><meta name="author" content="Tan Rank Lab, directed by Albert Tan Sin Hon">
+<link rel="canonical" href="https://alberttansinhon.com/tan-rank-lab/results/"><link rel="stylesheet" href="../results/field.css">
+</head><body>
+<header><a class="brand" href="https://alberttansinhon.com/tan-rank-lab/"><svg aria-hidden="true" viewBox="0 0 36 36"><path stroke="#00665f" stroke-width="1.7" d="M4 4L32 32M4 32L32 4M4 4V32H32V4Z"/><circle cx="18" cy="18" r="6" fill="#b44523"/></svg>Tan Rank Lab</a>
+<nav aria-label="Research"><a aria-current="page" href="../results/index.html">Results</a><a href="../results/index.html#map">Five dimensions</a><a  href="../physics/index.html">Applications</a><a href="https://alberttansinhon.com/tan-rank-lab/manual/">Manual</a></nav></header>
+<main>
+<div class="lead">
+<div><p class="eyebrow">15 December 2026 &nbsp; / &nbsp; Open for review</p>
+<h1>Seventeen terms.<br><em>242 directions.</em></h1>
+<p class="intro">How few patterns can carry almost all the information in a list of 243 numbers?</p>
+<p>Seventeen work. You can check the determinant yourself. A separate computer-assisted argument suggests that sixteen cannot work in this particular basis. Both are open to scrutiny.</p>
+<div class="actions"><a class="button" href="#map">Explore five dimensions</a><a href="#record">Check the evidence</a></div>
+<div class="actions"><a href="https://alberttansinhon.com/tan-rank-lab/results/Seventeen_terms.pdf">Paper (PDF)</a><a href="#discussion">Review in four languages</a></div>
+<div class="actions"><a href="../physics/index.html#missing">Recover a lost reading</a><a href="../physics/index.html#fields">Explore the sciences</a></div></div>
+<figure><img class="heroart" src="matrix.svg" alt="All 544 nonzero entries of construction A. The 272 orange plus ones reflect onto 272 green minus ones across the blank diagonal." width="292" height="293"><figcaption>Construction A at full size. Each dot shows where one input affects an output. Its mirror image has the opposite sign.</figcaption></figure></div>
+<noscript>Text and downloads work without scripts. Enable JavaScript for the interactive diagrams and local calculations.</noscript>
+<section id="map"><p class="eyebrow">01 &nbsp; / &nbsp; The geometry</p><h2>One address, <em>five digits</em></h2>
+<p class="intro">Give each point five coordinates, each 0, 1 or 2. The first two select a cube. The other three locate a point inside it. That makes 3⁵ = 243 addresses.</p>
+<p>Select a tile to see which 32 addresses it touches. Follow any one of its 16 edges. Start with 36 and 85, then <a href="../physics/index.html#pair">see this pair move</a>.</p>
+<div id="atlas5"></div>
+<details><summary>How do the digits become a matrix?</summary>
+<p>Choose the ordered list of pairs 01, 02, 12. For each pair <i>ij</i> form a three-by-three matrix with a +1 at row <i>i</i>, column <i>j</i>, a −1 at the reverse position and zeros elsewhere. Call these matrices A₀, A₁, A₂ in that order. A tile numbered <i>n</i> uses the five base-three digits of <i>n</i>, with leading zeros.</p>
+<div class="eq">K(n) = A<sub>n₁</sub> ⊗ A<sub>n₂</sub> ⊗ A<sub>n₃</sub> ⊗ A<sub>n₄</sub> ⊗ A<sub>n₅</sub><br>M = ∑<sub>n ∈ S</sub> c<sub>n</sub> K(n)</div>
+<p>The symbol ⊗ means taking products of entries, one for each digit. For tile 0, the words 01100 and 10011 differ in every place, using only 0 and 1. Two factors supply minus signs, so M[36,85] = +1 in construction A. Reversing all five digits of the pairing flips the sign.</p>
+<p>We count nonzero coefficients in this fixed basis after combining repetitions. Rank is ordinary matrix rank over a field. Counting general tensor decompositions is a different problem.</p></details></section>
+<section id="proof"><p class="eyebrow">02 &nbsp; / &nbsp; Construction A</p><h2>Follow the forced pairs</h2>
+<div class="two"><div><p>Use these 17 tile numbers, all with coefficient +1. They give a 243 by 243 alternating matrix. Alternating matrices have even rank, so 242 is the most we could hope for.</p>
+<pre>0, 16, 39, 47, 52, 64, 90, 109, 113,
+150, 158, 160, 166, 182, 186, 211, 224</pre>
+<p>Delete row and column 242. Find a row with one entry left. Its partner is forced. Expanding the determinant along that row and the corresponding column contributes the square of the entry. Each square is 1. After 121 removals the empty determinant is 1.</p>
+<p>This also works for arbitrary nonzero weights on this support. Each forced pair multiplies the determinant by a nonzero square, even in characteristic two.</p></div>
+<div class="sheet"><h3>Trace the calculation</h3><label id="stage" for="step">Step 1 of 121</label><input type="range" id="step" min="1" max="121" value="1">
+<output id="leaf" for="step"></output><strong id="pairResult"></strong>
+<div class="actions"><a href="https://alberttansinhon.com/tan-rank-lab/#challenge">Check by integer elimination</a></div></div></div>
+<details><summary>From the original 21-term puzzle to three constructions of size 17</summary>
+<p>The 27-term example in the working note was followed by the 21-term sign puzzle. A single sign change at ordinal 16 takes the leading determinant from 25 to 1. The new calculations keep the same minor. The download gives all the lists and signs.</p>
+<table><thead><tr><th>Terms</th><th>Negative coefficients</th><th>Determinant</th></tr></thead><tbody>
+<tr><td>21</td><td>None</td><td>25</td></tr><tr><td>21</td><td>16</td><td>1</td></tr><tr><td>20</td><td>68</td><td>1</td></tr><tr><td>19 and 18</td><td>None</td><td>1 each</td></tr><tr><td>17 A, B and C</td><td>None</td><td>1 each</td></tr></tbody></table>
+<p>A zero determinant for one minor would leave the others open. An unsuccessful search would also leave the question open. The exclusion below uses a separate argument.</p></details></section>
+<section id="lower"><p class="eyebrow">03 &nbsp; / &nbsp; Proposed lower bound</p><h2>Could sixteen do it?</h2>
+<p class="intro">The calculation splits the possibilities into small families. A failure in any one family would reopen the minimum.</p>
+<p>Relabel each tile by the digit it leaves out at each position. The label is 242 minus its ordinal. Fixing one digit of the row selects 81 rows. The other 162 rows can add at most 162 dimensions, so each slice needs rank at least 80. Our first check shows that eight surviving tiles can supply at most 79.</p>
+<p>Every digit can therefore occur as an omission at most <i>s</i> − 9 times if there are <i>s</i> terms. This leaves only the following unordered counts per coordinate. A coordinate with an exceptional split can always be moved to the front.</p>
+<table><thead><tr><th>Terms</th><th>Cases to check</th><th>What rules them out</th></tr></thead><tbody>
+<tr><td>Up to 13</td><td>No admissible split</td><td>Each tile survives in two slices. Fewer than 27 incidences are available.</td></tr>
+<tr><td>14</td><td>5,5,4</td><td>19,492 reduced cases lose at least two dimensions.</td></tr>
+<tr><td>15</td><td>6,6,3 or 6,5,4 or all 5,5,5</td><td>After elementary tests, 23 cases have too few available columns.</td></tr>
+<tr><td>16</td><td>7,7,2 or 7,6,3 or 7,5,4</td><td>1,360 final cases fail row deletion.</td></tr>
+<tr><td>16</td><td>6,6,4</td><td>931 final cases fail row deletion.</td></tr>
+<tr><td>16</td><td>All 6,5,5</td><td>8,082 final cases have matching size at most 238.</td></tr>
+</tbody></table>
+<p class="small">Counts are after symmetry reductions and filters. Rows of this table can cover overlapping families. Adding the final records counts checks, with no claim that every record is inequivalent.</p>
+<details><summary>Why the 16-term filter is stronger</summary>
+<p>Write the coefficient of omission word <i>t</i> as b(t), zero off the support. Put v(t) = (−1)<sup>sum of digits of t</sup> b(t). Let ε be the sign of a permutation of 0,1,2, or zero if a digit repeats. Then M(r,x) = ∑<sub>t</sub> v(t) ∏<sub>j</sub> ε(rⱼ,xⱼ,tⱼ).</p>
+<p>In Mv the terms cancel on swapping x and t because the product has five alternating factors. This remains true in characteristic two. Thus v lies in both kernels. At rank 242 it must span the left kernel. A missing row or two rows forced into the same column would give a second dependence on at most two rows, impossible when v has 16 nonzero entries.</p>
+<p>After those filters, deleting a row with a single remaining entry together with its column costs at most one unit of rank. Each row that becomes empty loses one possible dimension. Two such losses are enough. The matching check instead finds more rows than available columns and verifies the entire neighbourhood.</p></details>
+<h3>Replay in this browser</h3>
+<p>The first button reruns the small enumeration. The other two check the supplied final cases. The complete search that generated those cases requires the source package below.</p>
+<div class="actions"><button id="check14">Replay up to 14 terms</button><button id="check15">Check 23 certificates</button><button id="check16">Check 10,373 final records</button></div>
+<div aria-live="polite"><p id="out14"></p><p id="out15"></p><output id="out16" for="check16"></output></div></section>
+<section id="record"><p class="eyebrow">04 &nbsp; / &nbsp; Public record</p><h2>Audit the result</h2>
+<p><a href="https://alberttansinhon.com/tan-rank-lab/results/Seventeen_terms.pdf">Read the eight-page working paper</a> · <a href="https://alberttansinhon.com/tan-rank-lab/results/paper/">Accessible HTML edition</a></p>
+<p>Download the exact inputs, proof notes, scripts, transcripts, diagrams, model and sensitivity runs. To challenge the proposed minimum, look for an omitted support, a mistaken symmetry reduction or a rank-242 example with at most sixteen terms. To check priority, supply a source with the same basis, field and objective.</p>
+<div class="actions"><a class="button" href="https://alberttansinhon.com/tan-rank-lab/results/Tan_Rank_Review_2026-12-15.zip">Download the research package</a><a href="https://alberttansinhon.com/tan-rank-lab/results/record.json">Machine-readable record</a><a href="https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/rank-sparse-dec15/research/rank_lab/dec15">View the source on GitHub</a></div>
+<p>On Linux, extract the archive and open its folder. Use Python 3.10 or later and GNU C++17 with OpenMP. NumPy is needed only for the numerical study.</p>
+<pre>sha256sum -c SHA256SUMS
+sh verify.sh
+python3 physics/recheck.py
+OPENBLAS_NUM_THREADS=1 python3 physics/coupling.py</pre>
+<p><a href="https://alberttansinhon.com/tan-rank-lab/results/SHA256.txt">Archive checksum</a> · <a href="https://github.com/Albertito-AI/atlas-open-mathematics/issues/31">Original public challenge</a> · <a href="https://alberttansinhon.com/tan-rank-lab/manual/">Issue 1 of the manual</a></p>
+<p><strong>Earlier work matters.</strong> Adriaensen, Ihringer, Martin and Villagrán give a four-coordinate covering array in <a href="https://arxiv.org/pdf/2602.01080#page=4"><i>Skirting the n-tuples</i>, §3, p. 4</a>. Its first array reproduces the earlier eight-tail example after relabelling. Covering rows alone does not ensure matrix rank. The proposed contribution here concerns the stronger rank condition.</p>
+<p><strong>For mind sports clubs.</strong> Pair up for <a href="https://alberttansinhon.com/math-arcade/rank/">Rank Rescue</a> and <a href="https://alberttansinhon.com/math-arcade/olympiad/rank/">The Nine Badges</a>. Then return to the <a href="https://alberttansinhon.com/tan-rank-lab/#challenge">21-term puzzle</a> and predict which sign changes the determinant from 25 to 1.</p></section>
+<section id="discussion"><p class="eyebrow">05 &nbsp; / &nbsp; Open problems</p><h2>Where might the argument fail?</h2>
+<p><strong>English</strong> · Can sixteen elementary products in the specified basis have rank 242 over any field? Can seventeen achieve that rank with a connected graph? For a counterexample, give the field, coefficients and a nonzero minor of order 242. For an earlier result, give the theorem and the correspondence between definitions.</p>
+<details lang="ru"><summary>Русский · Можно ли обойтись шестнадцатью слагаемыми?</summary><p>Может ли сумма шестнадцати элементарных кронекеровых произведений в указанном базисе иметь ранг 242 хотя бы над одним полем? Можно ли при семнадцати слагаемых получить ранг 242 и связный граф ненулевых элементов? Для контрпримера укажите поле, коэффициенты и ненулевой минор порядка 242. Если результат уже известен, приведите ссылку на теорему и поясните, как соотносятся определения.</p></details>
+<details lang="zh-Hans"><summary>简体中文 · 十六项够不够？</summary><p>在指定的基底下，是否存在一个域，使十六个带非零系数的基本克罗内克积之和的秩达到 242？若用十七项，能否在达到秩 242 的同时，使非零元素对应的无向图连通？如有反例，请列出所用的域、各项系数和一个非零的 242 阶子式。如已有相关结果，请注明定理出处，并说明两套定义如何对应。</p></details>
+<details lang="hi"><summary>हिन्दी · क्या सोलह पद पर्याप्त हैं?</summary><p>क्या दिए गए आधार में सोलह मूल क्रोनेकर गुणनफलों के भारित योग की रैंक किसी क्षेत्र पर 242 हो सकती है? क्या सत्रह पदों से रैंक 242 और एक संयोजित ग्राफ, दोनों मिल सकते हैं? प्रति-उदाहरण के लिए क्षेत्र, गुणांक और कोटि 242 का कोई अशून्य माइनर बताइए। यदि यह परिणाम पहले से ज्ञात है, तो प्रमेय का सन्दर्भ दीजिए और समझाइए कि दोनों परिभाषाएँ कैसे मेल खाती हैं।</p></details>
+<p>The graph has vertices 0 to 242 and an undirected edge wherever M has a nonzero entry. Use <a href="https://github.com/Albertito-AI/atlas-open-mathematics/issues/31">the open problem on GitHub</a> for a reproducible challenge. Please specify the record date and distinguish a calculation from an external mathematical review.</p></section>
+</main>
+<footer><strong>Tan Rank Lab</strong> · Research record 01 · 15 December 2026<br>
+<a href="https://orcid.org/0009-0001-8996-7933">Albert Tan Sin Hon</a>, project director and publisher. OpenAI Codex assisted with the arguments, code, numerical work, illustrations and explanations.
+<p>Computational research for public review. The general formula and historical priority remain unresolved. © 2026 Albert Tan Sin Hon where protected. The download includes rights and credit details.</p>
+<nav aria-label="More from the lab"><a href="https://alberttansinhon.com/tan-rank-lab/">Laboratory</a><a href="https://alberttansinhon.com/tan-rank-lab/manual/">Manual</a><a href="../results/index.html#record">Evidence and source files</a><a href="https://alberttansinhon.com/">Albert Tan Sin Hon</a></nav></footer>
+<script src="data.js"></script><script src="visual.js"></script><script src="checks.js"></script><script src="last16.js"></script>
+</body></html>
