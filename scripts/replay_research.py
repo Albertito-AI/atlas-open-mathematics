@@ -21,13 +21,23 @@ REPLAYS = (
 )
 
 
+def _unique_fields(pairs):
+    """Reject ambiguous evidence before the JSON decoder discards earlier values."""
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"Duplicate JSON field: {key!r}")
+        fields[key] = value
+    return fields
+
+
 def replay(script, evidence, root=ROOT):
     result = subprocess.run([sys.executable, str(root / script)], cwd=root,
                             text=True, capture_output=True, timeout=120)
     if result.returncode or result.stderr.strip():
         raise ValueError(f"Research replay failed for {script}: {result.stderr}")
-    actual = json.loads(result.stdout)
-    expected = json.loads((root / evidence).read_text())
+    actual = json.loads(result.stdout, object_pairs_hook=_unique_fields)
+    expected = json.loads((root / evidence).read_text(), object_pairs_hook=_unique_fields)
     # Python equality equates booleans/integers and 7/7.0; evidence types matter.
     if json.dumps(actual, sort_keys=True, allow_nan=False) != json.dumps(
         expected, sort_keys=True, allow_nan=False
