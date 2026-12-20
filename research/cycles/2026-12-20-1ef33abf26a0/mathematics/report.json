@@ -1,0 +1,51 @@
+{
+  "agent_learning_measured": false,
+  "attempt_ids": [
+    "attempt-d1d67cc070779418d09d4c06c3fe4d609f7f63e5ea7c24ed352fb1208dd6836f",
+    "attempt-0af4f23ce63067be45695f0816133986d6279357f1653646663e69511cd09511",
+    "attempt-d2d32c18b897d51ef61d3efe2366e2d252de9e01f23de0aaa6860ca2fa61f8f8",
+    "attempt-cb8aa29e28730647c6853012ae2fa61a47a83ea629da7724e7262771e1538215",
+    "attempt-0087932ff1691c69524bd2ef953d193e13659f37bb79eb854b9100aff6fea1da",
+    "attempt-0f3a6a1e364659b2362e8eeb79edbff286ad911abe962993e707a4e483d05edc",
+    "attempt-b405e5c78c75869137af399b6130d1008afb302f80c1b10525d1d429b53f675d",
+    "attempt-3bf25a9c0ac6c51af3ed7b994d5fdc33f3d85039b4cf9420ddf24cf3db073b72",
+    "attempt-8e390b1995422f2245bd7bed0f03fd4aa6238f0183d7ba5bcb2d1ea7e98e686b",
+    "attempt-5326b2a4cf3961b349a9b11a083552e0a69013bd7d226b8451d06264cc29ed4a",
+    "attempt-bfd96c1cf2e2561c42ded8f1c2a13b246f515ad1d96e83c5c03e0fde832b9fc4",
+    "attempt-a4cdcc1a61bb115d568c5683eab720456608881842196e0cad47e210fecaabd4"
+  ],
+  "baseline": {
+    "accepted": 0,
+    "attempted": 6
+  },
+  "case_ids": [
+    "case-bf51328c8e467952e8dd3181d0deb68973c0b867eac33dbc1fa6ad7d72b1c432",
+    "case-f987cd4b03cd9415951f8afe7ff240a0a1ad1b7aa9a7e9de064c3be9689b77ba",
+    "case-9a5f1ccf1eca75206ca5a47bad2ce9273e7919add181e71b848411afc3d8c81d",
+    "case-843438da4f5ad293b51d1175810766dc48a3a5e211b06a5b6b1954cf853d39d5",
+    "case-1196b18fd866aedfc136949b15292ec1b9d85a7f63111bcee21de6322db427de",
+    "case-fb4d313c3d3d08a7aeb575fba52fe31dfde396ddc5e1db26a03e833b950ad6d2"
+  ],
+  "formal_proof_assistant_used": false,
+  "language_model_weights_updated": false,
+  "lesson": {
+    "counterexample": "The diagonal shortcut is valid on diagonal systems with nonzero diagonal entries.",
+    "failure": "Dividing each right-hand side by its diagonal coefficient ignores coupled terms.",
+    "procedure": "Solve the coupled system, substitute into every original equation, and check the appropriate certificate.",
+    "scope": "Exact rational two-variable linear systems only."
+  },
+  "live_model": false,
+  "millennium_progress_claimed": false,
+  "mode": "deterministic_known_mathematics",
+  "novel_mathematics_claimed": false,
+  "pilot": "exact_2x2_linear_systems",
+  "revised": {
+    "accepted": 6,
+    "attempted": 6
+  },
+  "schema_version": 1,
+  "seed": 20261220,
+  "synthetic": true,
+  "transfer_scope": "public generated practice, not a protected or contamination-free evaluation",
+  "verification_method": "independent_exact_rational_certificate_check"
+}
