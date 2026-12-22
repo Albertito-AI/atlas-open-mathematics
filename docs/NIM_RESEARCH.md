@@ -40,3 +40,26 @@ Charles L. Bouton. “Nim, A Game with a Complete Mathematical Theory.” *Annal
 ## Teach these positions
 
 Try the two Nim Lab positions with a partner, then compare the arguments in the facilitator’s guide. [Player sheet](teaching/PLAYER_SHEETS.md#nim-lab) · [Teaching chapter](teaching/TEACHING_GUIDE.md#nim-lab) · [Public teaching hub](https://alberttansinhon.com/math-arcade/teaching/)
+
+## Wednesday challenge: who wants the last counter?
+
+*Teaching addendum, 23 December 2026. The November paper above uses the rule that taking the last counter wins.*
+
+**First, play.** Start with heaps of 1, 1 and 6. Take five from the large heap, then watch Atlas. Use **Undo my turn** and take six instead. Predict who will take the last counter each time. [Open the board](https://alberttansinhon.com/math-arcade/#play/nim/0/7) · [GitHub Pages board](https://albertito-ai.github.io/Albertito-AI/math-arcade/#play/nim/0/7)
+
+**Now change one rule on paper.** Use eight coins or draw eight dots. This time whoever takes the last counter **loses**. Would you take five or six? The online board still uses its original rule.
+
+**Try a transfer before reading on.** Add a third heap of one beside the heap of six, so the opening is 1, 1, 1, 6. Which of your two choices wins under each rule?
+
+<details>
+<summary>Check both predictions</summary>
+
+Taking five in the first opening leaves your opponent three single counters. Each move now removes exactly one. Your opponent takes the first and third, so takes the last. Taking six leaves two single counters and you take the last instead. Choose six on the board and five when taking the last loses.
+
+The extra singleton reverses both answers. Taking five now leaves four single counters, so you take the last. Taking six leaves three, so your opponent takes the last. Choose five under the original rule and six under the changed rule.
+
+Once every nonempty heap has one counter, an odd number of counters gives the last turn to the player about to move. An even positive number gives it to the other player. Changing the payoff changes which last turn you want.
+
+</details>
+
+Lead: the [22 December maintainer replay](ARCADE_PLAYTEST_2026-12-22.md). The original-rule exercise builds on the [Nim teaching chapter](teaching/TEACHING_GUIDE.md#nim-lab) and Bouton’s work cited above. Project direction: Albert Tan Sin Hon. Activity preparation: OpenAI Codex. [Educational content licence, CC BY 4.0](../LICENSE-CONTENT.md).
