@@ -1,0 +1,4 @@
+q 3 sets 14 plans 10 radius counts [(2, 4), (4, 6)]
+q 5 sets 204 plans 50 radius counts [(6, 4), (7, 2), (8, 10), (9, 4), (10, 10), (11, 8), (12, 12)]
+q 7 sets 50 plans 0 radius counts []
+Translation tests and 49-stall obstruction passed.

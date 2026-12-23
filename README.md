@@ -37,6 +37,12 @@ Teach mathematical thinking with 20 replayable positions. The six spoiler-free p
 
 For a group session, play the emissions case or print the two-page maths-circle guide. [Play Boardroom Bonus](https://alberttansinhon.com/math-arcade/boardroom/) · [Print the maths-circle guide](docs/MATHS_ARCADE_CLUB_GUIDE.md) · [Join the club pilot](https://alberttansinhon.com/math-arcade/club-pilot/) · [Propose a puzzle variant](https://github.com/Albertito-AI/atlas-open-mathematics/issues/new?template=problem.yml)
 
+## Five questions about missing information
+
+[**Read the five white papers and try the exercises**](research/five_questions/README.md). Can an extra clock make time harder to tell? Can identical league standings demand different evidence? Explore anonymous readings, a damaged ruler, disputed results, interrupted balancing and emergency swaps. Each paper gives a worked answer and a calculation to challenge. General questions and priority remain open.
+
+[**New evidence for the clocks and ruler**](research/five_questions/next/README.md) · Exact tables through period 46 and 18 marks, stronger proposed bounds, and a [literature update on earlier results](research/five_questions/next/audit/PRIOR_ART.md).
+
 ## Olympiad proof practice
 
 Choose a problem in algebra, combinatorics, geometry or invariants. Work from its statement and staged hints, then compare your argument with the full proof and attempt a related problem. The collection pairs each proof with its assumptions, assessment criteria and reproducible checks. [Read the Olympiad proof edition](research/olympiad/README.md)
