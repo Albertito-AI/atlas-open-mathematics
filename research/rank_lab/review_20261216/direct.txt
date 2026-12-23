@@ -1,0 +1,12 @@
+Counter({1: 648, 0: 54})
+Counter({0: 162})
+Counter({'covers': 4, '6-clique': 4})
+Counter({'covers': 413, 'no5': 356})
+Counter({1: 96, 0: 80, 2: 80, 3: 80, 4: 20})
+splits 96
+splits 161
+splits 170
+splits 219
+splits 82
+37 26196
+Counter({'aligned': 25230, 'balanced': 27}) V+W covers 0

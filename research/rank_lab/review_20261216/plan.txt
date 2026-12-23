@@ -1,0 +1,5 @@
+16 December 2026 | internal test plan, staged locally before the lead checks
+Input PR 35 at 6ab6fe8dbfa7b779104186d74a89e3f6f49949b9. Fixed elementary basis, omission indices, ordinary rank, arbitrary nonzero field coefficients.
+Five factors. Does any resplitting of a last16 support produce an absent admissible representative? Reapply every eligible first coordinate and digit order, all tail symmetries minimising C, including shared tails. Count orbits. Test structural rank by independent maximum bipartite matching. An unmatched deficit of at least two rules out 242 for all weights. A gap requires investigation.
+Seven factors. Replay both 49-term minors independently of the lower bound. Check 20-term slice exclusion by the critic's bipartite split test. Separately try replacing up to three terms by one fewer in each 49-list, keeping all other labels. Test coverage then forced column collisions. Retain unresolved covers.
+Deterministic finite checks. Seed 20261216 reserved, no sampling. CPython standard library, isolated, 120 seconds per command, one process, no spend. Earlier counts known. Not a preregistered study.

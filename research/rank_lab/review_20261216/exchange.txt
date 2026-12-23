@@ -1,0 +1,11 @@
+A binary 2186
+removed 1 cuts 49 covers 0 blocked 0
+removed 2 cuts 1176 covers 0 blocked 0
+cut (368, 656, 764) add (926, 530) collision (1009, 1045, 651)
+removed 3 cuts 18424 covers 2 blocked 2
+B binary 2186
+removed 1 cuts 49 covers 0 blocked 0
+cut (1286, 2032) add (1970,) collision (355, 491, 954)
+removed 2 cuts 1176 covers 2 blocked 2
+cut (655, 1286, 2032) add (1241, 574) collision (203, 809, 2025)
+removed 3 cuts 18424 covers 205 blocked 205
