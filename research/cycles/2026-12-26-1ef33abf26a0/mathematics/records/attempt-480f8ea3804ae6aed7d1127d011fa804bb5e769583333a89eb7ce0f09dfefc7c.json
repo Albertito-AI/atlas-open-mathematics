@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "certificate": {
+      "determinant": "113"
+    },
+    "solution": [
+      "3/2",
+      "67/8"
+    ],
+    "status": "unique"
+  },
+  "case": {
+    "A": [
+      [
+        8,
+        -7
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "b": [
+      12,
+      67
+    ],
+    "id": "case-d6d3179c120175d7564fcac2c2eee27ae708eba3a835eb014ed5e05986b32fc1",
+    "kind": "unique"
+  },
+  "epistemic_status": "candidate_rejected",
+  "id": "attempt-480f8ea3804ae6aed7d1127d011fa804bb5e769583333a89eb7ce0f09dfefc7c",
+  "live_model": false,
+  "method": "frozen_diagonal_baseline",
+  "novelty": "known_mathematics",
+  "phase": "public_transfer_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": false,
+    "reason": "exact substitution fails at least one original equation"
+  }
+}
