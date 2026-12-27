@@ -9,6 +9,10 @@ A round sphere has areal radius 10. One calibrated affine unit earlier and later
 
 Both a flat neighbourhood and a future trapped sphere fit these readings. To see why, hold all five points fixed on the two plots in the interactive edition. Move the tangent on one plot without moving the tangent on the other. A change in the distribution of focusing between the readings changes the energy assigned to the crossing. The proof that a spacetime can realise each pair of tangents is the crucial step.
 
+## Cite the working paper
+
+Albert Tan Sin Hon (2026). *Five Spheres and the Weight of Light: Sharp bounds on spherical energy from finite null data*. Version 1.0. Atlas Open Mathematics. [Zenodo record](https://zenodo.org/records/25683499) · [DOI 10.5281/zenodo.25683499](https://doi.org/10.5281/zenodo.25683499)
+
 ## What the paper claims
 
 The spacetime is smooth, four-dimensional and spherically symmetric. The radius stays positive throughout both segments. The two future light tangents have inner product −2 at their crossing. Affine lengths equal the speed of light times the calibrated affine intervals. Ordinary timestamps alone need not give these lengths.
