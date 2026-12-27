@@ -1,0 +1,634 @@
+% Compile twice with pdfLaTeX. The diagrams and bibliography are self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage{microtype}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=16pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{booktabs,graphicx,fancyhdr,titlesec,caption,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{CBD8DC}
+\definecolor{slate}{HTML}{445B6C}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered=true,
+ pdftitle={Five Spheres and the Weight of Light},
+ pdfsubject={What remains when one requires a centre and an infinity},
+ pdfauthor={Albert Tan Sin Hon}]{hyperref}
+\newcommand{\atlas}{\textsf{\textbf{ATLAS}}\enspace\textsf{OPEN MATHEMATICS}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\footnotesize\atlas}
+\fancyhead[R]{\color{slate}\footnotesize\itshape Five Spheres and the Weight of Light}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\enspace /\enspace Working paper 3.0}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\S\thinspace\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 2pt}{4pt}
+\captionsetup{font={small},labelfont={sf,bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false}
+\newtheoremstyle{atlas}{9pt}{8pt}{\itshape}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{atlas}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{E_{\mathrm{MS}}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\uv}{u,v}
+\newcommand{\half}{\tfrac12}
+\newcommand{\paperlink}{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v3}
+\newcommand{\arclink}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.045}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+{\noindent\color{sea}\footnotesize\atlas\hfill\sffamily WORKING PAPER\quad 3.0\par}
+\vspace{2pt}{\color{sea}\hrule height .65pt}
+\vspace{8mm}
+{\noindent\fontsize{25}{30}\selectfont\bfseries\color{ink}Five Spheres and the Weight of Light\par}
+\vspace{3pt}
+{\noindent\large\itshape What remains when one requires a centre and an infinity\par}
+\vspace{5mm}
+{\noindent\textbf{Albert Tan Sin Hon}\hfill \small 27 December 2026\par}
+{\noindent\small\color{slate}Atlas Open Mathematics\quad $\cdot$\quad
+\href{https://orcid.org/0009-0001-8996-7933}{ORCID 0009-0001-8996-7933}\par}
+\vspace{6mm}
+\noindent\smallcap{Abstract}\par
+\begingroup\small\noindent
+Four spheres of radius nine lie at unit affine distance from a fifth of radius ten. Can the fifth have a flat neighbourhood in one spacetime and be future trapped in another, if each has a regular centre and a complete asymptotically flat initial surface? We prove that it can for the real massless scalar field. The two initial surfaces may even agree near infinity. For two streams of radial null dust the same measurements are impossible. The difference enters through a mixed term in the equation for the metric. We determine the exact set of central derivatives, exhibit a necessary reversal of the spatial radius in the scalar case and show that every realisation satisfying null convergence is null incomplete towards both past and future. Thus even perfect knowledge of the energy at infinity leaves a local ambiguity, whilst two short observations already decide a question about the lifetime of light rays.
+\par\endgroup
+\vspace{4mm}
+\noindent{\small\textit{Keywords.} Spherical symmetry, Misner--Sharp energy, characteristic data, null focusing, inverse problems.}
+\section{Of the two meanings of a centre}
+The middle of an observation need have no relation to the middle of the space observed. To see how much may depend upon the distinction, let us assign to a sphere the area $400\pi$, and to four others, taken in pairs on the two light fronts through it, the equal area $324\pi$. We know also the affine distances of the latter spheres from the first. They are all unity. The position of the sphere of zero area has been left entirely out of the account.
+
+If we restrict our attention to a sufficiently thin neighbourhood of the rays, we may vary the energy of the middle sphere from zero to twice the value at which its radius has null gradient \cite{v2}. It would be a considerable oversight to suppose that we may now put a centre on one side of the figure and an infinity on the other at pleasure.
+
+Indeed the matter by which one proves the local assertion refuses this continuation. Yet on exchanging the two streams of radiation for a single wave, we recover almost the whole interval. We shall enquire first what the end of a ray can tell us, then what must take place between two rays, and lastly how an entire space can be fitted to the small part of it which the observations describe.
+\vfill
+\noindent{\footnotesize\sffamily\color{slate}\href{https://zenodo.org/records/25684170}{The local problem in version 2.0}\hfill
+\href{https://zenodo.org/records/25683499}{First edition}\quad$\cdot$\quad Independent verification invited}\par
+\vspace{2mm}{\color{mist}\hrule}
+\newpage
+\section{Which way is out?}\label{sec:setting}
+Take a smooth, time-oriented, globally hyperbolic spacetime in four dimensions, with spherical symmetry, signature $(-,+,+,+)$ and zero cosmological constant. It is to possess a smooth, complete, invariant spacelike Cauchy surface $\Sigma$ of type $\R^3$, with the usual rotation action, a regular centre and one asymptotically flat end. The area radius $r$ tends to infinity there. A Cauchy surface meets every inextendible causal curve once. Completeness of the induced spatial metric says nothing of the duration of those curves.
+
+On the space of orbits a point with $r>0$ stands for an entire sphere of area $4\pi r^2$. At the sphere $O$ of radius $R$, let $U$ be future unit timelike and $S$ the perpendicular unit vector pointing towards the end. Both are radial. Continue $U+S$ and $U-S$ affinely as future light tangents, with respective parameters $u$ and $v$ zero at $O$. Their inner product there is $-2$. Increasing $u$ and decreasing $v$ point topologically outwards. Whether $r$ increases in either direction is a question of geometry.
+
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,>=Stealth,font=\small]
+\fill[pale] (0,0)--(2,1.7)--(4,0)--(2,-1.7)--cycle;
+\fill[mist!45] (0,0)--(-2,1.7)--(-4,0)--(-2,-1.7)--cycle;
+\draw[slate,->](-5.3,0)--(5.4,0) node[above,align=center,font=\footnotesize\sffamily]{towards\\the end};
+\draw[slate,very thick](-5.4,-1.7)--(-5.4,1.7) node[above, font=\footnotesize\sffamily]{centre};
+\draw[dashed,sea] (2,1.7)--(4,0)--(2,-1.7);
+\draw[dashed,slate] (-2,1.7)--(-4,0)--(-2,-1.7);
+\draw[very thick,sea,->](-2,-1.7)--(2,1.7)node[above]{$F_u$};
+\draw[very thick,clay,->](2,-1.7)--(-2,1.7)node[above]{$F_v$};
+\foreach \a/\b in {2/1.7,-2/-1.7,-2/1.7,2/-1.7,0/0} {\fill[ink](\a,\b)circle(2.1pt);}
+\node[below] at (-2,-1.7) {$P_u$};\node[below] at (2,-1.7) {$P_v$};
+\node[above=2pt] at (0,0){$O$};
+\node[sea,fill=pale,inner sep=3pt] at (2,0){outer};
+\node[slate,fill=mist!45,inner sep=3pt] at (-2,0){inner};
+\draw[->,ink] (0,1.2)--(0,1.85)node[above,font=\footnotesize\sffamily]{future};
+\end{tikzpicture}
+\caption{Each solid diagonal carries three readings. The shaded regions are the two mixed characteristic rectangles. The dashed sides on the right are forced by causality. The horizontal direction records order, without giving a scale for $r$.}\label{fig:diamonds}
+\end{figure}
+Measure length in units of the common affine separation. The data are
+\begin{equation}
+ r(0,0)=R>2,\qquad r(\pm1,0)=r(0,\pm1)=R-1,
+ \label{eq:data}
+\end{equation}
+with positive radius throughout both segments. Use $G=c=1$ unless restoring dimensions. Put $x=r_u(O)$, $y=r_v(O)$. The spherical mass $m$ and the compactness $\C$ obey \cite[eqs.~(4), (27)]{hay}
+\begin{equation}
+ 1-\frac{2m}{r}=g^{-1}(\dd r,\dd r),\qquad
+ \C(O)=\frac{2m(O)}{R}=1+(Ur)^2-(Sr)^2=1+xy .
+ \label{eq:mass}
+\end{equation}
+If the physical unit of length is $L_0$, the energy at $O$ is $c^4 L_0 R\C(O)/(2G)$. In particular the variable in this inverse problem is a quasi-local energy. The Arnowitt--Deser--Misner mass at spatial infinity will be denoted by $M$.
+
+\newpage
+\section{Statement of the result}\label{sec:main}
+In the class of \S\ref{sec:setting} assume Einstein's equations and the dominant energy condition. We use its usual future-causal convention, so that the stress tensor is non-negative on pairs of future causal vectors. All realisations below are smooth. No change of affine calibration is permitted after the observations have been made.
+
+\begin{theorem}[The global range]\label{th:range}
+For \eqref{eq:data} the set of ordered pairs of derivatives at the crossing is exactly
+\begin{equation}
+ \boxed{\quad \mathcal D=(-1,1)^2\ \cup\ \{(1,-1)\},\qquad
+             \C(O)\in[0,2).\quad}
+ \label{eq:answer}
+\end{equation}
+Already a single minimally coupled real massless scalar field realises the entire set. One may prescribe any $M>0$ and require identical Schwarzschild initial data sufficiently far out on the end. Each example has a Euclidean neighbourhood of the regular centre on $\Sigma$ and a vacuum neighbourhood of $O$ in spacetime. At $(1,-1)$ the latter neighbourhood is flat.
+\end{theorem}
+
+\begin{theorem}[Matter and duration]\label{th:limits}
+No such realisation exists with only two non-negative radial null dust streams. For any matter satisfying just the null energy condition in the stated geometry, the future outward ray from $F_u$ and the past outward ray from $P_v$ each have at most $R-1$ units of affine parameter remaining. For the massless scalar field and $R\ge10$, a sphere with $r_u<0<r_v$ must occur in the closed outer rectangle of Figure~\ref{fig:diamonds}.
+\end{theorem}
+
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[scale=1.4,font=\small,>=Stealth]
+\fill[pale](-1,-1)rectangle(1,1);
+\fill[clay!15](-1,-1)rectangle(0,0);
+\fill[sea!23](0,0)rectangle(1,1);
+\draw[slate,dashed,thick](-1,-1)rectangle(1,1);
+\draw[slate,->](-1.3,0)--(1.37,0)node[right]{$x$};
+\draw[slate,->](0,-1.26)--(0,1.32)node[above]{$y$};
+\node at (-.5,-.72)[clay,font=\footnotesize\sffamily]{trapped};
+\node at (.5,.53)[sea,align=center,font=\footnotesize\sffamily]{past\\trapped};
+\fill[clay](-.5,-.5)circle(1.4pt);
+\fill[ink](1,-1)circle(2pt);\node[anchor=west] at (1.1,-1){$(1,-1)$};
+\foreach \x/\y in {1/1,-1/-1,-1/1}\draw[draw=slate,fill=white](\x,\y)circle(2pt);
+\begin{scope}[shift={(2.55,0)}]
+\node[anchor=west,ink,font=\footnotesize\sffamily] at (0,1){Compactness at the crossing};
+\foreach \x/\y/\n in {0/.32/local,0/-.54/global} {
+\draw[sea,line width=1.3pt](0,\y)--(2,\y);
+\fill[sea](0,\y)circle(1.7pt);\node[above right,font=\footnotesize\sffamily,slate]at(0,\y){\n};
+\foreach \z in {0,1,2}{\node[below]at(\z,\y){$\z$};}}
+\fill[sea](2,.32)circle(1.7pt);\draw[sea,thick,fill=white](2,-.54)circle(1.7pt);
+\end{scope}
+\end{tikzpicture}
+\caption{The labels of the rays are fixed by the asymptotic end. The open square and the single solid corner survive. Projecting by $1+xy$ conceals how many boundary pairs have gone. The small red point gives $\C=5/4$.}\label{fig:slopes}
+\end{figure}
+The qualification about the exterior is substantial. An observer knowing all the initial fields far out, in addition to the five readings, could still be unable to distinguish zero energy at the crossing from an energy arbitrarily close to $c^4 L_0 R/G$. We show in \S\ref{sec:gap} how much more may be hidden in an arbitrarily small interval.
+\newpage
+\section{How a finite comparison limits the length of a ray}
+An invariant Cauchy time $T$ may be chosen with $\Sigma=\{T=0\}$ by M\"uller's theorem \cite[Theorem 1]{muller}. Carry a radial coordinate $\rho$ on $\Sigma$ along the normal flow, parametrised by $T$. Each maximal flow line meets every time level by the Cauchy property. In the quotient we have
+\begin{equation}
+ -N^2\dd T^2+B^2\dd\rho^2,\qquad 0\le\rho<\infty,\qquad
+ \frac{\dd\rho}{\dd T}=\pm N/B
+ \label{eq:flow}
+\end{equation}
+on radial null curves, with $N,B>0$. The fixed point set stays at $\rho=0$. The outward ray in either time direction strictly increases $\rho$. It cannot end at a point of the regular centre. This is where the topology enters the argument.
+
+For an affine null tangent $k$ the expansion is $2k(r)/r$. The radial focusing equation \cite[eq.~(10a)]{hay} reads
+\begin{equation}
+ \frac{\dd^2 r}{\dd w^2}=-\frac r2\operatorname{Ric}(k,k)=-4\pi r T(k,k)\le0 .
+ \label{eq:focus}
+\end{equation}
+Here $w$ denotes affine parameter and $T(k,k)$ denotes the stress contraction. Thus $-1\le x,y\le1$. More importantly, the derivative at the far end of either outward arm, in its direction of travel, is at most its secant slope $-1$. If $a$ is the additional affine distance, the continuation must satisfy
+\begin{equation}
+ 0<r(a)\le R-1-a.
+ \label{eq:life}
+\end{equation}
+An outward ray cannot continue to $a=R-1$. This proves the duration assertion even if the energy condition assumed in Theorem~\ref{th:range} is weakened to null convergence. Compare the one-sided trapped-surface theorem \cite[Theorem 7.2]{galloway}. The direct argument identifies which rays fail, and bounds their remaining lengths.
+
+\subsection{The missing corner exists}
+Take $0<s,t\le1$. From $(0,-t)$ follow the future outward ray. From $(s,0)$ follow the past outward ray. Both run across the intervening range of Cauchy times by \eqref{eq:flow}, since neither meets the centre. At the earlier time the second lies farther out, and at the later time the first lies farther out. Indeed comparison with the broken ray through $O$ gives strict separation by uniqueness for the two scalar differential equations in \eqref{eq:flow}. The two new rays therefore meet exactly once.
+
+The intersection varies smoothly with both labels by transversality. Members of either one family preserve their order by uniqueness, with nonzero transverse derivative by the variational equation for the flow. Including the given axes gives a regular double-null chart on the full outer rectangle. No extension across a singular boundary has been presumed. For the necessity proofs we shall never require the corresponding assertion on the centre side.
+
+\newpage
+\section{What the end removes from the local interval}
+In double-null coordinates adapted to the normalisation at $O$ write
+\begin{equation}
+ g=-4q\,\dd u\,\dd v+r^2\dd\omega^2,\qquad
+ q(u,0)=q(0,v)=1,\qquad 2m=r(1+r_u r_v/q),
+ \label{eq:chart}
+\end{equation}
+where $\dd\omega^2$ is the unit round metric. The conditions on $q$ express affinity. A sphere with $r_u r_v<0$ is untrapped. Call it \emph{reversed} if $r_u<0<r_v$. At such a sphere every outward radial spacelike derivative of $r$ is negative.
+
+\begin{lemma}\label{lem:positive}
+Under the dominant energy condition $m\ge0$ throughout, and $m>0$ at every reversed sphere.
+\end{lemma}
+\begin{proof}
+In an untrapped region the mass is non-increasing along radial spatial or null directions of decreasing radius. Indeed \cite[eq.~(11), Proposition 5]{hay}
+\[
+ m_u=\frac{2\pi r^2}{q}(T_{uv}r_u-T_{uu}r_v),
+ \qquad m_v=\frac{2\pi r^2}{q}(T_{uv}r_v-T_{vv}r_u).
+\]
+Use non-negativity of the three stress components and the opposite signs of the derivatives. On $\Sigma$, start at a negative mass sphere and go in the direction of decreasing radius. One cannot leave the untrapped component through $2m=r$. One cannot reach infinity with decreasing radius, nor a regular centre, where $m\to0$. This exhausts the radial half-line. The same argument for zero mass at a reversed sphere is stronger still. The direction of decrease points towards the end, ruling out the centre from the start.
+
+At a sphere off $\Sigma$ choose the time direction towards $\Sigma$ and in it the null direction of decreasing radius. For a purported negative mass the signs persist until one reaches the centre or $\Sigma$, both impossible. For reversed zero mass this null ray goes topologically outwards, stays reversed, and reaches $\Sigma$ with non-positive mass. This too has been excluded. The proof makes no asymptotic assumption on other time levels.
+\end{proof}
+
+Set $X=r^2$. The mixed equation \cite[eq.~(10b)]{hay} gives
+\begin{equation}
+ X_{uv}=-2q+8\pi r^2 T_{uv}\ge-2q .
+ \label{eq:cross}
+\end{equation}
+If $x=-1$, integration backwards along $u=0$ yields $r_u(0,-1)\le(-R+1)/(R-1)=-1$. Concavity gives $r_v(0,-1)\ge1$, contradicting the lemma. Likewise $y=1$ is impossible at $(1,0)$. If $x=1$, then $r_u(0,1)\ge1$ and $r_v(0,1)\le-1$. Non-negative mass forces equality. The final derivative equals its secant, so the whole forward $v$ arm is straight and $y=-1$. Similarly $y=-1$ forces $x=1$. This proves necessity in \eqref{eq:answer}.
+
+\newpage
+\section{Two streams which cannot be continued}\label{sec:dust}
+We now retain the actual matter in the local existence proof of the preceding edition. It consists of two non-interacting streams of null dust moving radially, either of which may vanish. Their densities are non-negative. Only the two pure null components of the stress tensor can be nonzero. This assumption is needed just on the outer rectangle, provided the dominant energy condition holds everywhere.
+
+On that rectangle use $s=u$, $t=-v$. Both parameters now increase outwards, one to the future and one to the past. Put $A(s)=r(s,0)$, $D(t)=r(0,t)$ in these variables. Equations \eqref{eq:chart} and \eqref{eq:cross}, with the angular equation \cite[eqs.~(1.4)--(1.5)]{mos}, give
+\begin{align}
+ X_{st}&=2q, & r_{st}&=\frac{q-r_s r_t}{r}=\frac{2mq}{r^2}, \label{eq:mixed}\\
+ (\log q)_{st}&=-\frac{4mq}{r^3},&
+ q(s,0)&=q(0,t)=1.\label{eq:dust}
+\end{align}
+The two equations have opposite signs. By Lemma~\ref{lem:positive}, $r_{st}\ge0$ and $q\le1$. At the meeting of the two unmeasured sides this gives
+\begin{align*}
+ r(1,1)&=2(R-1)-R+\int_0^1\!\!\int_0^1\frac{2mq}{r^2}\dd s\dd t\ \ge R-2,\\
+ r^2(1,1)&=2(R-1)^2-R^2+2\int_0^1\!\!\int_0^1 q\dd s\dd t\ \le (R-2)^2 .
+\end{align*}
+Since $R>2$, both must be equalities. Thus $m=0$, $q=1$ throughout. Now $r_{st}=0$ gives $r=A+D-R$ and $A'D'=1$ everywhere. Both slopes are constant, hence both are $-1$. At $O$ this requires the excluded orientation $(-1,1)$.
+
+\begin{center}
+\setlength{\fboxsep}{9pt}
+\colorbox{pale}{\begin{minipage}{.90\linewidth}\small
+\textbf{\color{sea}The test at radius ten.} Add the two observed losses of one unit. The equation for $r$ allows no smaller remaining radius than eight. The equation for $r^2$ allows no larger remaining area than $256\pi$. Equality would make the direction towards infinity the direction of decreasing radius in a region of zero mass.
+\end{minipage}}
+\end{center}
+
+The contradiction precedes any encounter of dust with the centre. The analysis of an inner reflecting boundary in \cite{mos} concerns a different difficulty. It would also be insufficient here to reject a particular choice of the density profiles. The argument has used none of their details.
+
+The square of the radius has served twice, first as the directly observed quantity up to a factor, and then as a second test of the very same missing corner. We turn to the term in the field equations which enables a wave to pass this test.
+\newpage
+\section{The sign which the five areas omit}\label{sec:wave}
+Let $\phi$ be a real massless scalar field and set $\Phi=\sqrt{4\pi}\,\phi$. It obeys $\Box_g\Phi=0$, with
+\begin{equation}
+ 4\pi T_{ab}=\Phi_a\Phi_b-\tfrac12 g_{ab}(\nabla\Phi)^2 .
+ \label{eq:stress}
+\end{equation}
+Spherical symmetry of the field follows here even if assumed only of the metric. The angular restriction of $\operatorname{Ric}=2\dd\Phi\otimes\dd\Phi$ is rotationally invariant and has rank at most one. A multiple of the round metric with that property vanishes.
+
+For any unit observer the energy density is $(\Pi^2+|\nabla_\Sigma\Phi|^2)/(8\pi)$ and the flux magnitude is $|\Pi||\nabla_\Sigma\Phi|/(4\pi)$, where $\Pi$ is the normal derivative of $\Phi$ and the spatial gradient is in the observer's rest space. The elementary square inequality gives the dominant energy condition. There is no potential and no charge.
+
+Work with either $(s,t)=(u,-v)$ or $(s,t)=(-u,v)$, both non-negative. In either case $T_{uv}=0$. Equation \eqref{eq:mixed} holds, but \eqref{eq:dust} acquires a term $-2\Phi_s\Phi_t$ on its right. Put
+\[
+ X=r^2,\quad Z=\log(qr/R),\quad H=r\Phi,\quad
+ K=\frac{q-r_s r_t}{r^2}.
+\]
+The reduced equations are
+\begin{equation}
+ \boxed{\quad X_{st}=2q,\quad Z_{st}=-q/X-2\Phi_s\Phi_t,\quad
+ H_{st}=KH,\qquad q=R e^Z/\sqrt X .\quad}
+ \label{eq:system}
+\end{equation}
+Indeed $H_{st}=r_{st}\Phi$ by the wave equation. In the logarithmic equation the terms in $r_s r_t$ cancel on adding $(\log r)_{st}$. Compare \cite[eqs.~(2.4)--(2.6), (2.10)--(2.14)]{ku} with charge and gauge potential zero and $\Omega^2=4q$ before reversing one coordinate.
+
+The remaining equations are constraints. For $i=s,t$ put
+\begin{equation}
+ U_i=\tfrac12(X_{ii}-Z_i X_i)+X\Phi_i^2 .
+ \label{eq:constraint}
+\end{equation}
+Direct differentiation gives $\partial_t U_s=\partial_s U_t=0$. For instance in the first identity use $q_s=q(Z_s-X_s/(2X))$ and $2X\Phi_{st}=-X_s\Phi_t-X_t\Phi_s$. Hence it suffices to impose $A''=-A\Phi_s^2$ and $D''=-D\Phi_t^2$ on the respective axes. Finally differentiation of $2m=r(1-r_s r_t/q)$ gives
+\begin{equation}
+ m_s=\frac{r^2r_t}{2q}\Phi_s^2,\qquad
+ m_t=\frac{r^2r_s}{2q}\Phi_t^2 .
+ \label{eq:derm}
+\end{equation}
+
+The radius on either axis determines a square. It leaves us at liberty to choose the relative signs of two derivatives. If these signs are opposite on the mixed axes, the mixed term in \eqref{eq:system} favours an increase of $q$. We need to show that this increase pays for all the mass lost before we can join the data to a complete space.
+
+\newpage
+\section{A family of waves with unequal slopes}\label{sec:pulses}
+Fix $1<b<R/2$. An arm extends from $0$ to $b$, slightly beyond its last observation. Its signed initial slope in the direction away from $O$ is denoted by $d$. On the two sides take respectively
+\begin{equation}
+ (d,e)=(x,-y) \quad\hbox{and}\quad (d,e)=(-x,y).
+ \label{eq:assignment}
+\end{equation}
+For an interior pair all four slopes exceed $-1$. At the exceptional corner the inner side has both slopes $-1$ and is simply the flat solution $r=R-s-t$, $q=1$, $\Phi=0$. Elsewhere construct the following arm for each $d>-1$.
+
+Choose smooth cutoffs $0\le\chi,\psi\le1$, with $\chi=0$ up to $1$ and $\chi=1$ from $2$ onwards, $\psi=1$ near zero and $\psi=0$ from $1/2$ onwards. Put
+\begin{align}
+ \varepsilon_d&=\frac{\varepsilon}{1+d},&
+ h_d(w)&=\frac{\chi(w/\varepsilon_d)\psi(w)}{w},&
+ J_d&=\int_0^1(1-w)h_d^2\dd w,\label{eq:pulse}\\
+ C&=\int_0^\infty\frac{\chi(z)^2}{z^2}\dd z,&
+ W_d&=\frac{1+d}{J_d}h_d^2,&
+ P_d&=\sqrt{\frac{1+d}{J_d A_d}}\,h_d .\label{eq:weight}
+\end{align}
+Use the smooth zero extension at the origin. First define $A_d$ by $A_d(0)=R$, $A_d'(0)=d$ and $A_d''=-W_d$. Now $A_d(1)=R-1$ exactly. It stays positive up to $b$ for sufficiently small $\varepsilon$ by the estimates below. Give the $s$ axis the data $(A_d,+P_d)$ for radius and scalar derivative, the $t$ axis $(A_e,-P_e)$, and set $\Phi(O)=0$. Thus $A=A_d$, $D=A_e$. The constraints hold and the data agree smoothly across $O$, since each arm is straight and the field vanishes near zero. Recovering a field from a concave radius has a precedent in \cite[eq.~(2.12)]{affine}.
+
+\subsection{Two small quantities of different orders}
+Write
+\[
+ L=\log(1/\varepsilon),\quad \lambda=\sqrt{\varepsilon}\,L,\quad
+ \eta=\varepsilon L,\quad a=(RC)^{-1/2},\quad
+ g_\varepsilon(w)=\min(1,\varepsilon/w)
+\]
+with $g_\varepsilon(0)=1$. All constants in estimates may depend on the fixed slopes, $R,b$ and the cutoffs. There is no uniformity at a boundary slope. Substitution of $z=w/\varepsilon_d$ in the squared integral and direct integration of $1/w$ give
+\begin{equation}
+ \int_0^b h_d^2=\frac C{\varepsilon_d}+O(1),\quad
+ \int_0^b w h_d^2=L+O(1),\quad
+ \int_0^b h_d=L+O(1).
+ \label{eq:ints}
+\end{equation}
+The only unbounded logarithm comes from the interval where both cutoffs are one. Thus $(1+d)/J_d=(\varepsilon/C)(1+O(\eta))$. This is the reason for the unequal lower cutoffs. The first term has lost all dependence on $d$.
+
+\newpage
+\section{Control of the characteristic rectangle}\label{sec:rect}
+Integration gives, on $0\le w\le b$,
+\begin{align}
+ A_d'(w)+1&=\int_w^b W_d-\int_0^b zW_d(z)\dd z
+             =O(g_\varepsilon(w)+\eta),\nonumber\\
+ A_d(w)&=R-w+O(\eta),\qquad
+ P_d(w)=a\sqrt\varepsilon\,h_d(w)(1+O(w+\eta)).
+ \label{eq:axisbound}
+\end{align}
+The integral of $g_\varepsilon$ is $O(\eta)$. The scalar primitive on any interval from $0$ to $w\ge L^{-1/2}$ is
+\begin{equation}
+ \int_0^w P_d(z)\dd z=a\lambda+O(\sqrt\varepsilon(1+|\log w|)).
+ \label{eq:primitive}
+\end{equation}
+Consequently the square of a field increment is of order $\lambda^2$, whereas the displacement of the radius is only of order $\eta=\lambda^2/L$.
+
+\begin{lemma}\label{lem:rect}
+For fixed $d,e>-1$ and sufficiently small $\varepsilon$, the mixed problem has a smooth solution throughout $[0,b]^2$. With $r_0=R-s-t$,
+\begin{equation}
+ |r-r_0|+|q-1|=O(\lambda^2),\qquad |H|=O(\lambda).
+ \label{eq:compare}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the integral equations obtained by integrating each mixed derivative twice. Local existence for smooth data follows by contraction on small rectangles in the functions and their first derivatives. The right sides of \eqref{eq:system} are smooth in those arguments for $X>0$. The integration and its two first derivatives each supply at least one small side length. The same proof restarts from any pair of adjacent characteristic edges. This argument works with either time orientation.
+
+Bootstrap on initial subrectangles with $(R-2b)/2\le r\le2R$ and $1/2\le q\le2$. Integration of $X_{st}=2q$ bounds $r_s,r_t$ by \eqref{eq:axisbound}, hence bounds $K$. The integral equation for $H$ gives $H=O(\lambda)$, since both edge values have this bound. Here we use the elementary estimate $F\le A+B\int_0^s\int_0^t F$ for a non-negative continuous $F$, which yields $F\le A\sum_{j\ge0}(Bst)^j/(j!)^2$ by iteration. Differentiating once and dividing by $r$ gives
+\begin{equation}
+ \Phi_s=\frac{A_d(s)}r P_d(s)+O(\lambda),\qquad
+ \Phi_t=-\frac{A_e(t)}r P_e(t)+O(\lambda).
+ \label{eq:wavegrad}
+\end{equation}
+Thus the integral of $|\Phi_s\Phi_t|$ over the rectangle is $O(\lambda^2)$, even though the derivatives need not be uniformly bounded as $\varepsilon$ tends to zero.
+\newpage
+Compare $X,Z$ with $r_0^2,\log(r_0/R)$, which solve the first two equations with $q=1$, $\Phi=0$. The axis discrepancies are $O(\eta)$. The functions $q$ and $q/X$ are Lipschitz functions of $X,Z$ on the bootstrap range. Applying the same integral estimate to the sum of the absolute discrepancies proves \eqref{eq:compare}. The bounds are now strict improvements. For fixed $\varepsilon$, \eqref{eq:wavegrad} also bounds the scalar derivatives pointwise. Integration of the $Z$ equation bounds its first derivatives. The local contraction therefore has a positive continuation size for each fixed $\varepsilon$. Covering the square in successive small rectangles closes the argument. Higher derivatives follow by differentiating the equations, the highest pure derivatives satisfying linear transport equations with bounded coefficients at each step.
+\end{proof}
+
+\section{The mass left after the waves pass}\label{sec:residual}
+Uniform comparisons of the metric would be insufficient to settle the question. The flat comparison has precisely zero mass. We must retain the first surviving term and its sign.
+
+\begin{lemma}[Residual mass]\label{lem:mass}
+With $\delta=L^{-1/2}$ and $d,e>-1$ fixed, uniformly for $\delta\le z\le b$,
+\begin{equation}
+ \boxed{\qquad m(z,z)=\frac{R-z}{RC}\,\varepsilon\log^2(1/\varepsilon)
+                  + O(\delta\lambda^2).\qquad}
+ \label{eq:residual}
+\end{equation}
+In particular the mass at a fixed diagonal cut beyond $1$ is positive and tends to zero.
+\end{lemma}
+\begin{proof}
+First compare derivatives. Integrating $X_{st}$ once and using \eqref{eq:axisbound} and \eqref{eq:compare} gives
+\begin{align}
+ r-r_0&=O(\eta+st\lambda^2),\nonumber\\
+ r_s+1&=O(\eta+g_\varepsilon(s)+t\lambda^2),\qquad
+ r_t+1=O(\eta+g_\varepsilon(t)+s\lambda^2).
+ \label{eq:grad}
+\end{align}
+For example $rr_s=A_d A_d'+\int_0^t q(s,w)\dd w$. In particular
+$K=O(g_\varepsilon(s)+g_\varepsilon(t)+\lambda^2)$.
+Consequently
+\begin{align}
+ H&=H(s,0)+H(0,t)+O(\lambda^3),\nonumber\\
+ H_s&=H_s(s,0)+O\big(\lambda[g_\varepsilon(s)+\lambda^2]\big),
+ \label{eq:transport}
+\end{align}
+and likewise for $H_t$. These estimates follow by integrating $KH$, using $\int g_\varepsilon=O(\eta)$. Outside the two thin strips, on $[\delta,b]^2$, \eqref{eq:primitive} and $P_d(s)/\lambda=O(1/(sL))=O(\delta)$ give
+\begin{equation}
+ H/\lambda=a(t-s)+O(\delta),\qquad
+ H_s/\lambda=-a+O(\delta),\quad H_t/\lambda=a+O(\delta).
+ \label{eq:cancel}
+\end{equation}
+Here the leading edge contributions are $(R-s)a$ and $-(R-t)a$. Their values cancel on the diagonal, but their derivatives do not.
+
+\newpage
+At $(\delta,\delta)$, \eqref{eq:grad} yields $r-r_0=O(\delta^2\lambda^2)$ and both derivative errors are $O(\delta\lambda^2)$. On the small square $[0,\delta]^2$ the two radius ratios in \eqref{eq:wavegrad} equal $1+O(\delta)$. Hence
+\begin{equation}
+ \int_0^\delta\!\!\int_0^\delta \Phi_s\Phi_t\,\dd s\dd t
+ =-a^2\lambda^2+O(\delta\lambda^2).
+ \label{eq:jump}
+\end{equation}
+Indeed the product of the two principal terms gives this by \eqref{eq:primitive}, since $\log L/L=O(\delta)$. A remainder $O(\lambda)$ integrated in its own variable contributes $O(\delta\lambda)$. Subtract the reference equation for $Z$. Its geometric integrand changes by $O(\lambda^2)$ over area $\delta^2$, and the axis terms change by $O(\eta)$. Thus, at the small corner,
+\begin{align*}
+ \log q&=2a^2\lambda^2+O(\delta\lambda^2),\\
+ m(\delta,\delta)&=Ra^2\lambda^2+O(\delta\lambda^2).
+\end{align*}
+The first line uses $\log(r/r_0)=O(\delta^2\lambda^2)$ there. The second uses $2m=r(1-r_s r_t/q)$. This is the mass acquired in the small square.
+
+On the remaining diagonal, $H/\lambda=O(\delta)$ by \eqref{eq:cancel}. Therefore
+$r\Phi_s/\lambda=-a+O(\delta)$ and $r\Phi_t/\lambda=a+O(\delta)$. By \eqref{eq:derm} and \eqref{eq:grad},
+\begin{equation}
+ \frac{\dd}{\dd z}m(z,z)=-a^2\lambda^2+O(\delta\lambda^2).
+ \label{eq:loss}
+\end{equation}
+Integration from $\delta$ proves \eqref{eq:residual}.
+\end{proof}
+
+\subsection{A check on the sign}
+Reverse the sign of the field on the $t$ axis alone. This change leaves every radius on both axes fixed. The same estimates through \eqref{eq:grad} hold since the bounds there used absolute values. The sign of the principal term in \eqref{eq:jump} changes. It follows that
+\[
+ m(\delta,\delta)=-Ra^2\lambda^2+O(\delta\lambda^2)<0
+\]
+for sufficiently small $\varepsilon$. On the outer side this is a decisive obstruction by Lemma~\ref{lem:positive}. Thus even the complete radius records on the two axes, which would of course determine both central slopes, need not decide whether a prescribed choice of the scalar data on them can be extended. For the latter question the relative sign matters.
+
+The growth of one logarithm more than the error in the radii is essential to the present proof. Weak pulses of a fixed shape cannot be substituted merely by appealing to continuity at the flat solution. The numerical experiment in \S\ref{sec:num} illustrates the danger of doing so.
+\newpage
+\section{Fitting a space to the two rectangles}\label{sec:glue}
+Take the spacelike line $v=-u$, including the spheres above it. On both sides cut at $|u|=b_1$, where $1<b_1<b$. By \eqref{eq:grad}, the radius is decreasing as one leaves this annulus at either cut. At both cuts $0<2m<r$ for small $\varepsilon$ by Lemma~\ref{lem:mass}, except at the flat inner cut, where $m=0$. Recall that the word inner refers to the end of the annulus towards the centre.
+
+For clarity we derive the joining equations. Write $\ell$ for signed proper distance increasing towards infinity and $n$ for the future unit normal. Use the sign convention $k=\tfrac12{\cal L}_n h$ for extrinsic curvature. On a monotone piece use $r$ as coordinate and put
+\[
+ V=n(r),\quad \Pi=n(\Phi),\quad F=\frac{\dd\Phi}{\dd r},\quad
+ D_*=(\partial_\ell r)^2=1-\frac{2m}{r}+V^2.
+\]
+Then
+\begin{align}
+ h&=\frac{\dd r^2}{D_*}+r^2\dd\omega^2,\qquad
+ k^\theta{}_\theta=k^\varphi{}_\varphi=V/r,\qquad
+ k^r{}_r=V_r+r\Pi F, \label{eq:k}\\
+ m_r&=\frac{r^2}{2}\left[(\Pi-VF)^2+
+                \left(1-\frac{2m}{r}\right)F^2\right].
+ \label{eq:ode}
+\end{align}
+Here subscripts $r$ are derivatives on the slice. In fact the radial momentum equation is $2(k^r{}_r-V_r)/r=2\Pi F$. The scalar curvature of $h$ is $2(1-D_*-r(D_*)_r)/r^2$. On adding $(\operatorname{tr}k)^2-|k|^2$, one obtains $4m_r/r^2+4V(k^r{}_r-V_r)/r$. Equating this to $2(\Pi^2+D_* F^2)$ proves \eqref{eq:ode}. These identities hold with either sign of $\partial_\ell r$.
+
+\subsection{A smooth collar}
+Continue $V,\Pi,F$ from the slightly larger rectangle and multiply them by a smooth cutoff equal to one next to the cut and zero a short distance farther on, in the direction of decreasing radius. Integrate \eqref{eq:ode} from the cut, and integrate $F$ to obtain the scalar itself. Uniqueness gives exact agreement on the overlap. For each fixed $\varepsilon$ the right side of \eqref{eq:ode} is bounded on a compact neighbourhood of the initial $r,m$, independently of the collar width, since it contains no derivatives of the cutoff. Thus a sufficiently short collar preserves $0<2m<r$. Beyond it the data are a constant scalar and a time-symmetric Schwarzschild piece of small positive mass $\mu\le m(b_1,b_1)$. The two collar masses may differ. In the exceptional flat case simply prolong the flat side.
+ 
+\newpage
+\section{The centre, the neck and the end}\label{sec:ends}
+On the centre side, choose $0<p_1<p_2<R-2b_1$ safely below the collar radii. Take $\varepsilon$ small enough that $2\mu<p_1$. Set $V=F=0$ and choose a smooth scalar momentum $\Pi$ compactly supported in $(p_1,p_2)$ with
+\[
+ \tfrac12\int_{p_1}^{p_2} r^2\Pi(r)^2\dd r=\mu .
+\]
+A single nonzero bump, multiplied by a constant, suffices. Integrating \eqref{eq:ode} inwards gives zero mass below $p_1$, with a flat ball all the way to a regular centre. In the support $2m/r<1$, so the radial coordinate is legitimate. The flat exception requires no bump.
+
+On the other side it would be wrong to join immediately to an increasing Schwarzschild radius. Going towards the end the radius is still decreasing. Prolong the vacuum by solving
+\begin{equation}
+ \partial_\ell^2 r=\mu/r^2,\qquad
+ r(0)=2\mu,\quad \partial_\ell r(0)=0 ,
+ \label{eq:neck}
+\end{equation}
+with a translation of the origin of $\ell$. Its first integral is $(\partial_\ell r)^2=1-2\mu/r$. At the minimum, the metric $\dd\ell^2+r^2\dd\omega^2$ is smooth. The decreasing branch joins the collar and the increasing branch continues to infinity.
+
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[scale=.92,>=Stealth]
+\foreach \x/\y in {0/0,.25/.51,.5/.94,.75/1.29,1/1.56,1.25/1.75,1.5/1.91,1.75/2.02,2/2.10,2.25/2.15,2.5/2.18,2.75/2.2,3/2.21,3.25/2.2,3.5/2.15,3.75/2.06,4/1.94,4.25/1.8,4.5/1.65,4.75/1.5,5/1.35,5.25/1.2,5.5/1.05,5.75/.91,6/.78,6.25/.67,6.5/.59,6.75/.54,7/.52,7.25/.54,7.5/.59,7.75/.67,8/.78,8.25/.91,8.5/1.05,8.75/1.2,9/1.35,9.25/1.5,9.5/1.65,9.75/1.8,10/1.95,10.25/2.1,10.5/2.25,10.75/2.4,11/2.55}{
+\draw[sea!45!white,fill=pale] (\x,0) ellipse [x radius={.23*\y},y radius=\y];}
+\foreach \x/\y in {3/2.21,7/.52,11/2.55}{\draw[ink,thick](\x,0)ellipse [x radius={.23*\y},y radius=\y];}
+\draw[clay,->] (7,1.8) node[above,font=\small]{neck $r=2\mu$}--(7,.59);
+\node[below,ink,font=\footnotesize\sffamily] at (3,-2.28){large interior spheres};
+\node[below,ink,font=\footnotesize\sffamily] at (7,-.79){vacuum};
+\node[right,align=left,ink,font=\footnotesize\sffamily] at (11.73,0){one\\end};
+\fill[ink](0,0)circle(2pt);\node[below left,font=\footnotesize\sffamily]at(.25,-.36){centre};
+\end{tikzpicture}
+\caption{Schematic projection of a spatial slice. One angular direction has been suppressed. The circles stand for round sections. Only the order and turning of the radius are intended. The vacuum minimum obeys \eqref{eq:neck}.}\label{fig:neck}
+\end{figure}
+To fix $M>0$ in advance first take $\mu<M$. Beyond a common radius $p_3>2M+R$, add a smooth momentum bump in $(p_3,p_3+1)$ with the same integral as above replaced by $M-\mu$, again with $V=F=0$. No further turning occurs there. Shift the scalar by a constant to make it zero near infinity. Beyond $p_3+1$ every example now has the identical Schwarzschild data of mass $M$. There is one end and the induced metric is complete.
+\newpage
+\section{Why the development contains the experiment}\label{sec:dev}
+The joining argument so far concerns one hypersurface. A local existence theorem alone does not say that a uniform interval of its evolution contains the observed rays. In our family the local existence times could tend to zero. We give the inclusion argument.
+
+The data on the two measured axes are smooth through $O$. Besides the two mixed squares, solve on narrow strips adjoining the axes in the two remaining quadrants, with both parameters future or both past. This requires only the local integral argument of Lemma~\ref{lem:rect}. For fixed $\varepsilon$ one can cover each compact axis by a finite chain of small rectangles. At the zero-width edge the transverse derivatives solve linear transport equations with smooth bounded coefficients on the axis. Equivalently, in the integral construction along a short piece one uses a common bound for those edge values and shortens the transverse width at each of finitely many joins. Compare \cite[Proposition 2.1 and Remark 2.1]{ku}. Smooth agreement across the axes follows by uniqueness for the transport equations for successive transverse derivatives. The two data functions are the same on both sides of each join.
+
+Choose $1<b_0<b_1$ and a sufficiently small $\alpha>0$. Within $|u|,|v|<b_0$ retain the open region
+\begin{equation}
+ uv<0 \quad\text{or}\quad \min(|u|,|v|)<\alpha .
+ \label{eq:region}
+\end{equation}
+It contains both measured segments including the ends. Its diagonal $u+v=0$ is Cauchy. Indeed along a future causal curve $u,v$ are non-decreasing. From $u+v>0$ follow such a curve backwards. In the positive quadrant the smaller coordinate can only decrease. In a mixed quadrant the coordinates stay within the square until the diagonal is reached. A curve stopping short has a limit in a compact subregion, with the angular speed bounded when parametrised by $u+v$, and extends. The past half is identical with time reversed.
+
+Now take a development of the completed data by \cite[Theorem 2.3]{ring}. Local geometric uniqueness \cite[Theorem 2.4]{ring}, applied to the common open annulus, identifies a band about the closed shorter diagonal with a band in this development. The strict buffer $b_0<b_1$ is useful. Use the completed development's adapted Cauchy time $T$, zero on $\Sigma$. Its derivative with respect to $u+v$ at fixed $u-v$ is strictly positive on the common band, since the direction is future timelike. Take $\tau>0$ so small that $|T|\le\tau$ over the shorter diagonal fits strictly inside the larger chart in both time and space.
+
+Glue the entire slab $|T|<\tau$ to \eqref{eq:region} along this common open band. The buffer ensures that if identified points have limits in both pieces, the limits are still identified. Thus the union is Hausdorff. Each causal curve in an added portion followed towards the diagonal enters the slab by the preceding monotonicity argument. It cannot leave before meeting $\Sigma$, since an exit to the added future or past is through the corresponding level $T=\tau$ or $T=-\tau$. The original slab has $\Sigma$ as a Cauchy surface. Hence this union is a development of the full data. It embeds into their maximal globally hyperbolic development \cite[Definition 2.5, Corollary 10.2]{ring}.
+
+\newpage
+\section{The price of the construction}\label{sec:neckproof}
+The data are invariant under rotations, and uniqueness preserves the symmetry. Near $O$ the scalar is constant by local uniqueness with constant characteristic values. The mass is constant there by \eqref{eq:derm} and its counterpart in the other quadrants. For $(1,-1)$ we may also check flatness directly by substituting $r=R+u-v$, $q=1$ in the vacuum equations near $O$. Every product in $(-1,1)$ occurs in the open square, and the remaining corner supplies $-1$. This completes Theorem~\ref{th:range}.
+
+Could one avoid an interior of large area behind a smaller sphere by a more judicious choice of pulses? Here is a restriction on \emph{all} real scalar solutions of the observation problem. It uses neither the small parameter nor the chosen completion.
+
+\begin{proposition}\label{prop:reverse}
+For $R\ge10$ some sphere in the outer rectangle is reversed. On any smooth invariant asymptotically flat Cauchy surface through that sphere the area radius has a maximum before it and a minimum after it, allowing non-strict extrema.
+\end{proposition}
+\begin{proof}
+Use the outer variables of \S\ref{sec:dust}. Let $S_*,T_*$ be the first parameters at which $A',D'$ respectively equal $-1$. They exist by concavity and the secants. On the preceding subrectangle both axis derivatives have absolute value at most one. Set
+\[
+ D_0=2(R-1)^2-R^2,\quad k_0=(R+1+8)/D_0,\quad
+ P=r\Phi_s,\quad Q=r\Phi_t .
+\]
+By $X_{st}=2q$, $r^2\ge D_0$. Bootstrap $q\le8$. Then $|r_s|/r,|r_t|/r\le k_0$ by integration, since both radii on the axes are at most $R+1$. Moreover $P_t=-r_sQ/r$, $Q_s=-r_tP/r$. On the first axis $\int P^2=\int -AA''\le2(R+1)$, and similarly on the other. By Cauchy--Schwarz the larger $J$ of $\int\sup_t|P|\dd s$ and $\int\sup_s|Q|\dd t$ satisfies $J\le\sqrt{2(R+1)}+k_0 J$. Integrate the $Z$ equation, dropping its negative geometric term. This yields
+\[
+ q\le\frac{(R+1)^2}{R\sqrt{D_0}}\,
+ \exp\!\left(\frac{4(R+1)}{D_0(1-k_0)^2}\right)< 7 .
+\]
+At $R=10$ the right side is less than $6.8$, and the factors decrease thereafter by division through by $R^2$ in $D_0$. This closes the bootstrap on growing subrectangles. At $(S_*,T_*)$ we obtain $rr_s,rr_t\le -(R-1)+8<0$, proving reversal. The result includes a zero-length side by direct restriction to the axis. Finally $r$ starts at zero, decreases strictly through the indicated sphere on any such slice, and tends to infinity. The extrema follow.
+\end{proof}
+This completes Theorem~\ref{th:limits}. The bound $10$ in this argument is sufficient. No optimal threshold is asserted.
+
+\newpage
+\section{How much can be hidden in a missing interval?}\label{sec:gap}
+A natural objection is that the five observations are too few. Let us accordingly give the observer the exact radius at every point of both light fronts except for a little interval of prescribed length about the crossing. Retain the central radius itself.
+
+\begin{theorem}[Common records away from the crossing]\label{th:gap}
+Fix $0<\rho<1$, $R>2$, $M>0$ and any finite collection of pairs in $(-1,1)^2$. There are scalar realisations from Theorem~\ref{th:range}, one for each pair, whose radius functions agree identically on all four arms for $\rho\le w\le1$. Their initial data agree near infinity. For fixed $\rho,R,M$ the supremum of the compactness differences over all such collections is $2$.
+\end{theorem}
+\begin{proof}
+Use the same $\varepsilon$ throughout and shorten the support of $\psi$ in \eqref{eq:pulse} to $[0,\rho/3]$. Write $B_d=\int wW_d(w)\dd w=O(\eta)$ and $B_*=2\max_d B_d$ over the finitely many signed slopes. Choose a non-negative smooth bump $p$ in $(\rho/2,\rho)$ normalised by $\int(1-w)p^2\dd w=1$ and put $B_p=\int wp^2\dd w>0$. Replace $W_d$ by
+\begin{equation}
+ \widetilde W_d=(1-\theta_d)W_d+(1+d)\theta_d p^2,\qquad
+ \theta_d=\frac{B_*-B_d}{(1+d)B_p-B_d}.
+ \label{eq:adjust}
+\end{equation}
+For sufficiently small $\varepsilon$ the coefficients lie in $[0,1)$ and are $O(\eta)$. The weighted moment $\int(1-w)\widetilde W_d=1+d$ preserves the reading at $1$. The first moment now equals $B_*$ for every arm. Beyond the support we obtain exactly
+\begin{equation}
+ \widetilde A_d(w)=R-w+B_*(1-w),\qquad \rho\le w\le1 .
+ \label{eq:identical}
+\end{equation}
+There is a smooth signed square root for the scalar derivative, since the two non-negative square roots have disjoint supports. Use their sum divided by $\sqrt{\widetilde A_d}$ with the signs of \S\ref{sec:pulses}. The new bump changes the derivative bound \eqref{eq:axisbound} for $A_d$ by $O(\eta)$, and the scalar primitive by $O(\sqrt\eta)=O(\delta\lambda)$. Its own supremum is $O(\delta\lambda)$, and for small $\varepsilon$ it misses $[0,\delta]$. On the original support the scalar factor changes relatively by $O(\eta)$. Thus \eqref{eq:cancel} and \eqref{eq:jump} retain their stated errors. Lemma~\ref{lem:mass} and the completion go through unchanged. Taking $(h,-h)$ and $(-h,-h)$ gives a difference $2h^2$ for $0<h<1$.
+\end{proof}
+The flat corner cannot be included with an interior pair. Its two inner arms must be straight by concavity. Agreement with a straight final segment of slope $-1$ and unit total loss forces the entire arm to be straight. This is why the last assertion concerns a supremum.
+\newpage
+\section{What became of the earlier examples?}
+\label{sec:retrospect}
+The three questions below differ in the amount of information retained. Confounding them would give quite different answers to the extension problem.
+
+\subsection{Keep the actual two streams}
+The earlier construction was defined in a neighbourhood of two crossing segments. An extension which retains only the stated dust throughout the outer rectangle is ruled out by \S\ref{sec:dust} under our global assumptions. This holds for every redistribution of the two streams between the readings.
+
+\subsection{Keep the readings and the central derivatives}
+The flat example $(1,-1)$ survives after a change of matter, in the sense of its neighbourhood and the five readings. We do not prescribe its old intervening curves. The old trapped example $(-1,-1)$ fails even with general dominant-energy matter. Indeed the past $v$ arm must have $r_v(0,-1)>1$, since equality would make the whole arm straight with initial derivative $+1$. At the same point $r_u\le-1$, giving negative mass. For a replacement take $(-1/2,-1/2)$. Now both future expansions are $-1/R$ at the crossing. For $R=10$ the two allowed examples have respective masses $0$ and $25/4$, and can agree exactly on a distant Schwarzschild end of any chosen positive mass.
+
+\subsection{Keep the records outside a gap}
+There is a stronger rigidity which does not require the four prescribed readings. At an untrapped zero-mass sphere follow either null direction of strictly decreasing radius. As long as the segment has positive radius, monotonicity and Lemma~\ref{lem:positive} force $m=0$. The untrapped signs cannot change. The two non-negative stress terms in the corresponding mass identity must vanish separately. Thus the affine focusing vanishes as well.
+
+For the normalised flat pair $(1,-1)$ the inner profiles must consequently be $R-w$ on their entire available lengths. The exterior records $R+\delta/2-2w$ of the concentration theorem in \cite[Theorem 4]{v2} cannot persist, even if one changes the matter. More generally, agreement on a segment of this straight inner profile with a common value at $w=0$ forces the initial derivative by concavity. In particular a trapped pair cannot have those same records on both inner arms.
+
+Theorem~\ref{th:gap} shows the precise sense in which the failure can be made arbitrarily slight in energy. The low-energy member may approach zero as closely as we please. Setting it equal to zero changes the answer. This distinction is lost if one passes to the closure of the set of permissible slopes before asking which records can agree.
+\newpage
+\section{A numerical attempt to spoil the example}\label{sec:num}
+Here we revert to $R=10$ and take the outer diagonal to $z=1.05$. The quantity of interest is small and obtained by subtraction. Computing $1-r_s r_t/q$ from rounded values would make the test useless. Instead the accompanying program integrates the differences $X-r_0^2$ and $Z-\log(r_0/R)$ directly, together with $H$. It retains $q-1,r_s+1,r_t+1$ separately.
+
+Choose $\chi(w)=B(w-1)/(B(w-1)+B(2-w))$, with $B(w)=\exp(-1/w)$ for $w>0$ and zero otherwise. Let $\psi(w)=1-\chi(4w)$. Quadrature gives $C\simeq0.63188678$. The predicted scalar limit of $m(z,z)/(\varepsilon L^2)$ is $1.416393$ for both crossings. The dust comparison keeps the same axis radii and omits the scalar term in the $Z$ equation.
+
+\begin{figure}[h!]\centering
+\begin{tikzpicture}[x=2.1cm,y=1.19cm,font=\footnotesize,>=Stealth]
+\foreach \y in {-1.5,-1,-.5,.5,1,1.5}{\draw[mist,thin](0,\y)--(4.14,\y);\node[left,slate]at(0,\y){$\y$};}
+\draw[slate,->](0,-1.75)--(0,1.82) node[above right]{$m/(\varepsilon L^2)$};
+\draw[slate](0,0)--(4.16,0)node[left,pos=0]{$0$};
+\draw[densely dashed,ink](0,1.41639)--(4.2,1.41639)node[right]{limit};
+\foreach \x/\a in {0/8,1/16,2/32,3/64,4/128}{\node[below] at(\x,-1.75){$\a$};}
+\node[right] at (4.3,-1.94){$L$};
+\draw[thick,sea] plot[mark=*,mark size=1.8pt] coordinates{(0,-.40943)(1,.454982)(2,.923654)(3,1.16702)(4,1.29095)};
+\draw[thick,clay] plot[mark=square*,mark size=1.9pt] coordinates{(0,-.489742)(1,.361369)(2,.863203)(3,1.13338)(4,1.27328)};
+\draw[dashed,sea,thick] plot[mark=o,mark options={solid},mark size=2pt] coordinates{(0,-1.60562)(1,-.844576)(2,-.433691)(3,-.219697)(4,-.110561)};
+\draw[dashed,clay,thick] plot[mark=square,mark options={solid},mark size=1.95pt] coordinates{(0,-1.42297)(1,-.79801)(2,-.422049)(3,-.216786)(4,-.109833)};
+\end{tikzpicture}
+\caption{The outer mass, rescaled. Teal circles denote $(1,-1)$ and rust squares $(-1/2,-1/2)$. Solid lines join scalar computations, dashed lines dust computations. The horizontal scale doubles at each step. Negative values disqualify those local solutions.}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Scalar field}&\multicolumn{2}{c}{Radial null dust}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$L$&Flat crossing&Trapped&Flat crossing&Trapped\\ \midrule
+8&$-0.40943$&$-0.48974$&$-1.60562$&$-1.42297$\\
+16&0.45498&0.36137&$-0.84458$&$-0.79801$\\
+32&0.92365&0.86320&$-0.43369$&$-0.42205$\\
+64&1.16702&1.13338&$-0.21970$&$-0.21679$\\
+128&1.29095&1.27328&$-0.11056$&$-0.10983$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses seventy panels per coordinate, with eight Lobatto nodes per panel in $\log(1+w/\varepsilon_d)$. Doubling from thirty-five panels changed the scalar values by at most $0.00015$ in these runs. This difference supplies no rigorous error bound. The program tests the mixed rectangle alone. The sign for sufficiently small $\varepsilon$ and the extension to a complete slice rest on the proofs above.
+\newpage
+\section{Which parts are familiar and which call for proof?}
+The identity \eqref{eq:mass}, the focusing equation, and the monotonicity underlying Lemma~\ref{lem:positive} are classical. Hayward's Propositions 5--7 \cite{hay} make plain why a sign argument must remember which way the radius changes. The affine reconstruction of a scalar from a prescribed radius in M\"adler and collaborators \cite{affine} gives a close one-cone comparison. The mass formula there uses a cone issuing from a centre. At our crossing the derivative in the other direction is independent of that prescription.
+
+Kehle and Unger \cite[Theorem 2A]{ku} glue a Minkowski sphere to a Schwarzschild horizon to prescribed finite differentiability in spherical symmetry. We ask a different question about simultaneous data on two characteristics. We pass to a spacelike slice before completing the ends. The turning of a decreasing Schwarzschild radius was described explicitly by Guven and \'O Murchadha \cite[\S4.1]{guven}. Ben-Dov \cite[eqs.~(23)--(24)]{ben} gives a particularly instructive warning about comparing the size of an interior sphere with the mass at infinity. Nothing in Theorem~\ref{th:range} challenges an inequality formulated using the appropriate enclosing area.
+
+The assertions proposed for scrutiny are the exact ordered slope set, the obstruction for dust from the missing outer corner, the logarithmic construction with its signed mass remainder, and the common records of Theorem~\ref{th:gap}. A search among the preceding results on characteristic data, spherical constraints, focusing and gluing has not established their historical priority. All proofs here concern the stated continuum equations. The discrepancy between matter models is a property of this inverse problem.
+
+\subsection{What is physically being required?}
+The real scalar field has causal energy flux, a regular hyperbolic evolution and smooth compactly supported initial field and momentum after a constant shift. It is a conventional idealisation. It offers no evidence that an ordinary star in our universe admits these readings. The family allows arbitrarily strong gradients on short scales. Its complete initial surfaces can contain very small necks. The affine calibration is given, with no model for how an observer obtains it.
+
+One may require a past in which every outward light ray can be followed indefinitely backwards. Under that additional requirement the class is empty by \eqref{eq:life}. Nothing here proves curvature blow-up at an incomplete endpoint, or a failure of extendibility in every larger Lorentzian manifold. A regular centre on initial data, a regular worldline for infinite proper time and a complete past for all null rays are distinct conditions.
+
+What remains worth asking is how far the four outer readings must move before a past-complete history becomes possible, and what range remains if there is a common bound on the matter gradients. One simple necessary condition already follows from the proof. On a past-complete outward ray the radius cannot decrease at any point. In the original experiment the earlier outward sphere would have to regain at least the entire unit of radius it has lost. A comparison over one short interval has told us more about this remote past than it has told us about the energy of the sphere before us.
+\newpage
+\begingroup\small
+\begin{thebibliography}{11}
+\setlength{\itemsep}{5pt}
+\bibitem{v2} A. Tan Sin Hon, \href{https://zenodo.org/records/25684170}{Five Spheres and the Weight of Light. Sharp bounds on spherical energy from finite null data}. Atlas Open Mathematics, version 2.0 (2026), \S\S3--5. DOI \mbox{10.5281/zenodo.25684170}.
+\bibitem{hay} S. A. Hayward, \href{https://arxiv.org/pdf/gr-qc/9408002}{Gravitational energy in spherical symmetry}. \emph{Physical Review D} \textbf{53} (1996), 1938--1949. Equations (4), (10a)--(11), (27) and Propositions 5--7.
+\bibitem{muller} O. M\"uller, \href{https://arxiv.org/pdf/1502.02716}{A note on invariant temporal functions}. arXiv:1502.02716, Theorem 1, p.~2.
+\bibitem{galloway} G. J. Galloway, \href{https://www.math.miami.edu/~galloway/vienna-course-notes.pdf}{Notes on Lorentzian causality}. Vienna Summer School on Mathematical Relativity (2014), Theorem 7.2, p.~31.
+\bibitem{mos} G. Moschidis, \href{https://arxiv.org/pdf/1704.08685}{The Einstein--null dust system in spherical symmetry with an inner mirror: structure of the maximal development and Cauchy stability}. arXiv:1704.08685, \S1.1, (1.4)--(1.5).
+\bibitem{ku} C. Kehle and R. Unger, \href{https://arxiv.org/pdf/2211.15742}{Gravitational collapse to extremal black holes and the third law of black hole thermodynamics}. arXiv:2211.15742, \S\S2.1--2.2, Proposition 2.1, Remark 2.1 and Theorem 2A.
+\bibitem{affine} T. M\"adler, O. Baake, H. Hosseini and J. Winicour, \href{https://arxiv.org/pdf/2405.19122}{Apparent horizon tracking in supercritical solutions of the Einstein-scalar field equations in spherical symmetry in affine-null coordinates}. arXiv:2405.19122, (2.12)--(2.13), p.~3.
+\bibitem{ring} H. Ringstr\"om, \href{https://people.kth.se/~hansr/mghd.pdf}{Existence of a maximal globally hyperbolic development}. Theorems 2.3--2.4, Definition 2.5, Lemma 2.8 and Corollary 10.2. The Einstein--scalar system with zero potential is used here.
+\bibitem{guven} J. Guven and N. \'O Murchadha, \href{https://arxiv.org/pdf/gr-qc/9411010}{The constraints in spherically symmetric classical general relativity II. Identifying the configuration space: a moment of time symmetry}. arXiv:gr-qc/9411010, \S4.1, discussion following (4.4).
+\bibitem{ben} I. Ben-Dov, \href{https://arxiv.org/pdf/gr-qc/0408066}{The Penrose inequality and apparent horizons}. \emph{Physical Review D} \textbf{70} (2004), 124031. See \S\S3--4, in particular p.~16 of the linked version.
+\end{thebibliography}
+\endgroup
+\vspace{4mm}
+\noindent\smallcap{Materials for checking the argument}\par
+\noindent\small
+The \href{\paperlink}{source archive} contains the text, the mixed-rectangle experiment, the recorded output and algebraic checks. The \href{\arclink}{Maths Arcade} distinguishes the old local experiment from the new global test. The earlier edition retains the general unequal-arm problem and its noisy sampling theory. Those results are local. This instalment is self-contained for the symmetric data \eqref{eq:data}.
+\vfill
+\noindent{\footnotesize\sffamily\color{slate}Atlas Open Mathematics\hfill Working paper 3.0\quad$\cdot$\quad 27 December 2026}
+\end{document}

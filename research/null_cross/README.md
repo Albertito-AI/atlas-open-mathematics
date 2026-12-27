@@ -1,6 +1,10 @@
 # Five Spheres and the Weight of Light
 
-**[Read version 2.0](v2/) · [Revised PDF](v2/Five_Spheres_v2.pdf)**
+**[Version 3.0 · Global spacetime geometry](v3/) · [Illustrated PDF](v3/Five_Spheres_v3.pdf) · [Zenodo](https://zenodo.org/records/25685599)**
+
+The five readings survive a regular centre and one asymptotically flat end with a massless scalar field. The two null dust streams fail. Every realisation under null convergence is null incomplete in both time directions. See version 3.0 for the precise hypotheses.
+
+**[Version 2.0 · Local recovery](v2/) · [Version 2.0 PDF](v2/Five_Spheres_v2.pdf)**
 
 This page documents version 1.0. The second version proves a sharper two-reading result with an exact centre and treats finite adaptive sampling. The experiments link to the current edition.
 
