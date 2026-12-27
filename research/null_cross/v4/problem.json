@@ -1,0 +1,21 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 4,
+  "base_commit": "e4e49c4fbb49c0346aab6368f17cf1132aecc4d7",
+  "prior_revision": "https://zenodo.org/records/25685599",
+  "statement": "Do the original five readings or the ambiguity of trapping survive bounded matter gradients and a regular perfect-fluid collapse history?",
+  "domain": "Classical spherical Einstein–Euler solutions with zero cosmological constant, compact matter, a regular centre and one asymptotically flat end.",
+  "assumptions": [
+    "Two radial null geodesics calibrated at the meeting by the same unit fluid observer, measured at equal affine spacings on both sides.",
+    "A fixed pressure law p = b² ρ^(4/3), tested in the causal range for sufficiently small fixed b.",
+    "Positive interior density, uniformly bounded comoving first derivatives and past causal geodesic completeness.",
+    "Treat separately an infinitely flat edge and a physical vacuum with an analytic collar."
+  ],
+  "reason": "The version 3.0 symmetric readings force finite past outward null lifetime. Separate the numbers from the inverse question.",
+  "acceptance": "Give a proof or obstruction with exact finite records. State which gradients are bounded, what history is established, and how the observation error scales.",
+  "sources": [
+    "sources.md",
+    "record.md"
+  ],
+  "novelty_status": "uncertain"
+}

@@ -1,0 +1,108 @@
+% Compile twice with pdfLaTeX. The graph and the QR code are drawn in TeX.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage{microtype}
+\usepackage[left=18mm,right=18mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{slate}{HTML}{445B6C}
+\definecolor{mist}{HTML}{B8CACE}
+\usepackage[colorlinks=true,allcolors=sea,
+ pdftitle={9, 10, 9. Must the middle be the peak?},
+ pdfauthor={Albert Tan Sin Hon},
+ pdfsubject={Atlas Maths Challenge. Warm-up from Atlas Open Mathematics},
+ pdflang={en-GB}]{hyperref}
+\usepackage{qrcode}
+\newcommand{\puzzle}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/puzzle/}
+\newcommand{\forum}{https://github.com/Albertito-AI/atlas-open-mathematics/issues/40}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{sea}\fontsize{10}{12}\selectfont\textls[92]{#1}}}
+\newcommand{\challenge}[3]{%
+  \par\noindent\hangindent=11mm\hangafter=1%
+  \makebox[11mm][l]{\sffamily\bfseries\color{clay}#1}%
+  \textbf{#2}\enspace#3\par}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}
+\color{ink}
+\raggedright
+\labeltext{Atlas Maths Challenge}\enspace{\color{sea}$\cdot$}\enspace\labeltext{Warm-up}\hfill
+{\sffamily\small Albert Tan Sin Hon\enspace$\cdot$\enspace Atlas Open Mathematics}\par
+\vspace{2.5mm}
+{\color{sea}\hrule height .75pt}
+\vspace{7mm}
+{\fontsize{46}{48}\selectfont\bfseries\color{sea}9, 10, 9}\hfill
+{\fontsize{22}{26}\selectfont\bfseries Must the middle be the peak?}\par
+\vspace{6mm}
+Sketch a curve through the three dots. Its slope must never increase as you move from
+left to right. More precisely, let $f$ be twice continuously differentiable on $[-1,1]$ with\par
+\vspace{3mm}
+{\centering\large
+$f(-1)=9, \qquad f(0)=10, \qquad f(1)=9, \qquad f''(t)\leq 0.$\par}
+\vspace{4mm}
+
+% The vertical scale is cropped. The horizontal and vertical axes frame
+% the plot, so the point at t=0 is unobstructed for a pencil sketch.
+\noindent\makebox[\textwidth][c]{%
+\begin{tikzpicture}[x=7.1cm,y=2.39cm,>=Stealth,font=\small]
+  \path[use as bounding box](-1.25,8.44)rectangle(1.2,11.35);
+  \foreach \x in {-1,-.875,...,1}
+    \draw[mist!52,line width=.30pt] (\x,8.75)--(\x,11);
+  \foreach \y in {8.75,9,...,11}
+    \draw[mist!52,line width=.30pt] (-1,\y)--(1,\y);
+  \foreach \y in {9,10,11}{
+    \draw[mist,line width=.45pt] (-1.08,\y)--(1,\y);
+    \draw[slate] (-1.1,\y)--(-1.08,\y);
+    \node[ink,left=2pt] at (-1.1,\y) {$\y$};
+  }
+  \draw[slate,line width=.7pt,->] (-1.08,8.75)--(1.09,8.75)node[ink,right=2pt]{$t$};
+  \draw[slate,line width=.7pt,->] (-1.08,8.75)--(-1.08,11.14)node[ink,above=1pt]{$f(t)$};
+  \foreach \x in {-1,0,1}{
+    \draw[slate] (\x,8.75)--(\x,8.69);
+    \node[ink,below=1.5pt] at (\x,8.69) {$\x$};
+  }
+  \foreach \x/\y in {-1/9,0/10,1/9}
+    \filldraw[fill=clay,draw=white,line width=.85pt] (\x,\y)circle(3.85pt);
+\end{tikzpicture}}\par
+\vfill
+\challenge{01}{The middle tangent.}{Must $f'(0)=0$? Prove it or give a counterexample.
+Check that your curve satisfies every condition on the whole interval.}
+\vspace{4mm}
+\challenge{02}{The steepest slope.}{How large can $f'(0)$ be for a polynomial of degree at
+most three? Give a polynomial that attains your bound and prove it is optimal.}
+\vspace{4mm}
+\challenge{03}{Higher degrees.}{Raise the degree limit to four. What is the largest possible
+value of $f'(0)$ now? Can you solve the problem for every degree limit $n\geq 2$?}
+\vspace{4mm}
+\challenge{04}{Smooth curves.}{Now allow any infinitely differentiable $f$ that meets the original
+conditions. What is the least upper bound for $f'(0)$? Can a curve attain it?}
+\vfill
+{\color{mist}\hrule height .65pt}
+\vspace{4mm}
+\labeltext{WHY FIVE SPHERES?}\par
+\vspace{1.5mm}
+{\fontsize{11.5}{15}\selectfont
+In \textit{Five Spheres and the Weight of Light}, two light rays give the same three radius readings,
+$9,10,9$. They share the middle sphere, so there are five spheres in all. If the two radius curves
+have slopes $x$ and $y$ there, the middle sphere has compactness $1+xy$ in the calibrated model.
+Solving the polynomial puzzle alone does not establish that a spacetime realises those curves.\par}
+\vspace{4mm}
+{\color{sea}\hrule height .75pt}
+\vspace{4mm}
+\begin{minipage}[c]{.82\textwidth}
+\sffamily\fontsize{11}{13.5}\selectfont
+\textbf{Interactive puzzle, hint and solutions}\enspace Try the full Olympiad-style round online.\\
+\href{\puzzle}{\puzzle}\par
+\vspace{2.4mm}
+\textbf{Share your proof or counterexample}\\
+\href{\forum}{\forum}
+\end{minipage}\hfill
+\begin{minipage}[c]{22mm}
+\centering
+\color{black}\qrcode[height=21mm,level=M]{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/puzzle/}
+\end{minipage}\par
+\end{document}

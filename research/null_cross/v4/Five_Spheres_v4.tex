@@ -1,0 +1,888 @@
+% Compile twice with pdfLaTeX. The diagrams and bibliography are self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage{microtype}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=16pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{booktabs,graphicx,fancyhdr,titlesec,caption,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{CBD8DC}
+\definecolor{slate}{HTML}{445B6C}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered=true,
+ pdftitle={Five Spheres and the Weight of Light},
+ pdfsubject={Can five areas tell us when a fluid first traps light?},
+ pdfauthor={Albert Tan Sin Hon}]{hyperref}
+\newcommand{\atlas}{\textsf{\textbf{ATLAS}}\enspace\textsf{OPEN MATHEMATICS}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\footnotesize\atlas}
+\fancyhead[R]{\color{slate}\footnotesize\itshape Five Spheres and the Weight of Light}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\enspace /\enspace Working paper 4.0}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\S\thinspace\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 2pt}{4pt}
+\captionsetup{font={small},labelfont={sf,bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false}
+\newtheoremstyle{atlas}{9pt}{8pt}{\itshape}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{atlas}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{E_{\mathrm{MS}}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\uv}{u,v}
+\newcommand{\half}{\tfrac12}
+\newcommand{\arclink}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.045}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+{\noindent\color{sea}\footnotesize\atlas\hfill\sffamily WORKING PAPER\quad 4.0\par}
+\vspace{2pt}{\color{sea}\hrule height .65pt}
+\vspace{8mm}
+{\noindent\fontsize{25}{30}\selectfont\bfseries\color{ink}Five Spheres and the Weight of Light\par}
+\vspace{3pt}
+{\noindent\large\itshape Can five areas tell us when a fluid first traps light?\par}
+\vspace{5mm}
+{\noindent\textbf{Albert Tan Sin Hon}\hfill \small 27 December 2026\par}
+{\noindent\small\color{slate}Atlas Open Mathematics\quad $\cdot$\quad
+\href{https://orcid.org/0009-0001-8996-7933}{ORCID 0009-0001-8996-7933}\par}
+\vspace{6mm}
+\noindent\smallcap{Abstract}\par
+Suppose that the areas of two spherical fronts of light are known where they meet and at equal affine distances on either side. May the meeting precede the onset of trapping in one collapse and follow it in another? There is an obstruction. The particular five areas of the preceding paper require an outward ray whose area decreases at the past cut. No wholly untrapped past of the usual kind admits them.
+
+For other readings the order of the two events is undecidable from the areas. I construct smooth, spherically symmetric perfect fluids with the same pressure law, total mass and rate of fall at the meeting. They have regular centres, a Schwarzschild end and a dilute, causally geodesically complete past. In units of the meeting radius their compactnesses can be $1-ch^2$ and $1+ch^2$ at exactly the same readings, for all sufficiently small spacings $h$. A bound on the third affine derivatives gives the matching order of uncertainty. The proof treats both a smooth taper and a physical vacuum surface, where the squared sound speed vanishes linearly. In the latter case the metric is three times continuously differentiable across the surface. Both constructions require rapid infall.
+
+\vspace{4mm}
+\noindent\smallcap{The distinction in one picture}\par
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y/\lab in {1.25/A,0/B}{
+\draw[slate,->] (0,\y)--(12.7,\y);
+\node[left] at (-.12,\y){\bfseries\lab};}
+\draw[ink,dashed] (6,-.4)--(6,1.7) node[above]{meeting};
+\draw[clay,line width=2pt] (8.3,1.25)--(12.2,1.25);
+\draw[clay,line width=2pt] (3.7,0)--(12.2,0);
+\foreach \x/\y in {8.3/1.25,3.7/0}{
+\draw[clay,fill=white,thick] (\x,\y) circle (3pt);
+\node[above,clay] at (\x,\y+.06){first marginal sphere};}
+\fill[sea] (6,1.25) circle (3pt);\fill[clay] (6,0) circle (3pt);
+\node[below,sea] at (3,1.25){all round spheres ordinary};
+\node[below,clay] at (9.2,0){trapped spheres exist};
+\node[left,slate] at (12.7,1.62){future};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}Order of events on the fluid slices, schematically. Both collapses pass through first marginality. Only the position of the measurement relative to it differs.}
+
+\vfill
+\noindent{\footnotesize\color{slate}Mathematical working paper. The existence and inverse arguments are proposed for scrutiny. No observational detection or independent certification is claimed.}
+
+\newpage
+\section{On the question that is to be decided}
+
+One might expect the mass within a sphere to reveal itself by the contraction of a ray which tries to leave it. There is a difficulty even in the word \emph{contraction}. We may say that the sphere was larger when we last saw it, or that at this instant it is diminishing. To pass from the one assertion to the other is to make an inference about all the intervening spheres.
+
+Let the area of a round orbit be $4\pi r^2$. We use signature $-+++$, set the speed of light and Newton's constant to one and take the cosmological constant to vanish. Our spacetimes have a smooth invariant Cauchy surface of type $\R^3$ with the usual rotations, one regular centre and one asymptotically flat end. Outward refers to the end, even where the area is decreasing. At the meeting $O$ take the unit \emph{past} fluid tangent $n$ and the outward radial unit vector $e$ perpendicular to it. In vacuum an observer would have to be specified. Trace the affinely parametrised rays with
+\begin{equation}\label{rays}
+ k_\sigma(0)=n+\sigma e,\qquad \sigma=\pm1,\qquad
+ g(k_+,k_-)=-2 .
+\end{equation}
+Positive parameter points to the past. Count the middle orbit just once. The data are the labelled numbers
+\begin{equation}\label{data}
+ R=r(O),\quad r_+(h),\ r_+(-h),\ r_-(h),\ r_-(-h),
+ \qquad h>0 .
+\end{equation}
+Lengths are known in the calibration \eqref{rays}. Time stamps without this calibration would pose another problem.
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,font=\small]
+\fill[pale] (0,0)--(3,1.85)--(3,-1.85)--cycle;
+\draw[sea,very thick,-{Stealth}] (-3,-1.85)--(3,1.85);
+\draw[ink,very thick,-{Stealth}] (3,-1.85)--(-3,1.85);
+\foreach \x/\y/\lab/\anch in {3/1.85/{r_+(h)}/right,-3/1.85/{r_-(h)}/left,-3/-1.85/{r_+(-h)}/left,3/-1.85/{r_-(-h)}/right}{
+\draw[fill=white,thick] (\x,\y) circle (2.7pt) node[\anch=5pt]{$\lab$};}
+\fill[clay] (0,0) circle (3pt) node[above=6pt]{$R$};
+\node[slate] at (0,1.8){past};\node[slate] at (0,-1.8){future};
+\draw[slate,->] (2,0)--(4.3,0) node[right]{outward};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}Each point represents a two-sphere. The slopes of the drawn lines show directions in the quotient spacetime. They encode no rates of change of area.}
+
+\subsection{Two questions}
+
+Can we retain the actual numerical readings once a regular history is required? If these must change, can we retain the failure of determination? The first question has a short answer. Most of this paper is needed for the second. In particular, solving two ordinary differential equations for the rays would leave the principal difficulty untouched. Both rays must pass through the \emph{same} fluid.
+
+\newpage
+\section{What a regular past forbids}
+
+Write $d_\sigma=r'_\sigma(0)$, $U=nr$ and $\Gamma=er$. The spherical mass $m$ and compactness $\C$ obey \cite[eq.~(4)]{hay}
+\begin{equation}\label{mass}
+ \C=\frac{2m}{r}=1-g^{-1}(\dd r,\dd r)=1+d_+d_-=1+U^2-\Gamma^2 .
+\end{equation}
+The future outward and inward derivatives are $-d_-$ and $-d_+$, respectively. Multiplication by $2/r$ gives the null expansions. Call their signs $(+,-)$ ordinary and $(-,-)$ future trapped. Where $U,\Gamma>0$, the alternatives $\C<1$, $\C=1$ and $\C>1$ distinguish ordinary, marginal and future trapped spheres.
+
+\begin{proposition}[Exclusion of the old record]\label{old}
+Assume null convergence. If an ordinary invariant Cauchy surface lies to the past of the entire experiment, then $r_+(h)>R$. Past null completeness alone implies $r_+(h)\ge R$, with strict inequality if the outward past arm has strictly positive null Ricci curvature near $O$.
+\end{proposition}
+\begin{proof}
+The outward radial null curve cannot turn into an inward one or hit the centre. Indeed, split by an invariant temporal function with Cauchy levels and transport a radial label along its normal flow \cite[Theorem 1]{mul}. The angular momentum is zero. The outward past family has strictly increasing spatial label along its past direction. This statement about the label involves no assumption on $r$.
+
+On the quotient the radial Ricci contraction is $-2r''/r$ along an affine null geodesic. Thus, writing $\mathsf T$ for stress-energy,
+\begin{equation}\label{focus}
+ r''=-4\pi r\,\mathsf T(k,k)\le0 .
+\end{equation}
+The outward past derivative is positive at the earlier ordinary surface reached by this ray. It is at least as large all the way back towards $O$. Alternatively, a negative derivative anywhere forces zero radius within finite further affine distance, impossible for a complete outward ray. A strict decrease of a non-negative derivative near the origin of the parameter gives the last assertion.
+\end{proof}
+
+At $R=10$, $h=1$, the four nines of version 3.0 \cite{v3} force $r'_+(1)\le-1$. At most nine further affine units remain. We do not assume that a slice merely earlier than $O$ precedes the past cuts. That distinction matters.
+
+There is a second loss. In the increasing-radius fluid chart below, $m$ is the integral of $4\pi r^2\rho$ from the centre. A positive density near the meeting precludes even a zero mass there. We shall ask whether the threshold at $\C=1$ can be crossed unseen.
+
+\newpage
+\section{Statement of the construction}
+
+Measure length in units of $R$, so that $R=1$. The density $\rho$ is total rest-frame energy density. Use the single law
+\begin{equation}\label{law}
+ p=b^2\rho^{4/3},\qquad H=\rho+p,\qquad w=\frac{\dd p}{\dd\rho}=\frac43 b^2\rho^{1/3}.
+\end{equation}
+The symbol $w$ denotes the square of the sound speed. In these units $b$ is a positive number. The passage back to a fixed dimensional law is made in \S\ref{scale}.
+
+\begin{theorem}[Two histories for one record]\label{main}
+For each sufficiently small fixed $b>0$ there are $c,h_0>0$ with the following property. For every $0<h<h_0$ there is one record \eqref{data} realised, for each $|\mu|\le c$, by a smooth spherical solution of the Einstein--Euler equations with law \eqref{law}. In every realisation
+\begin{equation}\label{mainformula}
+ r(O)=1,\qquad U(O)=1/b,\qquad \boxed{\ \C(O)=1+\mu h^2\ } .
+\end{equation}
+The choice of record depends on $h$, and is made by sampling a single reference solution. The following assertions hold together.
+\begin{enumerate}
+\item The fluid fills a ball. Its centre is regular, $\rho>0$ in the interior, $0<p<\rho$ and $0<w<1$ there. Its outer edge is smooth with $\rho^{1/6}$ flat to all orders. It falls inwards away from the centre.
+\item The solutions have complete spatial Cauchy slices, the same mass at infinity and identical exterior data sufficiently far out. Each contains all the cuts and is past timelike and null geodesically complete. Density and the supremum of compactness tend uniformly to zero towards the past.
+\item There is no shock or intersection of fluid shells in this history. The components of $\nabla\rho,\nabla p,\nabla\mathsf T$ and $\nabla n$ in fluid orthonormal frames are bounded by constants independent of $h,\mu$.
+\item On the fluid-orthogonal slice through $O$, extended as in \S\ref{end}, every round sphere is ordinary when $\mu=-c$. For $\mu=c$ the meeting sphere is future trapped. In both examples first round marginality occurs within the constructed time interval.
+\end{enumerate}
+\end{theorem}
+
+No comparison of event horizons is implicit. The slicing for the first marginal sphere is specified. The signs of the two future expansions at the measured orbit are geometric. No choice of slicing can make those two signs agree between the examples.
+
+\newpage
+\section{How much can a bounded gradient conceal?}\label{bound}
+
+It is possible to see the scale of the result before studying the fluid equations. Put
+\[
+ D_\sigma=\frac{r_\sigma(h)-r_\sigma(-h)}{2h},\quad
+ \widehat\C=1+D_+D_-,\quad \delta_\sigma=B_\sigma h^2/6 .
+\]
+\begin{proposition}[A test on measured quantities]\label{test}
+If $|r'''_\sigma|\le B_\sigma$ on the arms, then $|d_\sigma-D_\sigma|\le\delta_\sigma$ and
+\begin{equation}\label{risk}
+ |\C-\widehat\C|\le |D_+|\delta_-+|D_-|\delta_++\delta_+\delta_- .
+\end{equation}
+If each outer radius has additional absolute error at most $\epsilon_\sigma$, the same assertion holds with the observed $D_\sigma$ and with $\delta_\sigma$ enlarged by $\epsilon_\sigma/h$.
+\end{proposition}
+\begin{proof}
+Taylor's formula with integral remainder bounds the two cubic errors by $B_\sigma h^3/6$ apiece. The quadratic terms cancel. Expand the product in \eqref{mass} about the two measured differences.
+\end{proof}
+
+What does a bound on matter have to do with a third derivative of area radius? Differentiate \eqref{focus} using affinity. There is no derivative of $k$ in the covariant expression
+\begin{equation}\label{stress}
+ -r'''=4\pi\{r'\mathsf T(k,k)+r(\nabla_k\mathsf T)(k,k)\}.
+\end{equation}
+For example, bound the absolute frame components of $\mathsf T,\nabla\mathsf T$ by $P,Q$, respectively, and take $|r'|\le V_0$, $r\le R_0$, $k=\omega(n+\sigma e)$, $0<\omega\le\Omega$. One can take
+\[
+ B=4\pi(4V_0P\Omega^2+8R_0Q\Omega^3).
+\]
+The bounds on frequency and radial velocity matter. A cap on the spatial density derivative alone does not supply the hypotheses of this estimate. Uniform constants for the constructed class follow below.
+
+\subsection{A consequence for every rule of inference}
+
+Give an estimator the four cuts, $R$, the pressure law, the infall rate at $O$, the mass at infinity and even the common bounds. The two extreme members of Theorem~\ref{main} give it the same input. Its larger absolute error must be at least $ch^2$. Conversely \eqref{risk} gives a uniform multiple of $h^2$ for exact data in this class. This establishes the order, leaving the best constant undetermined. For the mass rather than compactness multiply by $R/2$.
+
+\newpage
+\section{A radial description through marginality}\label{chart}
+
+The proof proceeds in two stages. We first put a neighbourhood of freely variable data into complete past histories. We then choose the data by the areas. At no point shall we have to divide by $1-2m/r$ in the fluid.
+
+Take a time $T$ increasing towards the past, zero on the observation slice. With $\dd\Omega^2$ the metric of the unit sphere put
+\begin{align}
+ g&=-N^2\dd T^2+\Gamma^{-2}(\dd r-NU\dd T)^2+r^2\dd\Omega^2,\label{metric}\\
+ n&=N^{-1}\partial_T+U\partial_r,\quad e=\Gamma\partial_r,\quad
+ \Gamma=\sqrt{1+U^2-2m/r},\quad N=(1+b^2\rho^{1/3})^{-4}.\nonumber
+\end{align}
+Here $U$ measures change in areal radius per unit past proper time. It is not a three-speed. The four-velocity $-n$ has norm squared $-1$ however large $U$ is. Set $A=e\log N$, $K=U_r$. In the fluid $A=-ep/H$. Use the following form of the spherical equations \cite[Appendix A]{helou}
+\begin{align}
+ n\rho&=-H(K+2U/r), & nU&=\Gamma A-m/r^2-4\pi rp,\label{fluid}\\
+ nm&=-4\pi r^2pU, & m_r&=4\pi r^2\rho .\label{constraint}
+\end{align}
+At the edge $A$ is interpreted by the lapse. We will solve a regularised density equation implying \eqref{fluid} even there.
+
+\subsection{Why solutions of this system suffice}
+
+Let $B=(\log N)_r$. Then $p_r=-HB$ and
+$[n,\partial_r]=B n-(K+BU)\partial_r$. Differentiate the mass evolution, subtract $n(4\pi r^2\rho)$ and cancel the pressure derivative. The defect $Z=m_r-4\pi r^2\rho$ satisfies
+\begin{equation}\label{prop}
+ (\partial_T+NU\partial_r)Z=-(NU)_rZ .
+\end{equation}
+It vanishes along every material curve starting with the constraint. Differentiating $\Gamma^2$ in the two frame directions now gives
+\[
+ n\Gamma=UA,\quad e\Gamma=UK+m/r^2-4\pi r\rho,\quad
+ [n,e]=A n-K e .
+\]
+Consequently $\nabla_n n=Ae$, $\nabla_e n=Ke$ and the two angular rates of expansion of $n$ equal $U/r$. This proves the conservation of $\mathsf T=Hn^\flat\otimes n^\flat+pg$ by the first equation of \eqref{fluid} and $HA=-ep$. The angular pressure is still to be checked.
+
+\newpage
+\section{The angular pressure}
+
+In reducing the equations by symmetry, it would be a serious error to allow a free transverse pressure. The fluid would then have a freedom precisely where the inverse problem is most delicate. Here is a direct verification. On the two-dimensional quotient with metric $g_2$ let $P=\nabla^2 r$. The preceding relations give
+\begin{equation}\label{hessian}
+ P_{nn}=-m/r^2-4\pi rp,\qquad P_{ne}=0,\qquad P_{ee}=m/r^2-4\pi r\rho .
+\end{equation}
+Write $\Delta r=-P_{nn}+P_{ee}$ and let $R_2$ denote quotient scalar curvature. For a spherical warped product the Einstein tensor on the quotient and on either angular unit vector $s$ is
+\begin{align*}
+ G_{ab}&=-2P_{ab}/r+(2\Delta r/r-2m/r^3)(g_2)_{ab},\\
+ G(s,s)&=\Delta r/r-R_2/2 .
+\end{align*}
+Indeed the mixed connection coefficients in angular coordinates are $\Gamma^i_{aj}=r_a\delta^i_j/r$ and $\Gamma^a_{ij}=-r\,r^a(\Omega^2)_{ij}$, writing $(\Omega^2)_{ij}$ for the unit sphere metric. Their contraction adds $-2P/r$ to quotient Ricci and gives angular Ricci $(1-|\dd r|^2-r\Delta r)\dd\Omega^2$.
+
+Using the commutator on $U_r$ yields
+\begin{align}
+ nK&=eA+A^2-K^2-4\pi H+2m/r^3 .\label{nk}
+\end{align}
+For clarity, expand $nK=\partial_r(\Gamma A-m/r^2-4\pi rp)+B nU-(K+BU)K$. The terms in $A$ without derivatives reduce to $A^2$ after inserting $e\Gamma$ and $p_r=-HB$. In the orthonormal frame the curvature of the quotient is
+\[
+ R_2/2=nK-eA-A^2+K^2=-4\pi H+2m/r^3 .
+\]
+Thus $G(s,s)=8\pi p$, and \eqref{hessian} gives $(G_{nn},G_{ne},G_{ee})=8\pi(\rho,0,p)$. These identities extend by smoothness to the centre and to the vacuum.
+
+\subsection{The useful inequality}
+
+Along the matter the two terms which determine compactness change have the same sign,
+\begin{equation}\label{decay}
+ n\C=-2U(m/r^2+4\pi rp)<0 \quad(r>0,\ U>0,\ m>0).
+\end{equation}
+It follows that in tracing the history backwards, a material sphere cannot re-enter a trapped region once it has left it. The estimate does not guarantee smoothness on that journey. For this we choose the data and the rate of fall together.
+
+\newpage
+\section{A maximum with four freedoms}\label{profile}
+
+At $T=0$ start with $U=r/b$ throughout a large finite ball. In a neighbourhood of $1$ choose
+\begin{equation}\label{seed}
+ 4\pi\rho_0=3-\tfrac52r^2,\quad m_0=r^3-\tfrac12 r^5,\quad
+ \C_0=1-(r^2-1)^2 .
+\end{equation}
+These are consistent by \eqref{constraint}. We require a homogeneous core. For small $a>0$ replace $r^2$ in the density by $r^2$ times a smooth increasing cut-off, zero up to $a$, one from $2a$ onwards. Remove the added mass, of order $a^5$, by subtracting a smooth positive bump with the appropriate integral in $(1/4,1/3)$. For small $a$ this preserves positivity and non-increase. Near zero $\C_0\le 2r^2$. Formula \eqref{seed} holds from $1/3$ to $1.02$.
+
+Multiply the density beyond $1.02$ by the sixth power of a smooth cut-off decreasing to zero at $1.08$, positive up to that point and flat there. The polynomial is positive throughout the taper. Now $\rho_0^{1/6}$ is smooth. For $r>1$, $m'_0$ is non-increasing and drops strictly just beyond $1$, so $rm'_0-m_0<0$. The unique maximum of compactness is $1$ at $1$, with $\C_0''(1)=-8$.
+
+\begin{center}
+\begin{tikzpicture}[x=10.25cm,y=3.3cm,font=\footnotesize]
+\draw[->,slate] (.29,0)--(1.14,0) node[right]{$r$};
+\draw[->,slate] (.3,0)--(.3,1.19) node[above]{$2m/r$};
+\draw[clay,dashed] (.3,1)--(1.11,1) node[right]{marginal};
+\draw[sea,very thick,domain=.33334:1.02,samples=110] plot(\x,{2*\x*\x-\x^4});
+\draw[dotted] (1,0)--(1,1);
+\fill[ink] (1,1) circle (2pt);
+\foreach \x/\lab in {.33333/{1/3},.5/{1/2},.75/{3/4},1/1}
+{\draw (\x,0)--(\x,-.025) node[below]{$\lab$};}
+\node[sea] at (.8,.43){$1-(r^2-1)^2$};
+\node[left] at (.3,1){$1$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}The exact part of the initial profile. It ends at $1.02$, before the taper. The quadratic contact controls how much a small change of the place of maximum can contribute.}
+
+Choose $M=m_0(\infty)$ and a fixed $B_0>4M+4$. Continue $U=r/b$ through a wide vacuum collar beyond $B_0$. We shall straighten the slicing there, without continuing this velocity prescription to spatial infinity.
+
+\newpage
+\section{Keeping the outside fixed}\label{controls}
+
+For this section write $\nu=2m(1)-1$. Keep $U(1)=1/b$ and prescribe four more numbers
+\begin{equation}\label{variables}
+ X=(\rho,e\rho,K,eK)_{r=1,T=0}.
+\end{equation}
+At the reference data $X=X_0$, $\nu=0$. Put $\Gamma_*=(b^{-2}-\nu)^{1/2}$. Ordinary radial jets required at the point are
+\[
+ \rho=X_1,\quad \rho_r=X_2/\Gamma_*,\quad
+ U_r=X_3,\quad U_{rr}=X_4/\Gamma_* .
+\]
+Multiply the required changes of the constant and linear terms of $\rho$ and the linear and quadratic terms of $U$ by a fixed smooth function supported close to $1$ and identically one on a smaller interval. There is no constant change in $U$.
+
+Choose two further disjoint density bumps, one to the left, the other to the right of this support, all within $(0.96,1.02)$. Give each integral one in $4\pi r^2\dd r$. If the first change of density adds masses $I_-$ below $1$ and $I_+$ above it, the coefficients of the bumps are
+\[
+ \nu/2-I_-,\qquad -\nu/2-I_+ .
+\]
+This realises the prescribed inner mass and restores $M$ exactly. The radius of the ball of parameters $(X-X_0,\nu)$ can be fixed small enough to keep the density strictly decreasing and positive on the modified interval and $\C_{rr}$ strictly negative there. Away from any fixed small neighbourhood of $1$ we keep a strict gap below $1$, reducing the ball if necessary.
+
+\subsection{Quantifiers in the choice of data}
+
+For $b\downarrow0$ the reference $e\rho$ and $K$ can grow like $1/b$. The changes just described are uniformly smooth. Indeed $\Gamma_*^{-1}=b(1-b^2\nu)^{-1/2}$, so the apparent growth in $X_{0,2}$ cancels, and $X_3-1/b$ is bounded. For every fixed $s$ we therefore have a common bound on the initial $C^s$ norms of
+\[
+  \rho^{1/6},\qquad U-r/b,\qquad m
+\]
+on the whole finite ball. All deviations are on fixed supports. In particular we will not narrow a density bump when the observer shortens the spacing.
+
+The choices so far precede the selection of $b$. Once $b$ is fixed by the global argument, the inverse theorem may use a smaller neighbourhood depending on it. This order avoids any appeal to uniform invertibility as the sound speed tends to zero.
+
+\newpage
+\section{The past in a finite interval}\label{rescale}
+
+An expanding homogeneous sphere suggests following the scale $L=1+T/b$. A residual radial velocity is harder to control than the velocity itself. We give it the weight $L^{-1/2}$, which also puts the two acoustic derivatives on the same scale. Set
+\begin{equation}\label{clock}
+ q=L^{-1/2},\quad \tau=2(1-q),\quad z=r/L,\qquad
+ \rho=q^6 W^6,\quad U=z/b+qY .
+\end{equation}
+The entire past $0\le T<\infty$ occupies $0\le\tau<2$. Abbreviate
+\begin{align*}
+ J&=1+b^2q^2W^2,\qquad N=J^{-4},\\
+ G&=b^2\Gamma^2=b^2+(z+bqY)^2-2b^2q^2m/z,\\
+ D&=\partial_\tau+V\partial_z,\qquad V=bNY+(N-1)z/q .
+\end{align*}
+Since $\partial_r=q^2\partial_z$ and $\partial_T\tau=q^3/b$, we have $n=q^3D/(bN)$. Substitution gives
+\begin{align}
+ DW+\frac{bNWJ}{6}Y_z
+ &=\frac{(1-NJ)W}{2q}-\frac{bNWJY}{3z},\label{W}\\
+ DY+\frac{8bNGW}{J}W_z
+ &=-\frac{Y}{2q}+\frac{(1-N)(z+bqY)}{bq^2}
+ -Nb\left(\frac m{z^2}+4\pi b^2q^2zW^8\right),\label{Y}\\
+ Dm&=-4\pi b^2qNz^2(z+bqY)W^8,\qquad m_z=4\pi z^2 W^6 .\label{m}
+\end{align}
+For example $K+2U/r=3q^2/b+q^3(Y_z+2Y/z)$ and $\partial_r\log N=-8b^2q^4WW_z/J$. In $nU$ the transport of $z/b$ supplies a term $NY$ in the scaled equation and $q_\tau=-1/2$ supplies $-Y/2$. Their combination accounts for the sign of the singular term in \eqref{Y}.
+
+\subsection{The edge}
+
+In positive density \eqref{W} follows by division. We solve this equation as written also at zero. Multiplication by $6q^9 W^5/(bN)$ recovers the continuity residual everywhere. The use of a power of density as a regular variable is classical \cite[eqs.~(1.5)--(1.6)]{bk}. Along the material curves of $D$ the right hand side for $DW$ is $W$ times a smooth function for $\tau<2$. Thus zeros and positivity travel with those curves. No pressure or density is inserted on the vacuum side.
+
+\newpage
+\section{A uniform estimate on the annulus}\label{energy}
+
+\begin{lemma}\label{torus}
+On any fixed buffered annulus $0<z_1\le z\le z_2<\infty$ the initial data above admit smooth solutions of the three evolution equations through $0\le\tau<2$, for sufficiently small $b$. On a slightly smaller annulus they are independent of the extensions used below and satisfy the constraint. There is a common short continuation to $\tau<0$.
+\end{lemma}
+\begin{proof}
+Work on a circle large enough to contain the annulus with margins. Replace explicit $z$ in the coefficients by a fixed positive smooth periodic function $\zeta$ equal to $z$ throughout the buffered region. Continue the data smoothly with uniform bounds, for instance by a further cut-off in the margins. We use only evolution on the circle. For $Z_1=(W,Y,m)^t$ the system is
+\[
+ \partial_\tau Z_1+P\partial_z Z_1=-\frac{1}{2q}(0,Y,0)^t+F,\quad
+ P=VI+\begin{pmatrix}0&bNWJ/6&0\\8bNGW/J&0&0\\0&0&0\end{pmatrix}.
+\]
+A positive symmetriser, even at $W=0$, is
+\begin{equation}\label{sym}
+ S=\operatorname{diag}(48G/J^2,1,1),\qquad SP=P^tS .
+\end{equation}
+Fix an integer $s\ge 8$. On a provisional $H^s$ ball of radius $D_0$, $G=\zeta^2+O_{D_0}(b)$. The equivalence constants of $S$ to the identity can be chosen from $\zeta$ alone by taking $b$ small after $D_0$ is chosen.
+
+On $0\le\tau<2$, the coefficients $P,F$ have $H^s$ norms at most $C_{D_0} b$. Indeed $1-N$ and $1-NJ$ are $b^2q^2 W^2$ times smooth bounded functions of $b^2q^2 W^2$. The asserted bounds follow by the product and chain rules using one-dimensional Sobolev embedding. Also
+\[
+ \|S_\tau\|_\infty+\|\partial_z(SP)\|_\infty\le C_{D_0} b.
+\]
+For the time derivative use $W_\tau,m_\tau=O_{D_0}(b)$ and $(qY)_\tau=-Y+O_{D_0}(bq)$ in the supremum norm. Differentiating $Y$ without its weight at this step would have produced a non-integrable estimate.
+
+\smallskip
+\noindent\textit{Energy and continuation.} We must retain the sign of the singular term. In particular, boundedness of the regular coefficients on the finite interval would by itself be insufficient.
+
+\newpage
+For $Z_j^*=\partial_z^j Z_1$ set $E_s=\sum_{j=0}^s\int (Z_j^*)^tS Z_j^*\dd z$.
+Spatial derivatives commute with the entire singular term, whose weight in $S$ is exactly one. Integrate the principal part by parts on the circle. The differentiated coefficients contribute at most $C_{D_0}b$, since the commutator norm for $1\le j\le s$ is bounded by a fixed multiple of
+\[
+ \|P_z\|_\infty\|Z_1\|_{H^s}+\|P\|_{H^s}\|\partial_z Z_1\|_\infty .
+\]
+We obtain
+\begin{equation}\label{energyineq}
+ E_s'+q^{-1}\|Y\|_{H^s}^2\le C_{D_0}b .
+\end{equation}
+If $\alpha I\le S\le\beta I$ and the initial norm is at most $D_1$, choose $\alpha D_0^2>2\beta D_1^2+1$, then $b$ small enough for these comparisons and $2C_{D_0}b<1$. No first exit is possible. The local symmetric hyperbolic theorem \cite[Theorem 5.2.D]{tay} applies on each closed time interval short of $2$. The coefficients there are smooth and may be extended outside the bounded range with positive symmetriser. The $C^1$ bound permits continuation. Higher regularity persists by differentiated energy estimates, linear in the highest energy on each such interval. There is a uniform interval $-\tau_*<\tau\le0$ by the same local estimates with $q$ away from zero.
+
+The speeds are $V,V\pm\sqrt{P_{12}P_{21}}$, bounded by $C b$ in magnitude. For the difference of two solutions integrate the zeroth order energy on an interval with both ends moving inward at $Cb$. Boundary flux is non-positive by \eqref{sym}. Remaining terms are bounded by a multiple of the difference energy on compact time intervals. Zero difference persists. The same argument or \eqref{prop} transports the constraint. Total loss at either end is at most $(2+\tau_*)Cb$.
+\end{proof}
+
+\section{The central ball}\label{core}
+
+Take the inner margin at $a/4$ within the homogeneous core of \S\ref{profile}. On the central ball use
+\[
+ W=u(\tau),\qquad Y=v(\tau) z,\qquad m=4\pi u^6 z^3/3 .
+\]
+This ansatz solves the equations on the overlap as soon as the following two ordinary equations hold. It will supply the part where $G$ is no longer uniformly separated from zero as $b$ tends to zero.
+
+\newpage
+With $J,N$ evaluated at $u$, set $\lambda=bNv+(N-1)/q$. Then
+\begin{align*}
+ u'&=(1-NJ)u/(2q)-bNJuv/2,\\
+ v'&=-v/(2q)-\lambda v+(1-N)(1+bqv)/(bq^2)\\
+ &\hspace{16mm}-Nb(4\pi u^6/3+4\pi b^2q^2u^8).
+\end{align*}
+The mass equation follows by differentiating the displayed cubic and using $Dz=\lambda z$. Begin with $u(0)=\left(3/(4\pi)\right)^{1/6}$ and $v(0)=0$. On a fixed ball about these values, $|u'|+|v'+v/(2q)|\le C b$. Since the propagator of the homogeneous $v$ equation from $s$ to $\tau\ge s$ is $q(\tau)/q(s)\le1$, the deviations are at most $2Cb$ apiece through the past. This closes the bound with $u>0$. Extend a little to the future as well.
+
+The two solutions agree, for example near $z=a/2$, by the finite propagation estimate on an interval strictly inside $(a/4,a)$. Here $G>0$. Towards the centre
+\[
+ \Gamma^2=1+z^2\{(1/b+qv)^2-8\pi q^2u^6/3\}>0 .
+\]
+The lapse is spatially constant there, $U$ is linear in $r$, and $\Gamma^{-2}-1$ equals $r^2$ times a smooth function of $T,r^2$. In Cartesian coordinates the metric therefore extends smoothly and non-degenerately through the origin.
+
+\subsection{Following the shells}
+
+Choose the outer margin beyond $B_0+3$. A material label moves by at most $(2+\tau_*)Cb$ in $z$ on the annulus. The derivative of the flow in its initial label is $\exp(\int V_z\,\dd\tau)>0$, bounded above and away from zero. In the core the corresponding multiplier is $\exp(\int\lambda\,\dd\tau)$. Thus the matter remains a ball, its boundary remains smooth and flat to infinite order, and a wide vacuum collar persists. The mass is constant there in both directions by \eqref{constraint}.
+
+There is a uniform positive lower bound of order $q^2/b$ for both $U/r$ and $K$ inside this description. On the annulus they equal $q^2(1/b+qY/z)$ and $q^2(1/b+qY_z)$. In the core both equal $q^2(1/b+qv)$. The future fluid velocity is inward and the past expansion is positive in every spatial direction.
+
+\newpage
+\section{An asymptotically flat end}\label{end}
+
+There is a subtlety at spatial infinity. The rapid expansion built into our coordinates would give quite the wrong slices if continued indefinitely in radius. Instead follow the vacuum trajectory $r=B(T)$ starting at $B_0$. In the collar $N=1$, $m=M$, and
+\[
+ f=1-2M/r,\qquad \Gamma_B=\text{constant}>1,\qquad
+ B'=U_B=\sqrt{\Gamma_B^2-f(B)} .
+\]
+Here and below a subscript $B$ means restriction to this trajectory. These equations follow from $n\Gamma=0$. There is a fixed positive lower bound for $f$ throughout the relevant outer collar, reducing the future interval if needed. Also $B(T)\ge B_0+T\sqrt{\Gamma_B^2-1}$ for $T\ge0$.
+
+Let $S$ increase towards the past in Schwarzschild coordinates. In the collar
+\begin{equation}\label{schw}
+ \dd S=\Gamma^{-1}\dd T+Q\,\dd r,\qquad Q=U/(\Gamma f).
+\end{equation}
+Indeed $\Gamma_T=-U\Gamma_r$ and $U_T=-U U_r-M/r^2$ give $Q_T=(1/\Gamma)_r$. Substitution into $-f\dd S^2+f^{-1}\dd r^2$ reproduces the radial metric. Along the trajectory $S_B'=\Gamma_B/f(B)$.
+
+Take a fixed smooth non-increasing cut-off $\chi$ equal to one near zero and zero beyond a short distance in the available outer collar. For $d=r-B(T)\ge0$ put
+\[
+ S(T,r)=S_B(T)+\int_0^d\chi(j)Q(T,B(T)+j)\,\dd j .
+\]
+Extend the integrand by zero beyond the support of $\chi$. This formula agrees with \eqref{schw} near the join. Differentiating at fixed $r$ and integrating by parts gives
+\begin{align*}
+ S_T={}&\chi(d)/\Gamma(T,r)\\
+ &+\int_0^d(-\chi'(j))\,[1/\Gamma+B'Q](T,B(T)+j)\,\dd j ,
+\end{align*}
+where the first term is zero off the collar. The non-negative weights sum to one. For fixed $b$, $\Gamma$ is bounded above and away from zero there and $U>0$. Hence $0<c_b\le S_T\le C_b$. Also $|f S_r|\le\beta_b<1$ since $U/\Gamma=\sqrt{1-f/\Gamma^2}$ there. Pull back the Schwarzschild metric by this map to the whole end. The slices are spacelike and become exactly constant Schwarzschild time outside the cut-off. The vacuum data in the construction are common to all the examples.
+
+\newpage
+\section{Completeness of the past}\label{complete}
+
+Use the spacetime $-T_*<T<\infty$ obtained above. The gradient of $T$ is timelike everywhere. On any compact time interval causal curves have bounded spatial speed in the global coordinates $r$ and angles expressed as Cartesian coordinates. Inside use \eqref{metric} and the regular centre. Outside use $|\dd r/\dd S|\le f$, $r|\dd\Omega/\dd S|\le\sqrt f$ and the bounds on $S_T,fS_r$. A curve approaching a finite interior time limit has a spatial limit and can be extended. Thus the slices are Cauchy. Their spatial metrics are complete by smoothness on compact balls and the exact end.
+
+Infinite range of $T$ does not prove affine completeness. To control the latter, let the comparison observer be $n$ up to $B(T)$ and, outside, the past unit field
+\[
+ \bar n=(\Gamma_B/f)\partial_S+\sqrt{\Gamma_B^2-f}\,\partial_r .
+\]
+The fields agree on the joining tube by \eqref{schw}. The combined field $n_*$ is locally Lipschitz. Outside it is geodesic, with angular expansion $\sqrt{\Gamma_B^2-f}/r$ and radial expansion $-M/(r^2\sqrt{\Gamma_B^2-f})$. Indeed differentiation of its radial component gives the latter rate, also obtained by subtracting the two angular rates from the divergence.
+
+Write a past causal geodesic tangent as $k=E(n_*+\xi)$, $\xi\perp n_*$, $|\xi|\le1$, $E=-g(k,n_*)$. With affine parameter $s$,
+\[
+ \frac{\dd E}{\dd s}=-E^2\{g(\nabla_\xi n_*,\xi)+g(\nabla_{n_*}n_*,\xi)\}.
+\]
+Inside, the spatial form is positive and the acceleration obeys $|A|\le Cb q^4$ by \eqref{clock} and the bounded first derivatives of $W$. Also $\dd T/\dd s=E/N$. Outside the negative rate is bounded in magnitude by $C_b/(1+T)^2$. With $u_*=\sqrt{\Gamma_B^2-f}$, causality gives
+\[
+ f/(\Gamma_B+u_*)=\Gamma_B-u_*\le E/(\dd S/\dd s)\le\Gamma_B+u_* .
+\]
+Thus $E$ is comparable to $\dd T/\dd s$ by the cut-off bounds.
+
+Accordingly $\dd\log E/\dd T\le C_b/(1+T)^2$ for $T\ge0$ almost everywhere. The continuous piecewise smooth observer adds no jump at crossings. On portions tangent to the join both traces have the same tangential derivative. Integration bounds $E$ and thus $\dd T/\dd s$ above, even over repeated crossings. On finite time slabs the same argument has a bounded coefficient, so no finite-time geodesic can run out of affine parameter there by ordinary continuation. Reaching $T=\infty$ costs infinite affine length.
+
+\newpage
+\section{The size of the matter gradients}\label{scale}
+
+On the annulus, $m/z$ stays bounded and $2m/r=2q^2m/z$. The cubic in the core gives the same bound and the end has $2M/r\le 2M/B(T)$. Thus the supremum of compactness is $O(L^{-1})$ in the past and sufficiently early slices are ordinary everywhere. In the fluid, with frame norms denoting the maximum of absolute components, we have
+\begin{align}
+ 0\le \rho&\le C L^{-3},\qquad |A|\le Cb L^{-2},\nonumber\\
+ |\nabla n|&\le C b^{-1}L^{-1},\qquad
+ |\nabla\rho|+|\nabla p|+|\nabla\mathsf T|\le C b^{-1}L^{-4}.\label{grad}
+\end{align}
+Indeed $e\rho=6\Gamma q^8W^5 W_z$ and $n\rho$ is given by \eqref{fluid}. For the last term differentiate $Hn^\flat\otimes n^\flat+pg$. The equation of state gives $p/\rho=b^2q^2W^2$ in positive density. Both this ratio and $w$ are strictly below one for small $b$, including the short future interval. The usual dominant, weak, null and strong energy conditions follow. The law is $C^1$ at zero. At high positive densities outside the attained range its derivative can be smoothly levelled off before reaching one.
+
+\subsection{A fixed material law in physical units}
+
+For a fixed dimensional $\kappa>0$ require $p_{\rm phys}=\kappa\rho_{\rm phys}^{4/3}$ in geometrised units. Set the length unit to $\ell$, so $\rho_{\rm phys}=\ell^{-2}\rho$, $p_{\rm phys}=\ell^{-2}p$, $m_{\rm phys}=\ell m$ and
+\[
+ b=\sqrt{\kappa}\,\ell^{-1/3}.
+\]
+The constants $C$ in \eqref{grad} can be taken independent of small $b$ by the construction through \S\ref{core}. Physical bounds on the matter derivatives are then $O(\ell^{-8/3})$, and on the velocity derivative $O(\ell^{-2/3})$, with $\kappa$ fixed. Hence any fixed positive absolute caps of these kinds can be met by choosing a sufficiently large meeting radius, then keeping it fixed for all sufficiently fine samples.
+
+This scaling changes the mass and the dimensionless infall rate. It does not resolve a problem with independently prescribed mass, radius, infall rate and gradient budget. Nor can one bound all components in all boosted frames by the comoving estimate. At fixed $b$ the local frequency and slope bounds required by Proposition~\ref{test} hold uniformly on short arms by the equations in the next section.
+
+\newpage
+\section{The derivatives seen by the two rays}\label{jets}
+
+We may now vary the data in \S\ref{controls} within genuine spacetimes. In the positive-density neighbourhood of $O$ write $E_1=e\rho$, $E_2=e(e\rho)$ and $K_1=eK$. Along a ray let $k_\sigma=\omega(n+\sigma e)$, $\omega(0)=1$. By the connection computed in \S\ref{chart}, the affine geodesic and focusing equations give
+\begin{equation}\label{omega}
+ \omega'=-\omega^2(K+\sigma A),\qquad
+ F_\sigma=-r_\sigma''=4\pi rH\omega^2 .
+\end{equation}
+The common value $F_\sigma(0)$ is denoted by $F$. On sufficiently short arms all the variables stay in a common compact subset of the positive-density chart for fixed $b$. In particular the frequency remains bounded by integrating $(1/\omega)'=K+\sigma A$.
+
+Differentiate before setting $\omega=1$. Using $nH=(1+w)n\rho$ and $A=-wE_1/H$ gives
+\begin{equation}\label{first}
+ \frac{F'_\sigma}{4\pi\omega^3}
+ =H\{\sigma\Gamma-(1+2w)U-r(3+w)K\}
+       +\sigma r(1+3w)E_1 .
+\end{equation}
+The factor $3w$ includes the change of the photon's frequency relative to the fluid. Dropping it would give an erroneous response to a density gradient.
+
+\begin{lemma}[Cancellation of the second density derivative]\label{rank}
+At fixed $r,m,U$ with $\Gamma>0$ and positive density, the map
+\[
+ \Phi:(\rho,E_1,K,K_1)\longmapsto(F,F'_+,F'_-,F''_+-F''_-)
+\]
+at the meeting has determinant
+\begin{equation}\label{det}
+ 16(4\pi)^4r^4 H^2(1+w)^2(3+w)(1+3w) .
+\end{equation}
+In particular the four outputs vary independently for \eqref{law}.
+\end{lemma}
+\begin{proof}
+In the following calculation the omitted terms depend only on $r,m,U,\rho,E_1,K$ and the law. The commutator acting on $\rho$ and equation \eqref{nk} give
+\[
+ nE_1=-H K_1+\cdots,\qquad nK=-w E_2/H+\cdots .
+\]
+Consequently at unit frequency
+\begin{equation}\label{second}
+ F_\sigma''/(4\pi r)=(1+6w+w^2)E_2-4\sigma H(1+w)K_1+\cdots .
+\end{equation}
+
+\newpage
+The two coefficients in \eqref{second} are respectively $(3+w)w+(1+3w)$ and $-\sigma H[(3+w)+(1+3w)]$. The first is independent of direction. Subtracting removes $E_2$ exactly. Expand the determinant along the first row and the last column. After division of each output by $4\pi r$, the end factors are $1+w$ and $-8H(1+w)$. The middle determinant is $-2H(3+w)(1+3w)$. This proves \eqref{det}.
+\end{proof}
+
+\section{From infinitesimal to exact equality}\label{match}
+
+Non-zero determinant at a point does not by itself supply equal finite readings. In particular, a derivative lost in dividing by a small power of the spacing could invalidate a formal application of the inverse function theorem. We use only uniform convergence of continuous maps.
+
+Fix $b$ as above. Set $\nu=\mu h^2$, $\Gamma_0=1/b$, $d_\sigma^0=1/b+\sigma\Gamma_0$. From the measured quantities form
+\begin{align}
+ B_\sigma&=\frac{2-r_\sigma(h)-r_\sigma(-h)}{h^2},&
+ C_\sigma&=\frac{6(d_\sigma^0-D_\sigma)}{h^2},\nonumber\\
+ \mathcal A_h&=\left(\frac{B_++B_-}{2},\, C_+,\,C_-,\,
+                 \frac{12(B_+-B_-)}{h^2}\right).\label{filters}
+\end{align}
+For $h>0$ this is an invertible affine change of the four observations. Taylor expansion gives
+\[
+ B_\sigma=F+\frac{h^2}{12}F''_\sigma+O(h^4),\qquad
+ C_\sigma=F'_\sigma+\frac{3\sigma\mu}{\Gamma_0}+O(h^2) .
+\]
+The shift comes from $d_\sigma=1/b+\sigma\sqrt{\Gamma_0^2-\mu h^2}$. Let $\Phi_0$ be the map in Lemma~\ref{rank} at $r=1,m=1/2,U=1/b$. The dependence of the derivatives in that lemma on $m$ is smooth, so
+\begin{equation}\label{limit}
+ \mathcal A_h(X,\mu)=\Phi_0(X)+\mu v_0+O(h^2),\qquad
+ v_0=(0,3/\Gamma_0,-3/\Gamma_0,0).
+\end{equation}
+
+All remainders are uniform on a compact parameter neighbourhood. Indeed, on a fixed short slab around zero the differentiated system supplies bounds of any fixed order for the smooth finite-parameter initial family. The geodesic equations then bound six affine derivatives of the radii. Spatial energy for differences through order $s-1$ gives continuity in the data there, since the undifferenced solutions have bounded $H^s$ norm. Ordinary continuous dependence for the rays finishes the argument.
+
+\newpage
+\section{What the compensating gradient must do}\label{compensate}
+
+In the local coordinates $y=\Phi_0(X)$ take a closed ball of radius $\delta$ about $y_0=\Phi_0(X_0)$ contained in the coordinate image. Denote the remainder in \eqref{limit} by $R_h(y,\mu)$. The desired target is the actual reference reading $a_h=\mathcal A_h(X_0,0)$. For $c>0$ sufficiently small, then $h_0>0$ sufficiently small, the continuous map
+\begin{equation}\label{fixed}
+ y\longmapsto a_h-\mu v_0-R_h(y,\mu)
+\end{equation}
+takes the ball into itself, uniformly for $|\mu|\le c$. Indeed its distance from the centre is at most $c|v_0|+2C h^2<\delta$. Brouwer's fixed point theorem gives a solution with $\mathcal A_h=a_h$. Inverting \eqref{filters} proves exact equality of the four radii. Nothing here requires a continuous selection of fixed points.
+
+The first component of \eqref{limit} has no shift and $H'(\rho)>0$. Hence $\rho(1)=\rho_0(1)+O(h^2)$. Add and subtract the two middle equations, using \eqref{first}, to find
+\begin{equation}\label{comp}
+ K(1)=1/b+O(h^2),\qquad
+ E_1(1)-E_{1,0}(1)=-\frac{3\mu}{4\pi\Gamma_0(1+3w_0)}+O(h^2).
+\end{equation}
+Here $w_0$ is evaluated at the reference meeting. Thus the difference of proper density gradients need not diverge as the observations approach one another. A finite offset suffices. The last equation of \eqref{limit} determines the leading adjustment in $K_1$.
+
+\subsection{An extra measurement that breaks the leading ambiguity}
+
+There is an instructive converse. Suppose $U$ and $E_1$ at the crossing are supplied as well. Put $P_h=(D_+-D_-)/2$. For these smooth families,
+\[
+ \Gamma=P_h+\frac{2\pi h^2}{3}
+       \{H\Gamma+(1+3w)E_1\}+O(h^4).
+\]
+Indeed $D_\sigma=d_\sigma-h^2 F'_\sigma/6+O(h^4)$. Replace $\Gamma$ inside the braces by $P_h$ and obtain $H$ to order $h^2$ from $(B_++B_-)/(8\pi)$, then $w$ by the law. Thus the new data give $\Gamma$ and hence $\C$ to order $h^4$ under the same uniform higher derivative bounds. A bound on a gradient and a measurement of that gradient have quite different consequences.
+
+\newpage
+\section{The first marginal sphere}\label{firsttrap}
+
+All the area equalities are now exact. It remains possible, a priori, that the sphere judged ordinary lies inside a fluid already trapped elsewhere. This is the reason for the stationary maximum in \eqref{seed}.
+
+At $T=0$ differentiation of the mass integral gives
+\[
+ \C_r(1)=8\pi\rho(1)-\C(1)=O(h^2)
+\]
+because $8\pi\rho_0(1)=1$. Strict concavity on a fixed neighbourhood and the gap off it show that the unique maximum lies at $r=1+O(h^2)$ and its height is $1+\mu h^2+O(h^4)$. For $\mu=-c$ every sphere there and on the rest of the slice is ordinary. For $\mu=c$ the crossing itself is future trapped by \eqref{mass}. This proves the distinction in Theorem~\ref{main}.
+
+For a more precise statement write $J_{\max}(T)=\max_r\C(T,r)$ and set $N_0,p_0$ equal to the reference values at the meeting. For uniformly short times the maximum is smooth by strict concavity, the implicit function theorem and the strict exterior gap. The derivatives through order two are uniformly bounded for fixed $b$. At the maximiser, $\partial_T\C=Nn\C$ because $\C_r=0$. Thus by \eqref{decay}
+\[
+ J_{\max}'(0)=-N_0 b^{-1}(1+8\pi p_0)+O(h^2).
+\]
+More directly, at \emph{fixed} $r$ throughout the fluid chart,
+\[
+ \partial_T\C=N(n\C-U\C_r)=-8\pi NrU(\rho+p)\le0.
+\]
+It is zero on the Schwarzschild end. It follows that the local crossing of the level $1$ is the first one encountered in future evolution from the dilute region. Its time is
+\begin{equation}\label{onset}
+ T_{\rm first}
+ =\frac{\mu h^2}{N_0 b^{-1}(1+8\pi p_0)}+O(h^4).
+\end{equation}
+The sign convention matters. A positive value means that first marginality has already occurred by the meeting. A negative one places it a little to the future. For small $h$ both times are well inside the common slab. This completes the proof of Theorem~\ref{main}.\qed
+
+There is no contradiction with future focusing. At a future trapped meeting the outward future derivative is strictly negative. Under continued null convergence this ray has finite affine extent by the very argument of Proposition~\ref{old}, with time reversed. It is the past which we have completed.
+
+\newpage
+\section{A harder surface}\label{edge}
+
+The preceding construction invites an objection. At its surface the sound speed dies away so fast that a signal has difficulty reaching the last particle. Has this exceptional choice made the example possible? We can replace it by the physical vacuum condition \cite[eq.~(1.6)]{dit}. On each slice the squared sound speed on the fluid side should be comparable near the boundary to inward proper distance, with a strictly negative outward derivative there.
+
+\begin{theorem}[Physical vacuum]\label{physical}
+The conclusions of Theorem~\ref{main} concerning the readings, compactness, onset, gradients, end and past completeness hold also with a physical vacuum boundary. In this version the metric, density, pressure, fluid velocity and squared sound speed are smooth up to the surface on their respective sides. Across it the metric in the chart constructed here is at least $C^3$, the density extended by zero is $C^2$ and the pressure is $C^3$. The solutions are classical. Only a neighbourhood of the edge on the initial slice is required to have the special analytic form used below.
+\end{theorem}
+
+We give the argument separately. The uniform Sobolev estimate for $W$ cannot be invoked at this boundary. Indeed $W$ now behaves like a square root. The difficulty concerns the last thin annulus of gas and the choice of coordinates in the first thin annulus of vacuum. It does not affect the four controls at the meeting.
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=2.8cm,font=\footnotesize]
+\foreach \a/\lab in {0/{squared sound speed},1.43/{energy density}}{
+\begin{scope}[shift={(\a,0)}]
+\draw[slate,->] (0,0)--(1.13,0) node[below]{$x$};
+\draw[slate,->] (0,0)--(0,1.18);
+\node[anchor=south] at (.5,1.16){\lab};
+\draw[slate] (1,0)--(1,-.03) node[below]{$1$};
+\node[below] at (0,0){edge};
+\end{scope}}
+\draw[sea,thick,domain=0:1] plot (\x,\x);
+\draw[sea,thick,domain=0:1,samples=61] plot ({1.43+\x},{\x^3});
+\draw[clay,dashed,thick,domain=.02:1,samples=101] plot (\x,{exp(2-2/\x)});
+\draw[clay,dashed,thick,domain=.02:1,samples=101] plot ({1.43+\x},{exp(6-6/\x)});
+\node[sea] at (.32,.67){$x$};
+\node[sea] at (2,.64){$x^3$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}Model profiles in inward distance $x$, scaled to one at $x=1$. Solid curves give the leading powers for the physical vacuum. Dashed curves give a flat example $\exp(2-2/x)$ and its cube. These are comparisons of boundary orders only.}
+
+\newpage
+\section{An analytic collar on the gas side}\label{analytic}
+
+Keep the interior data of \S\S\ref{profile}--\ref{controls}. Replace the taper by $d(r)^3$, where $d$ equals one up to $1.02$, decreases smoothly and is exactly a positive multiple of $z_s-r$ near $z_s=1.08$ on the left. Such a $d$ is obtained by integrating a non-negative smooth function constant near $z_s$ and normalising its integral. Truncate density at zero. The maximum argument still holds. This fixes a possibly different $M$ common to this second family.
+
+On a small disc about $z_s$ at $\tau=0$ use the analytic germ
+\[
+ X=\left(\frac{3-5z^2/2}{4\pi}\right)^{1/3}d(z),\qquad
+ Y=0,\qquad m=M+\int_{z_s}^z4\pi t^2X(t)^3\dd t .
+\]
+Here $X$ is a scalar, unrelated to the control vector in \eqref{variables}. Choose the branch positive on the real interval before multiplication by $d$. The simple zero continues to negative values on the right. Outside, discard the continued matter and mass. A function from the continuation will specify the vacuum lapse.
+
+With $X=W^2$, $J=1+b^2q^2X$ and $N=J^{-4}$ the analytic system is
+\begin{align}
+ DX+\tfrac13 bNJX Y_z
+ &=(1-NJ)X/q-2bNJXY/(3z),\label{edgeX}\\
+ DY+4bNG X_z/J
+ &=-Y/(2q)+(1-N)(z+bqY)/(bq^2)\nonumber\\
+ &\hspace{7mm}-Nb(m/z^2+4\pi b^2q^2 zX^4),\label{edgeY}\\
+ Dm&=-4\pi b^2qNz^2(z+bqY)X^4 .\label{edgem}
+\end{align}
+The definitions of $G,D,V$ remain as in \S\ref{rescale}. The coefficient of $X_z$ in \eqref{edgeY} comes from $2WW_z=X_z$. No division by $X$ has occurred. Though the signed continuation need not be hyperbolic, it can be solved in a uniformly shrinking analytic disc.
+
+\subsection{The estimate needed}
+
+Write $Z=(X,Y,m)$ and move the transport terms to the right. The system takes the form
+\[
+ Z_\tau=-(0,Y,0)^t/(2q)+b\{P_1(\tau,z,Z)Z_z+F_1(\tau,z,Z)\}.
+\]
+After cancellation of $1-N$ and $1-NJ$ as before, $P_1,F_1$ are regular also at $bq=0$. The only denominators depending on space or the unknowns are powers of $z$ and $J$.
+
+\newpage
+\section{Why the analytic interval reaches the whole past}
+
+For a series $f=\sum f_j(z-z_s)^j$ let $\|f\|_R=\sum |f_j|R^j$, summing also over components for vectors and matrices. Use radii at most $R_0<z_s/2$, chosen strictly inside the initial disc of analyticity. The norm is submultiplicative and truncation through any degree is a contraction. On $\|Z\|_R\le D_2$, the geometric series for $1/J$ converges uniformly in this norm if $b^2q^2D_2<1/2$. The series for $1/z$ has norm bounded by $(z_s-R_0)^{-1}$. Hence both coefficient norms are bounded by a constant $C_2$ depending on the ball, independent of the truncation, $q\in(0,1]$ and small $b$.
+
+Solve the finite system obtained by projecting the right side and initial data to Taylor degrees $0,\ldots,l$, using the polynomial unknown $Z_l$. Norms below are taken at $R(\tau)=R_0-2C_2b\tau$. The upper right derivative obeys
+\begin{equation}\label{disc}
+ \frac{\dd^+}{\dd\tau}\|Z_l\|_R
+ \le-\frac{\|Y_l\|_R}{2q}+C_2b+
+       (C_2b+R')\|\partial_z Z_l\|_R .
+\end{equation}
+In fact differentiating the powers of $R$ supplies exactly the term with $R'$, and the singular summand acts diagonally on each coefficient of $Y_l$, including at zeros by the one-sided inequality. Choose $D_2$ greater than twice the initial norm plus one. Then take $b$ small enough that the radius stays above $3R_0/4$ and growth stays below one throughout $0\le\tau<2$. There can be no finite-dimensional blow-up on any compact subinterval. Backwards in $\tau$ over a short fixed interval use $R_0-2C_2b|\tau|$ and the bounded reverse rate $1/(2q)$, increasing $C_2$ to allow $q$ a little above one.
+
+On each smaller closed disc and compact time interval the solutions, their spatial derivatives of any fixed order and their first time derivatives are uniformly bounded by the norm estimate and the equation. To see convergence of the projected right sides, estimate the unprojected ones first at an intermediate radius. There their norms are bounded by the fixed gap in radii, and omitted tails on the smaller disc tend to zero geometrically. Compactness and a diagonal subsequence now give a solution of the integral equations on $|z-z_s|<R_0/2$ for $-\tau_*<\tau<2$. It is real for real $z$ and smooth in time by differentiation of the equations. Only existence of one such continuation is needed.
+
+\newpage
+\section{A simple zero and its vacuum neighbour}\label{neighbour}
+
+The real characteristic $z=Z_s(\tau)$ of $D$ starting at $z_s$ moves by $O(b)$, since $V=O(b)$ on a smaller disc. Equation \eqref{edgeX} reads $DX=X\Psi$ with $\Psi=O(b)$. At the zero, $D X_z=(\Psi-V_z)X_z$, with $V_z=O(b)$. Consequently the zero remains simple, $X_z<0$ there and $m=M$ along it. On a narrower real collar the sign is transported from the initial data. Direct differentiation gives
+\[
+ D(m_z-4\pi z^2X^3)=-V_z(m_z-4\pi z^2X^3).
+\]
+All the material paths used here stay inside the larger disc by the speed bound. Therefore
+\begin{equation}\label{fourth}
+ m-M=O((z-Z_s)^4),\qquad p=b^2q^8 X^4
+\end{equation}
+for the analytic solution. The physical density on the inside is $\rho=q^6X^3$. Since $w=4b^2q^2X/3$, its outward normal derivative on that side is $ew=4b^2 q^4\Gamma X_z/3<0$ at every finite time. This proves the asserted boundary order on each slice. No time-independent positive lower bound on $-ew$ is asserted in the remote past.
+
+On a fixed subinterval strictly to the left of $z_s$ within the collar, $X$ stays positive and bounded away from zero. There $\sqrt X$ solves the original system for $W$. Apply Lemma~\ref{torus} to the interior annulus ending within this overlap, extending its data smoothly beyond the overlap for that calculation alone. Finite propagation identifies the two solutions on a smaller interval for the entire time range. The homogeneous centre is unchanged.
+
+\subsection{The exterior lapse}
+
+The last fluid particle is accelerated. Forcing a geodesic vacuum frame on its immediate neighbour would generally give the wrong derivative of the lapse. Instead extend the analytic $X$ a short way into the vacuum and multiply it there by a fixed smooth cut-off in $z$, equal to one throughout the possible boundary positions and zero beyond a compact subinterval of the disc. Call this prescribed function $\widehat X$. Use
+\[
+ J_v=1+b^2q^2\widehat X,\qquad N_v=J_v^{-4}
+\]
+as a coordinate choice alone. In the vacuum set $\rho=p=0$ and $m=M$ exactly. A lapse greater than one just outside the surface does not assign any matter to that region. It specifies the relative rate of the chosen clocks there.
+
+\newpage
+\section{Matching without a surface layer}\label{matching}
+
+In the exterior solve $nU=\Gamma^2\partial_r\log N_v-M/r^2$. Equivalently solve \eqref{edgeY} with $X,J,N$ replaced by $\widehat X,J_v,N_v$, $m=M$ in $G$ and the source, and the term containing $4\pi b^2q^2zX^4$ deleted. Use the same $Y=0$ initially. The vacuum equations of \S\S\ref{chart}--6 only use $p_r=-H(\log N)_r$, which is automatic there. In particular no choice of vacuum lapse is imposed by that identity.
+
+To verify existence, solve the characteristic system on the fixed positive annulus from the edge to beyond $B_0+3$, with small margins. It has the form
+\[
+ z'=bP_2(\tau,z,Y),\qquad Y'=-Y/(2q)+bF_2(\tau,z,Y).
+\]
+On a bounded range of $Y$, the coefficients and their spatial and $Y$ derivatives of each fixed order are uniformly bounded by the analytic estimates and the cut-off. Variation of constants with kernel $q(\tau)/q(s)$ gives $Y=O(b)$ and displacement $O(b)$. Differentiating in the initial position yields a linear system with the same damping on its second component and all other coefficients $O(b)$. The integral inequality gives the flow Jacobian $\partial z/\partial z(0)=1+O(b)$ and $\partial Y/\partial z(0)=O(b)$. Higher derivatives follow inductively. The short reverse interval poses no singularity. The boundary trajectory solves this very system by \eqref{fourth} and uniqueness, so the outer characteristics stay outside.
+
+Near the boundary compare this vacuum $Y_v$ with the analytic $Y_a$. At a common trial $Y$ the vacuum source minus the analytic source for $DY$ is exactly
+\[
+ bN(m-M)\left(z^{-2}-8b^2q^2 X_z/(zJ)\right)+4\pi b^3 Nq^2z X^4 .
+\]
+By \eqref{fourth} this vanishes to fourth order. Using the actual velocities adds a smooth multiple of $Y_v-Y_a$, including the transport speed difference $bN(Y_v-Y_a)$ times a bounded derivative. Initial difference vanishes. Distances from the boundary along the flow are comparable to their initial distances. Integration on each finite interval proves $Y_v-Y_a=O((z-Z_s)^4)$. Smooth one-sided Taylor expansion in the moving coordinate $z-Z_s(\tau)$ implies equality of all derivatives through order three, including mixed derivatives.
+
+By \eqref{fourth} the same matching holds for $m$, hence for $\Gamma$ and $g$. There is no distributional layer. The lapse is one again well before the outer tube. The preceding end and completeness arguments apply with $|A|\le Cbq^4$ also in this collar. The bounds on $e\rho$ now use $3\Gamma q^8X^2X_z$. All meeting arguments take place strictly inside the smooth fluid. This proves Theorem~\ref{physical}.\qed
+
+\newpage
+\section{How the answer changes with the spacing}\label{noise}
+
+There is a useful distinction between the width of a single set of indistinguishable data and the worst possible error over a class. Take all the initial data in one sufficiently small fixed closed parameter ball of \S\ref{controls}, with either of the two edge prescriptions fixed. Allow independent errors of magnitude at most $\epsilon$ in the four radii, keeping $R=1$ exact. Let $\mathcal E(h,\epsilon)$ be the infimum over all rules of the largest absolute compactness error under this convention. Supply the common information in \S\ref{bound}. There are positive constants depending on the class such that
+\begin{equation}\label{noiserate}
+ \mathcal E(h,\epsilon)\asymp h^2+\min\{1,\epsilon/h\},
+ \qquad 0<h<h_0.
+\end{equation}
+Here $\asymp$ denotes upper and lower bounds by fixed positive multiples. The first lower bound follows already from exact matching. For the second, keep $X=X_0$ in \eqref{variables} and vary $\nu$ alone in a fixed small interval $[-d,d]$. At fixed $b$, the initial differences from the reference are bounded in $H^s$ by $C|\nu|$ on the meeting annulus. On a fixed short slab the difference equation for the symmetric system, estimated through order $s-1$, bounds its solution difference by $C'|\nu|$. The geodesic ordinary differential equations then give a uniform $C''|\nu|$ bound on the difference of affine slopes, including the change at zero. The common central radius thus bounds each cut difference from reference by $C'' h|\nu|$.
+
+Take $\nu=\pm\min\{d,\epsilon/(C''h)\}$. Both can report the exact reference cuts. The larger error is at least $|\nu|$. The maximum of this bound and $ch^2$ controls their sum up to a constant. For the upper bound use \eqref{risk} when $\epsilon/h\le1$, and the known bounded parameter range otherwise. This proves \eqref{noiserate}. For small errors the best worst-case order among these short, equal spacings is $\epsilon^{2/3}$ at $h$ of order $\epsilon^{1/3}$. Only errors in the calibrated radii enter the estimate.
+
+\subsection{A limiting observation}
+
+The pairs constructed for different spacings need not be the same two spacetimes. If one fixed pair agreed for a sequence $h_j\downarrow0$, both derivatives would agree by the definition of differentiation. Their compactnesses would then be equal. This elementary check prevents a mistaken reading of the quantifiers in Theorem~\ref{main}.
+
+\newpage
+\section{Two views of the uncertainty}
+
+\begin{center}
+\begin{tikzpicture}[x={(8cm,0cm)},y={(1.5cm,.79cm)},z={(0cm,1.84cm)},font=\small]
+\foreach \i in {0,...,9}{
+\pgfmathsetmacro{\a}{\i/10}\pgfmathsetmacro{\b}{(\i+1)/10}
+\foreach \j in {-5,...,4}{
+\pgfmathsetmacro{\c}{\j/5}\pgfmathsetmacro{\d}{(\j+1)/5}
+\ifnum\j<0\def\tone{sea}\else\def\tone{clay}\fi
+\filldraw[fill=\tone!17,draw=\tone!65,thin]
+(\a,\c,{\c*\a*\a})--(\b,\c,{\c*\b*\b})--(\b,\d,{\d*\b*\b})--(\a,\d,{\d*\a*\a})--cycle;
+}}
+\draw[slate,->] (0,0,0)--(0,0,1.38) node[above]{$(\C-1)/(ch_*^2)$};
+\draw[slate,->] (0,0,0)--(0,1.8,0) node[right]{$\mu/c$};
+\draw[slate,->] (0,0,0)--(1.37,0,0) node[right]{$h/h_*$};
+\draw[sea,very thick,domain=0:1,samples=50] plot (\x,-1,{-\x*\x});
+\draw[clay,very thick,domain=0:1,samples=50] plot (\x,1,{\x*\x});
+\node[sea,below] at (1,-1,-1){ordinary at $O$};
+\node[clay,above] at (1,1,1){trapped at $O$};
+\draw[ink,thick] (.7,-1,-.49)--(.7,1,.49);
+\node[slate] at (.26,0,-1.1){one record per spacing};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}Projection of the guaranteed set of compactnesses. With any $0<h_*<h_0$, the sheet is $Z=YX^2$ in the displayed variables. The dark segment has fixed $h$. All of it gives identical data. No continuity of the chosen spacetimes is assumed.}
+
+\begin{center}
+\begin{tikzpicture}[x=2.53cm,y=.88cm,font=\footnotesize]
+\draw[slate,->] (.17,0)--(4.55,0) node[right]{$h/h_{\rm bal}$};
+\draw[slate,->] (.25,0)--(.25,5.5) node[left]{error};
+\foreach \v in {1,2,3,4}{\draw[slate!20] (.25,\v)--(4.25,\v);\node[left] at (.25,\v){\v};}
+\foreach \v in {.5,1,1.5,2,2.5,3,3.5,4}{\draw (\v,0)--(\v,-.08)node[below]{\v};}
+\draw[clay,thick,domain=.39:4.18,samples=100] plot(\x,{2/\x});
+\draw[sea,thick,domain=.25:2.27,samples=80] plot(\x,{\x*\x});
+\draw[ink,very thick,domain=.39:2.08,samples=100] plot(\x,{\x*\x+2/\x});
+\fill[ink] (1,3) circle (2.5pt);
+\draw[ink,dashed] (1,3)--(1,0);
+\node[ink,anchor=west] at (2.55,4.25){$x^2+2/x$};
+\node[sea,anchor=west] at (2.55,3.28){$x^2$ \quad finite spacing};
+\node[clay,anchor=west] at (2.55,2.36){$2/x$ \quad radius error};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{slate}An illustrative bound $Ah^2+B\epsilon/h$ with $A,B>0$, divided by $Ah_{\rm bal}^2$, where $h_{\rm bal}=(B\epsilon/(2A))^{1/3}$ and $x=h/h_{\rm bal}$. Its minimum occurs at $x=1$. The graph shows the two competing powers. It does not determine the best constants in \eqref{noiserate}.}
+
+\newpage
+\section{Objections and the limits of the result}\label{limits}
+
+\subsection{Could a static star or collapse from rest do the same?}
+
+At rest relative to the spheres, $U=0$ gives $\C=1-\Gamma^2\le1$. In a genuinely static region with $\Gamma>0$ the future expansions have opposite signs. This rules out the proposed distinction \emph{at rest}. It does not rule it out after evolution from rest. Our data use $U(1)=1/b$ and positive past expansion in every direction. The argument proves no such evolution from a moment of rest. Even in the remote past $U$ along a non-central material shell need not be small. Dilution describes density and compactness, not kinetic preparation.
+
+\subsection{Could the pressure be discarded?}
+
+The pressure contributes both to the evolution of spherical mass and to the optical derivatives. There is a fixed positive sound speed near the meeting for each chosen $b$. But the proof uses a regime of small $p/\rho$. Sending $b$ to zero while holding the infall rate fixed is not the limit of this construction. The example is a causal barotropic gas, without heat flux, entropy gradients, viscosity, rotation, nuclear reactions or a high-density phase change. We do not infer its occurrence in any observed star.
+
+\subsection{Could the ambiguity be a choice of coordinates?}
+
+The opposite signs of a null expansion at $O$ survive every positive recalibration of its tangent. The equality of the finite readings is more demanding. It uses the same fluid normalisation and the same affine distance. A traveller equipped only with one clock does not automatically possess these data. The first marginal time depends on the chosen slicing. The sign discrepancy at $O$ does not.
+
+\subsection{Could the data secretly be the same Cauchy data?}
+
+They agree at the remote end, and can agree also about the centre on the observation slice. Near $O$ their integrated masses and proper density gradients differ. A complete Cauchy record would include such differences. The comparison concerns what is lost on replacing that record by five areas. Neither uniqueness of time evolution nor any conservation law is impugned.
+
+\subsection{Could this prove the existence of an event horizon?}
+
+The future has deliberately been taken only a little beyond the observations. An event horizon refers to escape to future null infinity. The first round marginal sphere is a different object. Nor have we dated the first appearance of non-spherical trapped surfaces.
+
+\newpage
+\section{What belongs to the argument}
+
+The mass identity and the spherical evolution equations are established geometry \cite{hay,helou}. The preliminary obstruction in Proposition~\ref{old} sharpens the way one may read version 3.0 \cite{v3}, whose outward affine bound already excludes completeness. The power of density used in the first construction is the Makino variable for this pressure exponent, up to the time weight \cite{bk}. The continuation principle is the ordinary one for symmetric hyperbolic systems \cite{tay}.
+
+The existence of trapped spheres in a fluid is itself an old question. Burtscher and LeFloch \cite{bl} obtain formation from initially untrapped characteristic data in a class of weak solutions of bounded variation. The control problem here requires enough regularity for the light observations and a simultaneous prescription of several local derivatives. A theorem giving formation for one flow would leave this issue undecided.
+
+At the surface there are two different precedents worth distinguishing. Makino \cite{mak} treats the physical vacuum problem for spherical gaseous stars near equilibrium. Disconzi, Ifrim and Tataru \cite{dit} analyse a relativistic gas on Minkowski space. Disconzi, Hu and Luo \cite{dhl} construct global expanding spherical flows with a physical vacuum boundary on that fixed background. Their expansion problem is especially close in spirit to tracing a rapid collapse backwards. Here the mass gravitates, the geometry passes through marginality and the analytic hypothesis near the surface is restrictive. The proof does not give a general stability or well-posedness theorem for a physical vacuum coupled to gravity.
+
+\subsection{The claim submitted to criticism}
+
+The proposed contribution is the conjunction of exact finite observations, opposite trapping status, bounded matter derivatives and a complete past, including the variant with a physical vacuum edge. The cancellation \eqref{second} and the fact that the resulting changes of initial data fit inside the global construction are the parts on which this conjunction turns. The order of the error in estimating a derivative from two nearby values is familiar. The lower bound \emph{inside this class of gravitating fluids} requires examples. I have not established historical priority for these claims.
+
+
+\newpage
+\section{Which assumptions can travel to another fluid?}
+
+An and Yu \cite{ay} report criteria for formation beyond spherical symmetry with characteristic data and rapid fluid injection. For collapse from rest, Sta\'nczy and Bors \cite[Theorem 1 and \S8]{sb} compare a collisionless model with a specified barotropic evolution near marginality. Their distinction between the time for one observer and the earliest marginal sphere on a slice is pertinent to \S\ref{firsttrap}. Neither result is needed for our construction. They put in perspective the much narrower question of whether an exact finite record can be preserved while the sign changes.
+
+\begin{corollary}[Local criterion for other laws]\label{travel}
+Consider a smooth barotrope near a positive density with $H>0$, $0<w<1$. Let a reference solution have a marginal meeting at $r=1$, $U=U_*>0$, $\Gamma=U_*$. Suppose the initial data changes of \S\ref{controls} for all sufficiently small $(X-X_0,\nu)$ admit developments in the class of interest, continuously in the observations and with uniform bounds on six affine derivatives near the meeting. Then for all sufficiently small $h$ an interval $[1-ch^2,1+ch^2]$ of compactnesses gives the same four cuts and meeting radius, with $U_*$ fixed.
+\end{corollary}
+\begin{proof}
+The formula for $A$ used in \eqref{first} follows by integrating $\dd\log N=-\dd p/H$ locally, with a time-dependent multiplicative constant allowed. Equations \eqref{first}--\eqref{det} only use the local pressure law. Use $U_*$ for $\Gamma_0$ and $d^0_\sigma=U_*+\sigma\Gamma_0$ in \eqref{filters}. The uniform bounds through the sixth derivative give \eqref{limit}. The same fixed point argument \eqref{fixed} applies. The signs follow from $\Gamma>0$, $U_*>0$.
+\end{proof}
+
+This isolates the part of the proof for which a different material would be most costly. One needs access to a neighbourhood of four local data and an integrated mass within the proposed histories. A single regular collapse of the new material is insufficient. In particular a requirement of exact rest on a past slice is an equality constraint. It need not persist under the variations of \S\ref{controls}.
+
+\subsection{One remaining question}
+
+Can the same measurements be realised on opposite sides of first marginality by two fluids which were once at rest on wholly ordinary slices? In the present proof a large velocity makes the total distance travelled by acoustic signals in $z$ small. Remove it and the unknown behaviour of the surface can reach the centre of our calculation. It may be there, in the history of the sound, that the missing information about light is to be found.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{5pt}
+\bibitem{hay} S. A. Hayward, \href{https://arxiv.org/pdf/gr-qc/9408002}{Gravitational energy in spherical symmetry}. \emph{Physical Review D} \textbf{53} (1996), 1938--1949. Equation (4) in the linked preprint.
+\bibitem{mul} O. M\"uller, \href{https://arxiv.org/pdf/1502.02716}{A note on invariant temporal functions}. arXiv:1502.02716, Theorem 1, p.~2.
+\bibitem{v3} A. Tan Sin Hon, \href{https://zenodo.org/records/25685599}{Five Spheres and the Weight of Light. What remains when one requires a centre and an infinity}. Atlas Open Mathematics, version 3.0 (2026), \S4 and concluding discussion. DOI \mbox{10.5281/zenodo.25685599}.
+\bibitem{helou} A. Helou, I. Musco and J. C. Miller, \href{https://arxiv.org/pdf/1601.05109}{Causal nature and dynamics of trapping horizons in black hole collapse}. arXiv:1601.05109, Appendix A, equations (A.1)--(A.8), p.~30.
+\bibitem{bk} U. Brauer and L. Karp, \href{https://arxiv.org/pdf/1112.2405}{Local existence of solutions of self gravitating relativistic perfect fluids}. arXiv:1112.2405, equations (1.5)--(1.6), p.~2.
+\bibitem{tay} M. E. Taylor, \href{https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/NLIN.pdf}{Pseudodifferential Operators and Nonlinear PDE}. Author's text, \S5.2, Theorem 5.2.D, p.~120.
+\bibitem{dit} M. M. Disconzi, M. Ifrim and D. Tataru, \href{https://arxiv.org/pdf/2007.05787}{The relativistic Euler equations with a physical vacuum boundary. Hadamard local well-posedness, rough solutions, and continuation criterion}. arXiv:2007.05787, equations (1.5)--(1.6), pp.~2--3.
+\bibitem{bl} A. Y. Burtscher and P. G. LeFloch, \href{https://arxiv.org/pdf/1411.3008}{The formation of trapped surfaces in spherically-symmetric Einstein--Euler spacetimes with bounded variation}. arXiv:1411.3008, abstract and introduction.
+\bibitem{mak} T. Makino, \href{https://arxiv.org/pdf/1603.00569}{An application of the Nash--Moser theorem to the vacuum boundary problem of gaseous stars}. arXiv:1603.00569, abstract and \S1.
+\bibitem{dhl} M. M. Disconzi, Z. Hu and C. Luo, \href{https://arxiv.org/pdf/2601.15010}{On a class of global solutions to 3D free-boundary relativistic Euler equations with a physical vacuum boundary}. arXiv:2601.15010, abstract.
+\bibitem{ay} X. An and S. Yu, \href{https://arxiv.org/abs/2610.21124}{Formation of trapped surfaces for the Einstein--Euler system}. arXiv:2610.21124, abstract only.
+\bibitem{sb} R. Sta\'nczy and D. Bors, \href{https://arxiv.org/abs/2612.20737}{Trapping from rest for relativistic fermionic King data. A comparison of Einstein--Vlasov and Einstein--Euler collapse}. arXiv:2612.20737, Theorem 1 and \S8, Proposition 4.
+\end{thebibliography}
+\endgroup
+\vspace{4mm}
+\noindent\smallcap{Materials for checking the argument}\par
+\noindent\small
+The companion archive contains the source, an interactive illustration and three symbolic calculations. They check the local geometry, the inverse determinant, the surface equations and the order of contact at the join. The analytic estimates, the compactness argument and causal completeness require mathematical review. No numerical threshold for $b$, $c$ or $h_0$ has been certified.
+\vfill
+\noindent{\footnotesize\sffamily\color{slate}Atlas Open Mathematics\hfill Working paper 4.0\quad$\cdot$\quad 27 December 2026}
+\end{document}

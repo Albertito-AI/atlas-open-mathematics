@@ -1,0 +1,71 @@
+OK n r = U
+OK G = b^2 Gamma^2
+OK physical log lapse gradient
+OK pressure gradient
+OK sound speed squared
+OK outward sound speed derivative divided by Gamma
+OK signed continuity residual
+OK signed mass evolution
+OK radial mass constraint
+OK mass defect transport
+OK edge slope transport
+OK vacuum with prescribed lapse
+OK signed radial velocity
+OK matching transport coefficient
+OK scalar velocity source difference
+OK vacuum transport of velocity difference
+OK regular coefficients after removing the damping term and dividing by b
+OK mass difference through order four
+OK velocity sources agree through order three
+OK compactness derivative at fixed r
+OK Gamma correction through cubic order
+OK n preserves the mass relation
+OK e preserves the mass relation
+OK frame commutator on r
+OK frame commutator on m
+OK radial affine focusing, sigma=+1
+OK first derivative, sigma=+1
+OK pure second density coefficient, sigma=+1
+OK radial affine focusing, sigma=-1
+OK first derivative, sigma=-1
+OK pure second density coefficient, sigma=-1
+OK e(e rho) disappears from the difference
+OK e K coefficient
+OK determinant of (F,F'+,F'-,F''+ minus F''-)
+det = 4096*pi**4*r**4*(p + rho)**2*(q + 1)**2*(q + 3)*(3*q + 1)
+OK positive determinant for p = kappa rho^(4/3), rho,kappa > 0
+OK mass tilt, sigma=+1
+OK odd coefficient, sigma=+1
+OK rescaled odd limit, sigma=+1
+OK even coefficient, sigma=+1
+OK mass tilt, sigma=-1
+OK odd coefficient, sigma=-1
+OK rescaled odd limit, sigma=-1
+OK even coefficient, sigma=-1
+OK even mean limit
+OK even difference limit
+OK product of both actual slopes
+OK orthonormal fluid frame
+OK three independent radial Hessian components
+OK quotient scalar curvature from Christoffel symbols
+OK n(Gamma) = U times radial acceleration
+OK radial expansion K = U_r
+OK propagation of the physical mass constraint
+OK n(U_r) from the commutator
+OK Einstein nn
+OK Einstein ne
+OK Einstein ee
+OK Einstein angular in a unit frame
+OK clock q_T
+OK clock sigma_T
+OK rescaled radial norm
+OK lapse and pressure gradient
+OK transformed fluid transport
+OK transformed radial constraint
+OK transformed continuity equation
+OK transformed radial Euler equation
+OK transformed mass equation
+OK transport of m_z - 4 pi z^2 W^6
+OK diagonal symmetriser
+OK z^2 H^7 clears scaled denominators for six regular coefficients
+OK z^2 H^7 clears scaled denominator for the symmetriser time derivative

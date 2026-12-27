@@ -1,5 +1,13 @@
 # Five Spheres and the Weight of Light
 
+**[Version 4.0 · Regular fluid collapse](v4/) · [31-page paper](v4/Five_Spheres_v4.pdf) · [Zenodo](https://zenodo.org/records/25687978) · [Fluid experiment](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/#fluid)**
+
+The original 9, 10, 9 readings fail a regular-past test. The working paper asks whether *other* five readings can still conceal trapping at a fixed small spacing. It gives a construction for a particular rapidly infalling gas with bounded first derivatives in the fluid frame. Independent review and historical priority remain open.
+
+**[The 9, 10, 9 Challenge](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/puzzle/) · [Print the problems](olympiad/Five_Spheres_Problems.pdf) · [Teaching materials and checks](olympiad/) · [Teaching DOI](https://doi.org/10.5281/zenodo.25688153)**
+
+Four independent practice problems ask how far a curve can lean between fixed readings. No physics background is needed.
+
 **[Version 3.0 · Global spacetime geometry](v3/) · [Illustrated PDF](v3/Five_Spheres_v3.pdf) · [Zenodo](https://zenodo.org/records/25685599)**
 
 The five readings survive a regular centre and one asymptotically flat end with a massless scalar field. The two null dust streams fail. Every realisation under null convergence is null incomplete in both time directions. See version 3.0 for the precise hypotheses.
