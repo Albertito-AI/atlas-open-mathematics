@@ -1,0 +1,647 @@
+% Compile twice with pdfLaTeX after building figures. See README.md.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=16pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{booktabs,graphicx,fancyhdr,titlesec,caption,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{CBD8DC}
+\definecolor{slate}{HTML}{445B6C}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered=true,
+ pdftitle={What Can Light Tell Us About the Dark Sector?},
+ pdfsubject={Five Spheres V. The inverse problem for light},
+ pdfauthor={Albert Tan Sin Hon}]{hyperref}
+\newcommand{\atlas}{\textsf{\textbf{ATLAS}}\enspace\textsf{OPEN MATHEMATICS}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\footnotesize\atlas}
+\fancyhead[R]{\color{slate}\footnotesize\itshape What Can Light Tell Us About the Dark Sector?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\enspace /\enspace Working paper 5.1}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\S\thinspace\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 2pt}{4pt}
+\captionsetup{hypcap=false,font={small},labelfont={sf,bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false}
+\newtheoremstyle{atlas}{9pt}{8pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{atlas}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{E_{\mathrm{MS}}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\uv}{u,v}
+\newcommand{\half}{\tfrac12}
+\newcommand{\arclink}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.085}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+
+\newcommand{\lead}[1]{\par\medskip\noindent\smallcap{#1}\par\nobreak\smallskip}
+\newcommand{\feature}[1]{\par\medskip\noindent\begingroup\setlength\fboxsep{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\bpage}[1]{\clearpage\section{#1}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fig}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\includegraphics[width=\linewidth]{#1}\par\nobreak\captionof{figure}{#2}\end{minipage}\par\smallskip}
+\newcommand{\chap}[1]{\noindent{\color{clay}\sffamily\bfseries\small #1}\par\smallskip}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\noindent{\color{sea}\atlas\hfill\sffamily\small FIVE SPHERES\quad / \quad V}\par
+\noindent{\color{mist}\rule{\linewidth}{.9pt}}\par\vspace{4mm}
+\noindent{\fontsize{27}{30}\selectfont\bfseries What Can Light Tell Us\\About the Dark Sector?}\par
+\vspace{2mm}
+\noindent{\large\color{sea}A sharp bound on hidden vacuum energy and two inverse problems}\par
+\vspace{5mm}
+\noindent\textbf{Albert Tan Sin Hon}\hfill 28 December 2026\par
+\noindent{\small\sffamily\color{slate}\href{https://orcid.org/0009-0001-8996-7933}{ORCID 0009-0001-8996-7933}\hfill Working paper 5.1\quad / \quad\href{https://doi.org/10.5281/zenodo.25700755}{doi:10.5281/zenodo.25700755}}\par
+\vspace{3mm}
+\noindent\includegraphics[width=\linewidth]{front.pdf}\par
+\noindent{\sffamily\small\color{slate}Two model universes agree at the five marked redshifts. The curve shows the difference in their dimensionless comoving distances, magnified a hundred million times. See \S\ref{sec:pair}.}\par
+\lead{Abstract}
+\noindent How much vacuum energy could be hidden by motion of unseen matter? I consider a flat expanding universe with a cosmological constant and collisionless massive dark matter. I allow any present speed distribution up to a given cap. I obtain the largest possible difference in vacuum fraction between models that agree through any prescribed number of derivatives of the expansion rate. The extremal distributions occupy alternating speed shells. For any finite set of positive redshifts, two models can agree on all the selected distances yet have opposite signs of acceleration today, even with smooth speed distributions. For five distances, every pair maximising the vacuum gap uses exactly six distinct speeds across the two worlds. I give strict bounds and examine measurement errors. With at least seven occupied speeds and an interior vacuum fraction, these five distances permit independent local changes of vacuum fraction and present acceleration.
+
+In a separate spherical dust problem even the complete local radius profiles on two intersecting rays admit a continuum of cosmological constants. A third derivative of the photon frequency measured by the dust recovers what the radii omit. Both arguments keep the local speed of light fixed. All examples are theoretical. No astronomical data are fitted.
+\par\vfill
+\noindent{\small\sffamily\color{sea}Mathematical cosmology\quad / \quad Inverse problems\quad / \quad Extremal approximation}
+\clearpage
+\chap{I \quad FIVE SPHERES ON ONE PAST LIGHT CONE}
+\section{What has the observer actually measured?}
+If two clocks agree, it is natural to ask whether they have kept the same time between the occasions on which we consulted them. Five measurements of the sky invite a similar question. Two worlds may put each of five luminous spheres at precisely the same apparent distance. How much freedom is left to the matter between them?
+
+The earlier experiment \cite{atlas} placed four cuts about the crossing of two light rays. Its unknown was the onset of trapping. Here I change the experiment twice. First I place five cuts on a single past light cone, label them by redshift and ask about cosmic composition. Then I return to the crossing and give the observer \emph{every} nearby radius on both rays. That second experiment asks whether an infinity of measurements can still be of the wrong kind.
+
+\subsection{The clocks, rulers and light}
+In the first experiment I assume general relativity, a homogeneous and isotropic spatially flat geometry, and comoving emitters and observer. Write
+\[
+ \dd s^2=-c^2\dd T^2+a(T)^2(\dd r^2+r^2\dd\Omega^2),
+ \qquad a(T_0)=1,\qquad H=\dot a/a>0.
+\]
+A radial photon obeys $|\dd r/\dd T|=c/a$. Our local ruler measures $a\,|\dd r|$, so every local observer here measures speed $c$. The coordinate rate varies. A pair of neighbouring wavecrests gives $1+z=1/a(T_{\rm em})$. Set $h=H/H_0$ and assume the same calibrated $H_0$ throughout. Integrating the null equation gives
+\begin{equation}\label{dist}
+ D(z)=\frac{H_0}{c}(1+z)D_A(z)=\int_0^z\frac{\dd u}{h(u)}.
+\end{equation}
+The light sphere has area $4\pi D_A^2$. With photon conservation and transparent propagation, $D_L=(1+z)^2D_A$ \cite[eqs.~(15)--(16), (18), (21)]{hogg}. The area is an idealised inference from calibrated sources. A flux alone does not give it.
+
+\subsection{A second kind of observation}
+Successive pulses from the same comoving source satisfy $\dd T_{\rm em}/\dd T_0=1/(1+z)$. Differentiation gives the redshift drift \cite[eq.~(2)]{drift}
+\[
+ \dot z/H_0=1+z-h(z).
+\]
+An exact drift supplies a point value of $h$. A distance supplies an integral. We shall require a separate theorem for each. An exact distance function on an interval would give $h=1/D'$ there. Five values do not supply that derivative.
+
+\feature{\textbf{The test.} Fix the observation rule and the allowed worlds. Among all pairs that give identical readings, find the largest difference in vacuum fraction. This is a worst-case question. A particular observer may have a narrower range.}
+
+\bpage{A measure of motion}
+Let $\rho$ denote energy per physical volume. Model dark matter as an isotropic collisionless gas of massive particles, the dark energy a non-negative cosmological constant, and the emitters ideal test bodies. There are no additional gravitating species in this first model. Define
+\[
+ \rho_*=\frac{3c^2 H_0^2}{8\pi G},\qquad
+ V=\frac{\rho_{\Lambda}}{\rho_*}=\frac{\Lambda c^2}{3 H_0^2},\qquad
+ x=\frac{v_0^2}{c^2}\in[0,s],\quad 0<s<1.
+\]
+Here $v_0$ is the particle speed relative to the present cosmological rest frame. The cap applies today. At early times the same particles may be considerably faster.
+
+Let $\mu$ be the measure of \emph{present energy fractions} over $x$. Thus
+$\mu\geq0$ and $\mu[0,s]+V=1$. It would give a different answer to weight the particles by number. For a particle of mass $m$, its momentum magnitude scales as $p_0/a$ by spatial translation symmetry. Its energy relative to its present energy is
+\[
+ \left(\frac{m^2c^4+p_0^2 c^2/a^2}{m^2c^4+p_0^2c^2}\right)^{1/2}
+ =\sqrt{1-x+x/a^2}.
+\]
+Number density contributes another $a^{-3}$. The flat Friedmann equation $h^2=\rho/\rho_*$ therefore gives, in a dimensionless time coordinate increasing towards the future,
+\begin{equation}\label{kernel}
+ \boxed{\quad t=1-a^{-2}=1-(1+z)^2,\qquad
+ F(t)=a^3 h^2=V(1-t)^{-3/2}+\int_0^s\sqrt{1-tx}\,\dd\mu(x).\quad}
+\end{equation}
+This form of the gas integral follows from \cite[eqs.~(39)--(43)]{gas}. A mass concentrated at a single $x$ represents an isotropic shell in momentum space. At $x=0$ it is cold dust. A radial stream would not be isotropic.
+
+\subsection{Do these measures give genuine solutions?}
+For any admissible pair, the right side is positive and smooth for all $t<1$. Set $H=H_0 a^{-3/2}\sqrt{F}$ and solve $\dot a=aH$ by separation on $a>0$. The pressure is
+\[
+ \frac{p}{\rho_*}=-V+\frac{a^{-3}}{3}
+       \int_0^s\frac{x a^{-2}}{\sqrt{1-x+x/a^2}}\,\dd\mu(x).
+\]
+Direct differentiation gives $\dd\rho/\dd\log a=-3(\rho+p)$. Differentiating the Friedmann equation now gives the remaining evolution equation. The momentum law transports the isotropic shells along geodesics, giving measure solutions of collisionless transport. Section~\ref{smooth} treats smooth distributions. Neither a specified thermal law nor a cold approximation entered the argument.
+
+\lead{One redshift, two physical effects}
+For a comoving source $1+z$ measures the change in the scale factor. For a massive particle the same change multiplies its momentum by $1+z$. A photon has energy proportional to that momentum. A massive particle has the square root in \eqref{kernel}. It is this difference, and the constant density of vacuum, which make the following separation problem possible.
+
+\bpage{The vacuum as a linear functional}
+The small calculation which follows is useful because it places an otherwise invisible source in the same algebra as a distribution of velocities. For a twice differentiable function of $x$ defined up to $1$, put
+\begin{equation}\label{func}
+ \calL p=p(1)-4p'(1)-4p''(1).
+\end{equation}
+If $q_t(x)=\sqrt{1-tx}$, direct differentiation yields
+\begin{equation}\label{star}
+ \calL q_t=\sqrt{1-t}+\frac{2t}{\sqrt{1-t}}+
+                  \frac{t^2}{(1-t)^{3/2}}=(1-t)^{-3/2}.
+\end{equation}
+Thus $F(t)=\int q_t\,\dd\mu+V\calL q_t$ at \emph{every} epoch. Evaluation at $x=1$ in this formula is an extrapolation. The vacuum has no assigned particle speed.
+
+\subsection{An observer who knows derivatives}
+Write $[t^k]F$ for a Taylor coefficient at the present. The binomial series converges uniformly in the gas variable on each closed disc $|t|\leq r<1$. By \eqref{star}, or by dividing the two binomial coefficients, we obtain
+\begin{equation}\label{moments}
+ d_k=\frac{[t^k]F}{(-1)^k\binom{1/2}{k}}
+     =\int x^k\,\dd\mu(x)+(1-4k^2)V,\qquad k=0,1,\ldots .
+\end{equation}
+In particular $d_0=1$. The first three vacuum responses are $1,-3,-15$. A positive measure of speeds alone could never have such moments. Its \emph{difference} from another positive measure can mimic them at any finite order.
+
+The values $d_0,\ldots,d_n$ carry exactly the information in $h(0),\ldots,h^{(n)}(0)$ as derivatives in redshift. Indeed $t'(0)=-2$, $h(0)=1$ and the scaling is invertible locally. By \eqref{dist} the equivalent distance data run through $D^{(n+1)}(0)$. We call the list through order $n$ of $F$ its $n$-jet.
+
+\subsection{What one value already excludes}
+For a given $d_1$ the conditions $0\leq d_1+3V\leq s(1-V)$ give precisely
+\[
+ \max(0,-d_1/3)\ \leq\ V\ \leq\ \min\{1,(s-d_1)/(3+s)\}.
+\]
+An empty interval rejects the model. Otherwise place the gas at
+$x=(d_1+3V)/(1-V)$ when $V<1$. If $V=1$ it is absent. For example, $d_1=-2$ and $s=3/4$ give $2/3\leq V\leq 11/15$. The largest width over all possible $d_1$ is $s/(3+s)$, attained at $d_1=0$. Already the distinction between the two questions matters.
+
+\lead{A test at the next order}
+For any candidate $V$ put $m_0=1-V$, $m_1=d_1+3V$, $m_2=d_2+15V$. If $m_0>0$ and the first test holds, the extra necessary and sufficient inequalities are
+\[
+ m_1^2\leq m_0m_2,\qquad m_2\leq s m_1 .
+\]
+They follow from Cauchy's inequality and $x^2\leq sx$. For $m_1>0$ put mass $m_1^2/m_2$ at $m_2/m_1$ and the remainder at zero. If $m_1=0$, use only zero. Pure vacuum requires both moments to vanish.
+
+\bpage{The largest ambiguity left by a finite jet}
+For any observation rule $\mathcal O$, let $W(\mathcal O)$ denote the supremum of $|V_1-V_2|$ over admissible pairs with the same observations. Let $T_n(\cos\theta)=\cos(n\theta)$ be the Chebyshev polynomial of degree $n$.
+\begin{theorem}[Sharp vacuum diameter]\label{jet}
+For $n\geq1$, write $P_n(x)=T_n(2x/s-1)$. For the present $n$-jet the largest possible ambiguity in $V$ is
+\begin{equation}\label{jetform}
+ \boxed{\displaystyle W_n(s)=\frac{2}{1-\calL P_n}
+ =\frac{2}{1-T_n(y)+\frac8sT_n'(y)+\frac{16}{s^2}T_n''(y)}},
+ \qquad y=2/s-1 .
+\end{equation}
+One may attain this difference with at most $n+1$ occupied speed shells between the two models. The smallest possible worst absolute error of any estimate is $W_n(s)/2$.
+\end{theorem}
+\begin{proof}
+Call the models low and high in order of vacuum fraction. Set $\delta=V_H-V_L$ and $\sigma=\mu_L-\mu_H$. Equality of the data means
+\[
+ \int p\,\dd\sigma=\delta\calL p\qquad (\deg p\leq n).
+\]
+The total variation of $\sigma$ is at most $2-V_H-V_L\leq2-\delta$. Hence if $N$ is the norm of $\calL$ on the polynomials of degree at most $n$ in the uniform norm on $[0,s]$, then $\delta N\leq2-\delta$.
+
+Take the decreasing nodes $x_j=s(1+\cos(j\pi/n))/2$, $0\leq j\leq n$, and their cardinal polynomials $\ell_j(x_i)=\delta_{ij}$. Put $w_j=\calL\ell_j$. Since $1>s$, the sign of $\ell_j(1)$ is $(-1)^j$. With $b_i=(1-x_i)^{-1}$,
+\[
+ \frac{w_j}{\ell_j(1)}=1-4\sum_{i\ne j} b_i
+                  -8\!\!\sum_{\substack{i<k\\i,k\ne j}} b_i b_k<0 .
+\]
+In particular the signs of $w_j$ are opposite to $P_n(x_j)$. Interpolation gives
+$N=\sum_j|w_j|=-\calL P_n$ and $\sum_jw_j=1$.
+
+Now set $\delta=2/(1+N)$. Use $V_L=0$, $V_H=\delta$ and place the gas masses
+$\delta(w_j)_+$ and $\delta(-w_j)_+$ respectively at $x_j$. They sum to $1$ and $1-\delta$. Their moment differences are exactly the required ones. This proves attainability.
+
+No estimate can separate these two worlds at their common data. Conversely use the midpoint of the smallest interval containing all feasible vacuum fractions for the observed data. Its worst error is at most half the diameter.
+\end{proof}
+
+\lead{An explicit estimator}
+For $-P_n=\sum a_k x^k$, the estimate $\sum a_k d_k/(1+N)$ has error at most $1/(1+N)$. Indeed its signed numerator after subtracting $(1+N)V$ is $-V+\int(-P_n)\,\dd\mu$, which lies in $[-1,1]$.
+
+\bpage{Where the speed of light enters}\label{smooth}
+In the cold limit $s=0$, $d_1=-3V$ determines the answer. With only the present normalisation the width is always one. At positive caps the first two widths are
+\[
+ W_1=\frac{s}{3+s},\qquad W_2=\frac{s^2}{60-12s}.
+\]
+For fixed $s<1$ write $y=\cosh\eta=2/s-1$. Differentiating $T_n(y)=\cosh(n\eta)$ gives $T_n''(y)\sim n^2 e^{n\eta}/(2\sinh^2\eta)$. Hence
+\[
+ W_n(s)\sim\frac{s^2\sinh^2\eta}{4n^2}e^{-n\eta}.
+\]
+For massive particles without a specified subluminal cap, $x$ ranges over $[0,1)$. The polynomial bound on the closed interval still holds by continuity, and the constructions with $s\uparrow1$ approach it. From $T_n'(1)=n^2$ and $T_n''(1)=n^2(n^2-1)/3$, obtained by expanding $\cos(n\theta)$ at zero, the sharp supremum becomes
+\begin{equation}\label{causal}
+ \boxed{\displaystyle \sup_{s<1}W_n(s)=\frac{3}{4n^2(2n^2+1)}.}
+\end{equation}
+No massive particle attains $c$. Equality would require support at the extremal nodes, including $1$, since equality in the integral bound forces $|P_n|=1$ there and interpolation fixes the nonzero weights. At $s=1$, for a cardinal polynomial vanishing at $1$, its first derivative has the sign of its leading coefficient and its second derivative has the same weak sign. For the remaining cardinal polynomial use the previous product formula.
+\fig{decay.pdf}{The largest possible discrepancy after matching successive derivatives. A known speed gap below $c$ changes the rate of decay. The vertical scale is logarithmic.}
+
+\lead{Can smooth matter approach the bound?}
+Replace each node by a unit smooth bump in a disjoint interval inside $(0,s)$. The matrix of their moments converges to an invertible Vandermonde matrix. Solve for signed weights matching the same $\calL$ exactly. The signs persist. Split and normalise as in Theorem~\ref{jet}. The new widths converge to $W_n(s)$ and the radial momentum densities are smooth since the supports avoid zero. The supremum survives. Attainment by smooth densities fails.
+
+\bpage{From derivatives to readings at separated epochs}
+Suppose an observer has $n$ exact expansion readings in addition to the present one. Write $\tau=(t_0,\ldots,t_n)$ in \emph{increasing} order, with $0$ among its entries. Each $t_i<1$. Define
+\[
+ Q(x)=(q_{t_i}(x))_{i=0}^n,\qquad
+ v=((1-t_i)^{-3/2})_{i=0}^n,\qquad
+ N_\tau=\max_{\|\sum_i b_i q_{t_i}\|_\infty\leq1}|b\cdot v|.
+\]
+The uniform norm is on $[0,s]$. Repeated epochs below mean confluent data, namely the value and successive derivatives through one less than the multiplicity. They do not mean taking another copy of a reading. For such rows take the corresponding $t$ derivatives of $Q,v$, divided by the order factorial.
+
+\begin{theorem}[The order of the epochs]\label{epochs}
+For $n\geq1$ let $X=(x_0,\ldots,x_n)$ now be \emph{increasing} distinct gas nodes in $[0,s]$. Form $A_{ij}=q_{t_i}(x_j)$, with the stated convention at coincidences. Then
+\begin{equation}\label{design}
+ W_H(\tau)=\frac2{1+N_\tau},\qquad
+ N_\tau=\min_X\sum_{j=0}^n |(A^{-1}v)_j|.
+\end{equation}
+For distinct epochs moving one epoch later, without crossing its neighbour and retaining the present reading, strictly decreases the width. More generally the width decreases strictly for two distinct, ordered schedules related by a componentwise increase, allowing confluent data.
+\end{theorem}
+
+\subsection{Why the matrix is invertible}
+We give the sign argument because the direction of the last assertion can be surprising. The underlying gas kernel also occurs in results of Jain and Khare on powers of positive entries \cite[Prop.~3.1 and Cor.~5.4]{khare}. Here one column will instead represent the vacuum.
+
+Fix increasing gas nodes. Regard $q_t(x_j)$ as functions of $t$. In their Wronskian of size $m$ divide column $j$ by $q_t(x_j)>0$ and derivative row $k$ by
+$c_k=k!(-1)^k\binom{1/2}{k}$ for $k=0,\ldots,m-1$. The matrix becomes
+$y_j^k$ with $y_j=x_j/(1-tx_j)$ increasing. Since $c_0=1$ and every later $c_k<0$, the Wronskian has sign $(-1)^{m-1}$.
+
+Replace the last column by the vacuum function $v(t)=(1-t)^{-3/2}$. After the same divisions, using $v(t)$ as column factor, that column is $(1-4k^2)Y^k$ with $Y=1/(1-t)>y_j$. Expansion in it gives the smaller positive Vandermonde times
+\[
+ P(Y)-4YP'(Y)-4Y^2P''(Y),\qquad P(X)=\prod_{j=0}^{m-2}(X-y_j).
+\]
+For $m\geq2$ this is strictly negative since $YP'(Y)/P(Y)\geq m-1$ and $P''(Y)\geq0$. Thus the last replacement reverses the sign.
+
+\bpage{Why times closer to the present can tell us more}
+\label{orderproof}
+\begin{proof}[Proof of Theorem~\ref{epochs}]
+Nonzero initial Wronskians imply that a nontrivial combination of $m$ columns has at most $m-1$ zeros counted with multiplicities. To see this, divide by the first column and differentiate. The new initial Wronskians are the corresponding old ones divided by powers of the first column, by the product rule. Induction and Rolle's theorem give the claim. The determinant of values at increasing epochs therefore has constant sign. Bringing the epochs together by divided differences gives the Wronskian sign. The zero count also covers confluent rows, so no determinant vanishes in that limit after the divisions.
+
+Put $K=\operatorname{conv}\{\pm Q(x):0\leq x\leq s\}$. Invertibility gives interior. The smallest non-negative $\lambda$ with $v\in\lambda K$ is $N_\tau$, by separation. A supporting face through $v/N_\tau$ has dimension at most $n$. Affine elimination reduces a convex representation there to at most $n+1$ signed evaluations. Fewer cannot span $v$ by the nonzero mixed determinants on a subset of the rows, retaining lower derivative orders first. Thus some $X$ realises the minimum in \eqref{design}. Conversely every $A^{-1}v$ represents $v$ and bounds the norm from above. The present row gives $\sum w_j=1$ for $w=A^{-1}v$. The same signed-mass argument as in Theorem~\ref{jet} proves the width formula.
+
+For distinct epochs Cramer's rule and the gas minors give
+\[
+ \sgn w_j=(-1)^{n-j+1},\qquad
+ \sgn (A^{-1})_{ji}=(-1)^{i+j+1}.
+\]
+At fixed $X$ put $r(t)=v(t)-\sum_j w_jq_t(x_j)$. Append a last row at $t$ and the vacuum column. The ratio of this determinant to $\det A$ is $r(t)$. The signs above, including the row permutations, give
+\[
+ \sgn r(t)=\sgn\prod_i(t-t_i),\qquad
+ \sgn r'(t_i)=(-1)^{n-i},
+\]
+where the zeros are simple by the zero count. Differentiate $Aw=v$ in $t_i$. Then
+$\partial_{t_i}w_j=(A^{-1})_{ji}r'(t_i)$ has precisely the sign of $w_j$. Every absolute weight increases.
+
+For completeness, fixed-grid weights extend continuously to colliding epochs by divided differences. Their absolute values increase weakly in ordered tuples. The fixed-grid calculation holds also at intermediate schedules omitting zero, since only the normalisation needs the present row. Strictness for any nontrivial increase follows by increasing unequal entries from right to left. On a single such move the new row is a value at a fresh intermediate point and the other rows are fixed, possibly confluent. The old residual there is nonzero by the zero count. Thus the vector changes, and its one-norm strictly increases by weak componentwise monotonicity of the absolute values and unchanged signs. Continuity handles the end of the move. Evaluate both schedules at a minimising grid for the later one to conclude.
+\end{proof}
+
+\feature{\textbf{Direction of comparison.} On our past light cone, $t$ increases as redshift decreases. For one past reading at fixed normalisation the best limiting experiment is an exact derivative today. For several readings, the statement compares ordered lists of the same length. It gives no direction for two lists which cross.}
+
+\bpage{What the five light spheres can conceal}\label{distances}
+A derivative of an interpolating curve need not be the derivative of the unknown curve. We now dispense with interpolation of the measured distances altogether.
+
+Take $0=z_0<z_1<\cdots<z_n$. For compact notation let
+$\mathcal W(u_1,\ldots,u_n)$ be the width $W_H$ for the present and the redshifts $u_1,\ldots,u_n$, converted to $t$ and put in order. Denote by $W_D$ the width for the $n$ actual distances $D(z_i)$, with $H_0$ fixed as always.
+
+\begin{theorem}[Finite light distances]\label{sandwich}
+For every such list, in the flat gas and vacuum model with $0<s<1$,
+\begin{equation}\label{sand}
+ W_n(s)\ \leq\ \mathcal W(z_0,\ldots,z_{n-1})\
+ <\ W_D\ <\ \mathcal W(z_1,\ldots,z_n).
+\end{equation}
+On the left, the repeated present supplies one derivative in addition to the value. The first inequality is strict for $n>1$. In particular, no finite choice of these distances guarantees a unique vacuum fraction. As all $z_i$ approach zero, the width tends to the sharp jet width.
+\end{theorem}
+
+\begin{proof}
+The space of gas measures plus a vacuum mass is the space of probability measures on the compact interval with one isolated point adjoined. It is weakly compact. The kernels are continuous and uniformly positive on the finite observational range, so the distance constraints are continuous. A maximising pair exists. By applying Rolle's theorem separately on every redshift interval to the difference of their distances, we find an interior redshift in each where the expansion rates agree. Theorem~\ref{epochs} gives the strict upper bound.
+
+For the reverse construction choose $X$ minimising the norm for the left schedule in \eqref{sand}. Keep these $n+1$ speeds fixed. Let $P,Q$ be any two probability vectors on those nodes and a vacuum point. Write $F_P,F_Q$ for their predictions. Put $t_i^*=1-(1+z_i)^2$ and $I_i=[t_i^*,t_{i-1}^*]$. Changing variables in \eqref{dist} gives the distance increments
+\[
+ \int_{I_i}\frac{(1-t)^{-5/4}}{2\sqrt{F_P(t)}}\,\dd t.
+\]
+Subtracting the increments for $P,Q$ gives the integral of $F_Q-F_P$ against the strictly positive weight
+\begin{equation}\label{weight}
+ b(t)=\frac{(1-t)^{-5/4}}
+ {2\sqrt{F_P(t)}\sqrt{F_Q(t)}\bigl(\sqrt{F_P(t)}+\sqrt{F_Q(t)}\bigr)}.
+\end{equation}
+This weight depends on the worlds we seek. Treating it as an independently known function would leave a gap in the argument.
+
+\clearpage
+\lead{Closing the argument by a fixed point}
+At each trial pair form a matrix with gas columns $q_t(x_j)$, a separate vacuum vector $v(t)$, and rows obtained by integrating against $b$ on the intervals, earliest first. Append the present evaluation as last row. Call these $\bar A,\bar v$. The determinant is the integral over the product of the intervals of the pointwise determinant times the product of the weights, by multilinearity. Except on a set of measure zero, the times are strictly ordered. The sign calculation proves invertibility.
+
+Cramer's rule gives a helpful further fact. Write $\bar w=\bar A^{-1}\bar v$. Each entry is the average of the corresponding instantaneous weight $w_j(\tau)$ under the \emph{same} probability density, proportional to
+\[
+ |\det A(\tau)|\prod_{i=1}^n b(\tau_i^*) ,
+\]
+where $\tau_i^*$ denotes a point chosen from $I_i$, and $\tau$ denotes the ordered list of these points and zero. All signs are fixed. It follows from the fixed-grid strict inequalities proved in \S\ref{orderproof} that
+\[
+ \sum|\bar w_j| < \sum|w_j(\text{latest endpoints and present})|
+                =N_{\rm left}.
+\]
+Indeed every interior tuple moves the epochs to earlier times relative to these endpoints. The last equality is why we chose this particular grid.
+
+Set $d=2/(1+\sum|\bar w_j|)$. Form new probability vectors by taking masses
+$d(\bar w_j)_+$ and $d(-\bar w_j)_+$ on the gas nodes with vacuum masses $0$ and $d$, respectively. This is a continuous map from the product of two simplices into itself. The normalisation follows from the present row. Brouwer's fixed point theorem supplies a pair for which the new vectors are $P,Q$ themselves. Then
+\[
+ \bar A(\mu_P-\mu_Q)=d\bar v,
+\]
+so all the distance increments agree with precisely the weight \eqref{weight} generated by those worlds. Their gap is strictly greater than $\mathcal W(z_0,\ldots,z_{n-1})$.
+
+The comparison with the present jet follows by moving all epochs to zero. For convergence, pass to divided-difference rows. They converge uniformly on $[0,s]$ to the derivative rows at zero, nonzero multiples of $1,x,\ldots,x^n$, with matching vacuum responses. The norms of linear combinations converge uniformly on the coefficient unit sphere. Their limit has positive minimum by independence. The associated dual norms therefore converge. This proves the last assertion.\end{proof}
+
+\feature{\textbf{What has been established.} The two outside quantities in the strict inequalities are computable linear problems. The proof places the nonlinear distance diameter between them. Its exact value for separated redshifts remains open.}
+
+\lead{Checking the size of the interval}
+For $s=3/4$ and $z=0.1,0.3,0.6,1,1.5$, the present jet gives $0.00004855$. The two comparison widths in \eqref{sand} are approximately $0.00022395$ and $0.00051092$. These numerical values are not certified enclosures. The script \textsf{vacuum\_checks.py} solves for alternating values $\pm1$ at six nodes, including both ends, and zero slopes at the four interior nodes. There can be no further interior turning point. Indeed the derivative kernels have nonzero initial Wronskians by the same argument, now with power $-1/2$ after dropping the constant column. A repeated present contributes a constant after differentiation. Thus exact alternation gives a feasible dual function, and its value matches the primal norm by the weight signs.
+
+\input{shells.tex}
+\bpage{Two worlds at five redshifts}\label{sec:pair}
+Take $s=3/4$, so the most rapid particles today travel at $\sqrt{3}\,c/2$. This intentionally hot example makes the separation visible. The following present energy fractions come from the fixed point construction on the six degree-five Chebyshev nodes, used as a convenient grid without optimising it. Unrounded weights were used for the integrations.
+\begin{center}\small
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Squared speed $x$ & Low vacuum & High vacuum\\\midrule
+0 &0.021447213315&0\\
+0.071618627109 &0&0.065450798418\\
+0.259118627109 &0.165277063289&0\\
+0.490881372891 &0&0.424730296832\\
+0.678381372891 &0.813275723396&0\\
+0.750000000000 &0&0.509550098973\\
+\midrule
+Vacuum $V$ & 0 & 0.000268805776\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\fig{pair.pdf}{Present energy by speed shell, and the difference in the two expansion rates. A zero of the integrated distance difference need not be a zero of the instantaneous rate difference.}
+
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Redshift & Common $D$ to shown precision & $h_H-h_L$\\\midrule
+0.10 &0.0917486061& $+1.72\,10^{-8}$\\
+0.30 &0.2361804244& $-5.07\,10^{-8}$\\
+0.60 &0.3892267285& $+1.61\,10^{-7}$\\
+1.00 &0.5250770586& $-7.15\,10^{-7}$\\
+1.50 &0.6357278473& $+6.24\,10^{-6}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+At $z=2$ the dimensionless distances differ by about $-3.4912\,10^{-7}$, high minus low. A sixth sphere there distinguishes this pair. Theorem~\ref{sandwich} guarantees another ambiguous pair for all six. The logical order of the quantifiers is decisive.
+
+The row-scaled matrix has condition number about $1.74\,10^7$. I used 50 decimal digits and compared quadrature orders 48 and 72. An independent redshift integration in double precision gave maximum target residual $2.23\,10^{-16}$ or less, with estimated combined integration error below $1.5\,10^{-14}$. These estimates are not certified bounds. Existence follows from the proof, independently of convergence of this particular iteration.
+
+\input{acceleration.tex}
+\bpage{When exact observations give the wrong design advice}
+Suppose each of two worlds could produce the same reported numbers under independently bounded errors $\epsilon_i$. They need only agree to within $2\epsilon_i$ in each coordinate. Normalisation remains exact.
+
+\begin{proposition}[A noise formula]\label{noise}
+Let $f_0=1,f_1,\ldots,f_n$ be the independent gas functions for moments or point epochs, with $v_i=\calL f_i$ and $\epsilon_0=0$. Write $p=\sum b_i f_i$. Then the largest possible gap is
+\begin{equation}\label{noisew}
+ W_\epsilon=\inf_{b\ne0}
+ \frac{2\norm{p}+2\sum_{i=1}^n\epsilon_i |b_i|}
+      {\norm{p}+|\calL p|}.
+\end{equation}
+Again, the minimax absolute estimation error is half this value.
+\end{proposition}
+\begin{proof}
+Use the symmetric convex hull $K$ of the gas evaluation vectors, as in \S\ref{orderproof}. A gap $\delta\in[0,1]$ is feasible precisely when
+\[
+ \delta v\ \in\ (2-\delta)K+\prod_{i=0}^n[-2\epsilon_i,2\epsilon_i].
+\]
+Necessity follows by taking the signed gas difference. Conversely a representing signed measure has total mass $\delta$ by row zero, and variation at most $2-\delta$. Its positive and negative parts therefore have masses at most $1$ and $1-\delta$, short by equal amounts. Add the same non-negative measure to both to fill the deficits. Assign vacuum fractions $0,\delta$. The two measurement boxes intersect. Separation by every linear functional $b$ gives \eqref{noisew}, including the bound one by $p=1$. The midpoint argument applies to the enlarged feasible sets.
+\end{proof}
+The errors here are on the stated transformed data. Differentiating a noisy distance curve need not yield bounded, independent errors on its coefficients. If the error set is the image under $A$ of a box, preserving the exact normalisation, its support term becomes $\sum_i\epsilon_i|(A^\top b)_i|$. A nonlinear conversion needs its own analysis.
+
+\subsection{A single epoch}
+Put $u=-t=(1+z)^2-1>0$, $S=\sqrt{1+su}$ and $v=(1+u)^{-3/2}$. With absolute error $\epsilon$ on $F(-u)$, at fixed $V$ the true reading fills
+$[1-V+Vv,(1-V)S+Vv]$. The low-vacuum reading can be made smallest with cold gas, the high-vacuum reading largest with the fastest gas. The gap between these intervals for a given vacuum difference is smallest when the lower vacuum fraction is zero. Hence
+\begin{equation}\label{noiseone}
+ W_\epsilon(u)=\min\{1,(S-1+2\epsilon)/(S-v)\}.
+\end{equation}
+
+\bpage{The best place to look when there is error}
+For exact data, the width in \eqref{noiseone} increases from $s/(3+s)$ to $1$ as the lookback variable $u$ increases from zero to infinity. But the present itself gives only the normalisation. The one-sided limit represents a derivative, which is why the zero-error problem has a discontinuity at a repeated reading.
+
+\begin{proposition}[A finite optimum]\label{opt}
+For $0<\epsilon<1/2$ there is exactly one best positive lookback $u_*$. With $q=1-2\epsilon$ and $v(S)=[s/(S^2+s-1)]^{3/2}$, its equation is
+\[
+ q-v+(S-q)v'(S)=0,\qquad u_*=(S^2-1)/s .
+\]
+For $\epsilon\geq1/2$ every observation leaves the full unit interval possible in the worst case.
+\end{proposition}
+\begin{proof}
+On the informative part $v<q$, the derivative of $(S-q)/(S-v)$ has the sign of the displayed left side. This expression increases strictly because its derivative is $(S-q)v''(S)>0$, using
+\[
+ v''(S)=3s^{3/2}(4S^2+1-s)(S^2+s-1)^{-7/2}.
+\]
+At $v=q$ it is negative and at infinity it tends to $q>0$. At smaller lookback the width is one. If $q\leq0$, the informative region is empty.
+\end{proof}
+\fig{noise.pdf}{One past expansion reading with fixed error in $F$. Each dot marks a minimum. With error, the gain in signal from waiting for a larger change initially outweighs the cost of looking further back.}
+
+For fixed $s$, the optimum has a useful small-error scale. Expanding $S=1+su/2-s^2u^2/8+O(u^3)$ and $v=1-3u/2+15u^2/8+O(u^3)$ in the stationary equation gives
+\[
+ u_*\sim 4\sqrt{\frac{(s+3)\epsilon}{3s(5-s)}}.
+\]
+This is an observing rule for the specified error model. Actual errors on $H$, redshift drift and luminosity distance have different units and often a common calibration uncertainty. The calculation gives no survey recommendation without those inputs.
+
+\bpage{Which assumptions are doing the work?}
+\label{limits}
+\subsection{An entire interval restores uniqueness}
+For $t<1$, the kernels and their integrals are real analytic. For example, on each compact subinterval a common complex neighbourhood avoids the square-root cut and supplies an integrable bound. If $h$ agrees on an open interval, or if $D$ agrees there so that $h$ agrees by differentiation, analytic continuation on the real interval gives identical $F$ everywhere. Therefore
+\[
+ V=\lim_{t\uparrow1}(1-t)^{3/2}F(t),
+\]
+since the gas integral stays bounded. Subtract the vacuum and use \eqref{moments}. Equality of every polynomial moment on a compact interval determines the measure by polynomial approximation of continuous functions. This is uniqueness for exact functions. Analytic continuation of noisy data need not be stable.
+
+\subsection{What if dark energy can evolve?}
+The preceding conclusion fails once the pressure law is released. Consider an exactly measured history
+\[
+ h^2(a)=m a^{-3}+1-m,\qquad 0<m<1.
+\]
+For every $0<\eta<m$, take cold matter $(m-\eta)a^{-3}$ in present critical units and a separately conserved dark component
+\[
+ \rho_X/\rho_* =1-m+\eta a^{-3},\qquad
+ p_X/\rho_* =-(1-m),\qquad
+ w_X(a)=-\frac{1-m}{1-m+\eta a^{-3}} .
+\]
+Then $\dd\rho_X/\dd\log a=-3(\rho_X+p_X)$ and $-1<w_X<0$. The geometry, all distances and every comoving drift agree. This is the background dark degeneracy \cite{kunz}. The alternative prescribes a background fluid. Its perturbations and microphysics would need separate tests.
+
+\subsection{What if the Universe contains ordinary matter?}
+For exact expansion jets or point values, subtract the known contribution to $h^2$ and divide by the remaining positive present fraction before computing the reduced width. Multiply that width by the fraction to recover critical units. This rule fails for finite distance data, as shown below. An unknown cold baryonic contribution is indistinguishable here from the atom at $x=0$. Nothing in the argument identifies a particle species. Unknown curvature changes the relation between $D_A$ and the line-of-sight integral as well as the evolution law. Inhomogeneities, source velocities and lensing have also been set aside.
+
+\feature{\textbf{A check on the size of the effect.} If every particle today had $v_0\leq10^{-3}c$, then $s=10^{-6}$ and $W_1<3.34\,10^{-7}$, $W_2<1.67\,10^{-14}$. These conditional exact-jet bounds illustrate how little freedom genuinely slow matter has in this model. They are not measured cosmic speed limits.}
+
+\input{ordinary.tex}
+\clearpage
+\chap{II \quad TWO LIGHT RAYS AT ONE SPHERE}
+\section{A change of geometry}
+The preceding uniqueness on an interval may suggest that any sufficiently long light record will eventually disclose the vacuum. We shall now give the observer \emph{two} continuous records but take away spatial homogeneity. We also take away the redshift labels initially. This is a different observation rule as well as a different geometry.
+
+Here and through \S\ref{sec:streams} set $G=c=1$ and use signature $(-,+,+,+)$. Write $\rho_\Lambda=\Lambda/(8\pi)$ for a dimensional density. In these sections only, $V$ abbreviates $\rho_\Lambda$, not the fraction of Part I. A sphere of area $A$ has areal radius $R=\sqrt{A/(4\pi)}$. At an event on this sphere take unit future timelike and radial spacelike vectors $u,n$, orthogonal, and $k_\pm=u\pm n$. Each tangent fixes an affine parameter along a radial null ray. Put
+\[
+ R_\pm=k_\pm R,\quad H_{ij}=(\nabla^2 R)(k_i,k_j),\quad
+ C=1+R_+R_-=1-\nabla R\cdot\nabla R,\quad
+ F_\pm=-\frac{H_{\pm\pm}}{4\pi R}.
+\]
+The Hessian $H_{ij}$ is unrelated to the expansion function of Part I. At this noncentral sphere $R>0$, unlike angular diameter distance at the vertex of an observer's light cone. In the local construction $m$ is the Lema\^itre--Tolman mass function. A local annulus gives no centre from which to integrate a proper rest mass. The radial Einstein equations in spherical symmetry \cite[eqs.~(2.10a,b)]{hay}, including the vacuum in $T$, give
+\begin{equation}\label{orbit}
+ F_\pm=T(k_\pm,k_\pm),\qquad
+ H_{+-}/R+C/R^2=4\pi T(k_+,k_-).
+\end{equation}
+The first pair involves only second derivatives of affine radii. The second involves a mixed derivative. If $u$ is continued on a timelike geodesic, then
+$H_{+-}=2(\nabla^2R)(u,u)-(H_{++}+H_{--})/2$.
+
+For dust $T=\rho\,U^\flat\otimes U^\flat-Vg$ with a single unit radial velocity $U$, the vacuum cancels on either null tangent and $g(U,k_+)g(U,k_-)=1$. Consequently $\sqrt{F_+F_-}=\rho$ and $T(k_+,k_-)=\rho+2V$. One obtains
+\begin{equation}\label{mixed}
+ \Lambda=8\pi V=H_{+-}/R+C/R^2-4\pi\sqrt{F_+F_-}.
+\end{equation}
+This is consistent with the earlier recovery of $\Lambda$ for dust from richer curvature data \cite[eqs.~(67)--(69)]{alf}. Dropping $H_{+-}$ from this equation suggests a freedom. Whether the field equations permit that freedom along two entire segments requires a construction.
+
+\lead{What would the original five cuts supply?}
+With a centre and two cuts at affine lengths $\pm h$ along each direction, central differences approximate $R_\pm$ and $H_{\pm\pm}$ for a smooth radius. There is no mixed sample. Even letting $h$ tend to zero only provides information along the same two axes. The next theorem replaces such samples by the exact functions and asks what remains undetermined.
+\clearpage
+\renewcommand{\baselinestretch}{1.02}\normalsize
+\input{ltbproof.tex}
+
+\lead{How local is the freedom?}
+There are two independent qualifications. The neighbourhood need not be large. Its size can shrink with the data and the chosen range of $\Lambda$. But it contains a genuine interval on each side of the event. An observer who is told all derivatives at one point receives no more than the observer who has these two complete local records.
+
+Also, the positive density follows here from $q>0$, and the use of the shell coordinate requires $w>0$. The argument divides by both quantities. It gives no inverse theorem at a vacuum boundary or at a neck where the spatial derivative of the radius vanishes. No bound on the derivatives of a measured profile is supplied by mere knowledge of noisy samples.
+
+\clearpage
+\subsection{The geometry behind the missing entry}
+Use normal coordinates $(u,v)$ in the two-dimensional orbit space with coordinate vectors $k_+,k_-$ at the event. In the example above, take $q=1/4$. Equation~\eqref{mixed} gives $H_{+-}=\Lambda-1/2$ at $r=1$. The second-order Taylor polynomial for $R-1$ is therefore
+\[
+ \tfrac12(u-v)-\tfrac18(u^2+v^2)+(\Lambda-\tfrac12)uv .
+\]
+Neither axis meets the mixed term away from zero. The construction above proves that this freedom survives all orders on those axes.
+\input{picture.tex}
+
+\lead{Where to put one more sphere}
+Write $\mathcal R(u,v)$ for the radius in this normal chart. Keep the centre and four axial cuts of the five-sphere experiment. Add the single cut at $(h,h)$. Along the diagonal the tangent at zero is $k_++k_-$, twice the original unit timelike vector. This extra cut calls for a clock as well as light. Form
+\[
+ M(h)=\frac{\mathcal R(h,h)-\mathcal R(h,0)-\mathcal R(0,h)+\mathcal R(0,0)}{h^2}
+ =\int_0^1\!\!\int_0^1\mathcal R_{uv}(ah,bh)\,\dd a\,\dd b .
+\]
+The last equality is exact. At the origin the Christoffel symbols vanish, so $M(h)=H_{+-}+O(h)$ for a smooth radius. A seventh cut at $(-h,-h)$ gives $(M(h)+M(-h))/2=H_{+-}+O(h^2)$. In the quadratic pictures the values are $-1/2$ and $1$ even before taking a limit.
+
+\feature{\textbf{The price of differencing.} If each radius error is at most $\epsilon$, the error in either mixed estimate is at most $4\epsilon/h^2$. Even the symmetric estimate cannot justify taking arbitrarily small steps at fixed precision. The next section asks whether clocks \emph{on the rays} can replace the extra cut.}
+\clearpage
+\input{frequency.tex}
+\input{clock.tex}
+\input{clock_extra.tex}
+\renewcommand{\baselinestretch}{1.085}\normalsize
+\bpage{What multiple streams would change}\label{sec:streams}
+Continue in geometric units. Even the recovery \eqref{mixed} depends on a single dust velocity. Consider radial massive streams at a point, with rapidities $y$ relative to $u$, and a non-negative measure $\nu$ of proper dust densities. Each stream has $U_y=\cosh y\,u+\sinh y\,n$ and speed $\tanh y$ in units of $c$. Write
+\[
+ B=\frac{H_{+-}/R+C/R^2}{4\pi},\qquad
+ Q=\frac{F_-+F_+}{2},\quad J=\frac{F_--F_+}{2},\quad M=\int\dd\nu .
+\]
+Equation \eqref{orbit} becomes
+\[
+ F_\pm=\int e^{\mp2y}\dd\nu,\qquad B=M+2V.
+\]
+The next statement concerns a stress tensor at one event. It prescribes neither a common evolution of the streams nor their history.
+
+\begin{proposition}[Radial streams at a point]
+For $|y|\leq Y<\infty$ require $Q\geq0$ and $|J|\leq Q\tanh(2Y)$. Subject to these two tests the exact admissible range for the vacuum density is
+\[
+ \boxed{\quad
+ \frac{B-\sqrt{F_+F_-}}2\ \leq V\leq\
+ \frac{B-Q\,\operatorname{sech}(2Y)}2 .
+ \quad}
+\]
+Intersect with $[0,\infty)$ if non-negative vacuum is required. Failure of either test or an empty range excludes the model.
+\end{proposition}
+\begin{proof}
+The tests follow by averaging $\cosh(2y)$ and $\sinh(2y)$. Also
+$Q\leq M\cosh(2Y)$, and Cauchy's inequality gives
+$M^2\leq F_+F_-=Q^2-J^2$. Conversely, if $Q>0$, choose any $M$ between these bounds and define $\cosh(2a)=Q/M$. Then $0\leq a\leq Y$. Place masses
+\[
+ \frac12\left(M\pm\frac{J}{\sinh(2a)}\right)
+\]
+at $y=\pm a$. Non-negativity follows from $J^2\leq Q^2-M^2$. When $a=0$ take a single mass $M$ at zero, since $J=0$. If $Q=0$, no streams are present and $V=B/2$.
+\end{proof}
+
+There is a further distinction. In this radial model the angular pressure of matter vanishes and total angular pressure equals $-V$. Full curvature would therefore determine the vacuum. The interval above uses only the orbit components in \eqref{orbit}. Allowing tangential motion removes this shortcut. No frequency theorem for several inequivalent systems of comoving clocks is implied.
+
+\lead{A numerical check}
+If $F_+=F_-=1$, $B=1$ and $\cosh(2Y)=2$, then the interval is $[0,1/4]$. A single stream at rest gives $V=0$. Equal streams of proper density $1/4$ at $+Y$ and $-Y$ give $V=1/4$. Both produce the same three orbit readings. This is a local algebraic example, not the global homogeneous example of Part I.
+
+\bpage{What belongs to the literature, and what is proposed here}
+\subsection{The forward calculation}
+Kunz \cite{kunz} explained why gravity alone need not identify the parts of a dark stress tensor. The counterexample in \S\ref{limits} is an instance of that principle. The energy integral for an isotropic collisionless gas is standard \cite{gas}. Cuoco and collaborators \cite[eqs.~(3)--(6)]{cuoco} used momentum moments for nonthermal spectra. Slepian and Portillo \cite[p.~11, eqs.~(64)--(66)]{hot} studied a momentum expansion. Nascimento \cite[eqs.~(2)--(3)]{hier} gave the velocity-weight hierarchy for massive neutrinos. Indeed for physical gas moments $M_k$ weighted by energy density, differentiation gives
+\[
+ \frac{\dd M_k}{\dd\log a}=-(2k+3)M_k+(2k-1)M_{k+1}.
+\]
+Here $x$ is the instantaneous squared speed in light-speed units. The energy weight changes at relative rate $-3-x$ and the instantaneous squared speed at rate $-2x(1-x)$. The formal stationary sequence with zeroth term one is $1-4k^2$. Thus the coefficients in \eqref{moments} also follow from that hierarchy. I make no priority claim for the hierarchy.
+
+\subsection{The inverse calculation}
+Matching moments by positive measures and dualising to uniform approximation is classical. Wu and Yang \cite[eqs.~(13)--(14), Appendix A]{wu} give a particularly relevant example. The symmetric body in \S\ref{orderproof} is the familiar Elfving construction of optimal design \cite[eqs.~(1.2)--(1.3)]{dette}. Sign regularity of the gas matrix has a direct antecedent \cite{khare}. Here the candidates for new results are the sharp diameter \eqref{jetform} for this physical functional, the effect of moving an epoch in the presence of the vacuum column, the support theorem for distance maximisers, and the strict finite-distance inequalities \eqref{sand}. Theorem~\ref{accelerate} gives a related construction across the acceleration threshold within a single matter model.
+
+\subsection{The crossing}
+The local identities use Hayward's equations \cite{hay}. Alfedeel and Hellaby \cite{alf} already distinguish dust from general pressure in curvature reconstruction. Bester and collaborators \cite[eqs.~(60)--(63)]{bester} consider redshift drift for determining the cosmological constant. The derivative in \eqref{eq:freqsolve} is instead taken \emph{along} two rays with dust clocks distributed along them. The proposed results are the two-sided prescribed-germ construction and the sharp order of this particular supplementary frequency measurement.
+
+These comparisons are a targeted literature search. A rediscovery under other notation remains possible. The paper is an invitation to check the arguments, not a certification of priority.
+
+\input{priority.tex}
+\bpage{An invitation to disprove the result}
+\lead{The sharpest unresolved question in this draft}
+For five positive redshifts the maximiser uses exactly six speeds by Theorem~\ref{extreme}. Must its lower vacuum fraction be zero? The construction in Theorem~\ref{sandwich} makes it zero by design. The proof about maximisers uses a different weight for the first variation at each world. Subtracting a common vacuum contribution would change the distance integrals. Proposition~\ref{prop:short} below rules this out for a sufficiently short redshift interval. The general question for five redshifts remains open.
+
+\lead{Other ways to challenge the paper}
+\noindent\textbf{Spatial geometry.} Give the observer an independent curvature interval. Does any strict ordering of observation times survive when curvature changes both the distance map and the expansion law? A single numerical failure of monotonicity would rule out a universal extension.
+
+\noindent\textbf{A regular centre.} The construction in Theorem~\ref{thm:ltbinverse} lives on an annulus. Seek two dust solutions with a regular centre and no shell crossing back to a specified common age that realise the same prescribed records. The result for a fluid in the previous paper does not supply such an extension.
+
+\noindent\textbf{Frequency data.} Replace distributed dust clocks by observations available on one worldline. Determine whether the odd derivative in \eqref{eq:freqsolve} can be inferred without the very assumptions it is meant to test. If the clocks have small peculiar velocities, which derivatives of those velocities enter the reconstruction?
+
+\lead{A challenge for a mathematics circle}
+Let $0<s<1$. A machine returns the same number for two boxes of beads. Each box has total weight one. Ordinary beads are labelled by $0\leq x\leq s$ and contribute their weight times $x$. A special bead contributes its weight times $-3$. What is the greatest possible difference between the weights of the two special beads?
+
+Now insist on the same second reading too. Ordinary beads are scored by $x^2$ and the special bead by $-15$. Try a polynomial of degree two which is alternately $1,-1,1$ at $0,s/2,s$. Which box should receive the middle bead? The answers are $W_1(s)$ and $W_2(s)$ from \S\ref{smooth}. The proof in Theorem~\ref{jet} is an answer for every degree. The signed scores are a mathematical device, never negative physical masses.
+
+\feature{\textbf{The common lesson.} At a crossing, another radius along a ray can repeat information which a clock supplies in a different form. On a cosmic light cone, the spacing and precision of the readings control how much motion a constant vacuum term can conceal. The question to ask of a measurement is which freedom it removes.}
+
+\clearpage
+\input{geometry_addendum.tex}
+\clearpage
+\section*{References and research status}
+\noindent\small Source links point to the texts used for equation and page checks. Dates refer to the cited preprints or their initial circulation. The version suffix records the text checked. Links lead to the current preprint.
+\begingroup
+\renewcommand{\refname}{\vspace{-1.8em}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{arXiv\,#1#2}}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.6pt}
+\bibitem{atlas} A. Tan Sin Hon (2026). \emph{Five Spheres and the Weight of Light. Can five areas tell us when a fluid first traps light?} Working paper 4.0, \href{https://zenodo.org/records/25687978}{doi:10.5281/zenodo.25687978}. See also the \href{https://zenodo.org/records/25688153}{practice round}.
+\bibitem{hogg} D. W. Hogg (1999). Distance measures in cosmology. \arx{astro-ph/9905116}{v4}.
+\bibitem{drift} A. Loeb (1998). Direct measurement of cosmological parameters from the cosmic deceleration of extragalactic objects. \arx{astro-ph/9802122}{v1}.
+\bibitem{gas} F. Astorga, O. Sarbach and T. Zannias (2014). The evolution of a spatially homogeneous and isotropic universe filled with a collisionless gas. \arx{1405.2173}{v2}.
+\bibitem{khare} A. Khare (2020). Multiply positive functions, critical exponent phenomena, and the Jain--Karlin--Schoenberg kernel. \arx{2008.05121}{v2}.
+\bibitem{sch} H. Dette and K. Schorning (2013). Complete classes of designs for nonlinear regression models and principal representations of moment spaces. \arx{1306.4872}{v1}.
+\bibitem{kunz} M. Kunz (2007). The dark degeneracy. On the number and nature of dark components. \arx{astro-ph/0702615}{v2}.
+\bibitem{hay} S. A. Hayward (1997). Unified first law of black-hole dynamics and relativistic thermodynamics. \arx{gr-qc/9710089}{v2}.
+\bibitem{alf} A. H. A. Alfedeel and C. Hellaby (2009). The Lema\^itre model and the generalisation of the cosmic mass. \arx{0906.2343}{v4}.
+\bibitem{ltb} A. Krasi\'nski and C. Hellaby (2001). Structure formation in the Lema\^itre--Tolman model. \arx{gr-qc/0106096}{v2}.
+\bibitem{rong} F. Rong (2013). The Briot--Bouquet systems and the center families for holomorphic dynamical systems. \arx{1307.3823}{v1}.
+\bibitem{cuoco} A. Cuoco, J. Lesgourgues, G. Mangano and S. Pastor (2005). Do observations prove that cosmological neutrinos are thermally distributed? \arx{astro-ph/0502465}{v2}.
+\bibitem{hot} Z. Slepian and S. K. N. Portillo (2017). Too hot to handle? Analytic solutions for massive neutrino or warm dark matter cosmologies. \arx{1710.01785}{v1}.
+\bibitem{hier} C. B. de Senna Nascimento (2021). Generalized Boltzmann hierarchy for massive neutrinos in cosmology. \arx{2104.00703}{v2}.
+\bibitem{wu} Y. Wu and P. Yang (2015). Chebyshev polynomials, moment matching, and optimal estimation of the unseen. \arx{1504.01227}{v2}.
+\bibitem{dette} H. Dette and T. Holland-Letz (2009). A geometric characterization of $c$-optimal designs for heteroscedastic regression. \arx{0911.3801}{v1}.
+\bibitem{bester} H. L. Bester, J. Larena, P. J. van der Walt and N. T. Bishop (2013). What's inside the cone? Numerically reconstructing the metric from observations. \arx{1312.1081}{v3}.
+\bibitem{seikel} M. Seikel and D. J. Schwarz (2008). Model- and calibration-independent test of cosmic acceleration. \arx{0810.4484}{v3}.
+\clearpage
+\noindent\smallcap{Additional literature for the revised text}\par\medskip
+\bibitem{kal} B. Kalbouneh, J. Santiago, C. Marinoni, R. Maartens, C. Clarkson and M. Sarma (2024). Expanding covariant cosmography of the local Universe: incorporating the snap and axial symmetry. \arx{2408.04333}{v2}.
+\bibitem{hein} A. Heinesen (2020). Multipole decomposition of the general luminosity distance Hubble law -- a new framework for observational cosmology. \arx{2010.06534}{v2}.
+\bibitem{linares} F. X. Linares Cede\~no, U. Nucamendi and O. Sarbach (2026). Cosmological evolution of collisionless kinetic dark matter. \arx{2602.06985}{v1}.
+\bibitem{dms} H. Dette, V. B. Melas and P. Shpilev (2021). Some explicit solutions of $c$-optimal design problems for polynomial regression with no intercept. \emph{Annals of the Institute of Statistical Mathematics} 73, 61--82. \href{https://www.ism.ac.jp/editsec/aism/pdf/s10463-019-00736-0.pdf}{doi:10.1007/s10463-019-00736-0}.
+\bibitem{prot} V. Yu. Protasov (2022). Generalized Markov--Bernstein inequalities and stability of dynamical systems. \arx{2209.12250}{v1}.
+\bibitem{shapiro} C. A. Shapiro and M. S. Turner (2005). What do we really know about cosmic acceleration? \arx{astro-ph/0512586}{v1}.
+\bibitem{araujo} M. E. Ara\'ujo, W. R. Stoeger, R. C. Arcuri and M. L. Bedran (2008). Solving Einstein field equations in observational coordinates with cosmological data functions: spherically symmetric universes with cosmological constant. \arx{0807.4193}{v1}.
+\bibitem{bester2} H. L. Bester, J. Larena and N. T. Bishop (2017). Testing the Copernican principle with future radio-astronomy observations. \arx{1705.00994}{v1}.
+\bibitem{cp} P. T. Chru\'sciel and T.-T. Paetz (2012). The many ways of the characteristic Cauchy problem. \arx{1203.4534}{v2}.
+\end{thebibliography}
+\endgroup
+\lead{Status and reproducibility}
+\noindent This working paper supersedes the private draft 5.0. Section~\ref{known} corrects a rescaling statement about known matter. Section~\ref{sec:expandingclock} treats an expanding example. Sections~\ref{sec:prescribed}--\ref{sec:short} contain provisional extensions. This instalment changes the experiments of the earlier gravitational collapse paper, which remains separately available as version 4.0.
+
+\noindent OpenAI Codex assisted with the mathematical development, critical review, writing, diagrams and software. The accompanying archive supplies the source, algebra checks, numerical experiment and laboratory. Algebra tests do not certify the existence theorems. No independent peer review or observational detection is claimed.
+\lead{Research materials}
+\noindent\href{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/dark-sector/}{Open the four interactive experiments}\quad/\quad\href{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v5}{Source, checks and revision record}\par
+\noindent\href{https://doi.org/10.5281/zenodo.25700755}{Version 5.1 on Zenodo}\quad/\quad \href{https://doi.org/10.5281/zenodo.25683498}{Five Spheres series}
+\end{document}

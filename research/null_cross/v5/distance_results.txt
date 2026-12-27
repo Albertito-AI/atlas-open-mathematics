@@ -1,0 +1,36 @@
+Flat expanding model. x=(present speed/c)^2. s=3/4.
+Targets z=0.1, 0.3, 0.6, 1.0, 1.5. H0 is shared.
+Gauss-Legendre order 48, decimal precision 50.
+Map evaluations: 11
+Fixed-point residual (max component): 2.520E-32
+Order 48 versus 72 (max component): 2.129E-44
+Row-normalised gas matrix condition number (2-norm): 1.74194e+07
+
+Node x                 high V fraction          low V fraction          vacuum interpolation weight
+0.00000000000000000    0.00000000000000000      0.02144721331544566       +79.787025441484
+0.07161862710939472    0.06545079841833585      0.00000000000000000       -243.487321255317
+0.25911862710939472    0.00000000000000000      0.16527706328891807       +614.856814243082
+0.49088137289060528    0.42473029683248178      0.00000000000000000       -1580.063875931951
+0.67838137289060528    0.00000000000000000      0.81327572339563626       +3025.514311772064
+0.75000000000000000    0.50955009897284503      0.00000000000000000       -1895.606954269362
+Vacuum                 0.00026880577633734      0.00000000000000000
+Vacuum gap: 0.00026880577633734
+
+Independent adaptive redshift integral. chi=H0 D_comoving/c.
+ z      chi high V         chi low V          delta chi     delta D_L H0/c   delta H/H0
+ 0.05   0.04784919760778   0.04784919732337   +2.8441e-10     +2.9863e-10     -2.7219e-09
+*0.10   0.09174860609993   0.09174860609993   +1.3878e-17     +1.5266e-17     +1.7188e-08
+ 0.20   0.16949019057676   0.16949019163666   -1.0599e-09     -1.2719e-09     +2.9280e-09
+*0.30   0.23618042436996   0.23618042436996   -5.5511e-17     -7.2164e-17     -5.0720e-08
+ 0.45   0.32011417939732   0.32011417713294   +2.2644e-09     +3.2833e-09     -8.4443e-09
+*0.60   0.38922672850856   0.38922672850856   +0.0000e+00     +0.0000e+00     +1.6133e-07
+ 0.80   0.46434578320129   0.46434578804025   -4.8390e-09     -8.7101e-09     +6.1340e-08
+*1.00   0.52507705858342   0.52507705858342   +1.1102e-16     +2.2204e-16     -7.1485e-07
+ 1.25   0.58634616415452   0.58634614910205   +1.5052e-08     +3.3868e-08     -7.7632e-07
+*1.50   0.63572784734956   0.63572784734956   +2.2204e-16     +5.5511e-16     +6.2362e-06
+ 2.00   0.71036653848496   0.71036688760140   -3.4912e-07     -1.0473e-06     +8.4454e-05
+* target. Largest target |delta chi|: 2.220e-16.
+Largest summed quadrature error estimate at targets: 1.412e-14.
+Differences are high minus low. Binary64 residuals can vary by platform.
+Quadrature estimates are not rigorous error bounds. This is one example,
+not a uniqueness, optimality, convergence or observational precision claim.

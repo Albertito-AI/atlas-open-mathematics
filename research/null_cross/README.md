@@ -1,5 +1,9 @@
 # Five Spheres and the Weight of Light
 
+**[Version 5.1 · What Can Light Tell Us About the Dark Sector?](v5/) · [Paper](v5/Five_Spheres_V.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25700755) · [Four experiments](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/dark-sector/)**
+
+Can five exact distances distinguish acceleration from deceleration? Two synthetic universes can agree on them and disagree about the sign today. The corrected working paper examines both this finite-data question and a separate, local experiment with dust clocks. [Corrections and limitations](v5/record.md) · [Sources](v5/sources.md). Independent review remains open.
+
 **[Version 4.0 · Regular fluid collapse](v4/) · [31-page paper](v4/Five_Spheres_v4.pdf) · [Zenodo](https://zenodo.org/records/25687978) · [Fluid experiment](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/#fluid)**
 
 The original 9, 10, 9 readings fail a regular-past test. The working paper asks whether *other* five readings can still conceal trapping at a fixed small spacing. It gives a construction for a particular rapidly infalling gas with bounded first derivatives in the fluid frame. Independent review and historical priority remain open.
@@ -86,3 +90,4 @@ The first derivative vanishes. The other can be anywhere in [−2, 1]. Compactne
 | Publication | Public working paper. No journal submission, acceptance or peer review is asserted. |
 
 Project direction by Albert Tan Sin Hon. OpenAI Codex (GPT-6) assisted with investigation, proofs, writing, figures, software and tests. Original explanatory materials follow the [repository content licence](../../LICENSE-CONTENT.md) and original code the [MIT licence](../../LICENSE).
+

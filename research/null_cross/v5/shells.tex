@@ -1,0 +1,44 @@
+\bpage{How many speeds can the worst case require?}\label{shells}
+The fixed point supplies an example. It leaves open whether a more complicated distribution might conceal still more vacuum. A count of the possible points of contact settles the support question. The half-weight of an endpoint in classical moment spaces is familiar \cite[\S2, p.~3]{sch}. Here the two moment spaces in the first variation depend on the two unknown worlds separately.
+
+\begin{theorem}[Alternating speeds for actual distances]\label{extreme}
+Under Theorem~\ref{sandwich}, every pair maximising the vacuum gap has exactly $n+1$ distinct gas speeds in its combined support. No speed is shared. Both $x=0$ and $x=s$ occur, and the speeds alternate between the two worlds as $x$ increases. The faster endpoint belongs to the higher-vacuum world.
+\end{theorem}
+\begin{proof}
+Let $X=(P,Q)$ be a maximising pair in increasing order of vacuum fraction. Let $G$ return the $n$ differences of distance increments and the signed vacuum gap $V_Q-V_P$. Its first variations
+\[
+ \mathcal B=\{\dd G_X(Y-X):Y\text{ any pair of probability measures}\}
+ \subset\R^{n+1}
+\]
+form a compact convex set containing zero, since the derivatives integrate continuous functions on the compact state space. Zero is a boundary point. Indeed, if it were interior we could choose $n+2$ variations spanning a simplex in $\mathcal B$ with a small pure positive gap vector $e$ in its interior. Write the corresponding directions as $D_j=Y_j-X$. For barycentric coordinates $\theta$ consider
+\[
+ \frac{G(X+r\sum_j\theta_jD_j)-G(X)}{r}.
+\]
+It extends smoothly to $r=0$ because the unperturbed kernels $F$ are uniformly positive on the observed range. At zero this affine map of $\theta$ has invertible derivative on the coordinate hyperplane and takes the value $e$ at strictly positive weights. By the implicit function theorem it still takes the value $e$ for small $r>0$, with positive weights. The perturbed pair is feasible by convexity and improves the gap, a contradiction.
+
+Choose a nonzero supporting normal $(\lambda,a)$ at zero. If $\lambda=0$, the two measures separately extremise opposite signs of the vacuum fraction. A pure vacuum and an all-gas universe cannot have the same first distance, since $h=1$ in one and $h>1$ at all positive redshifts in the other. Thus $\lambda\ne0$.
+
+Vary either measure alone. A linear functional on probabilities is extremised only by measures supported where its integrand is extremal. On the gas interval this confines each support to a level of
+\[
+ B_P(x)=\sum_i\lambda_i\int_{I_i}
+        \frac{(1-t)^{-5/4}}{4F_P(t)^{3/2}}\,q_t(x)\,\dd t
+\]
+or the corresponding expression with $Q$. The overall sign is immaterial. The derivative here uses one world, unlike \eqref{weight}.
+
+\clearpage
+\lead{Counting contacts}
+Every such level has at most $n$ zeros counted with multiplicities. To prove this, form the determinant on $n+1$ ordered $x$ points, allowing derivative rows for repetitions. The columns are the $n$ integrated kernels and $1=q_0$. For fixed ordered times chosen in the bin interiors the determinant has constant nonzero sign by the Wronskian argument with $x,t$ interchanged. Indeed $t/(1-tx)$ increases in $t$, including negative $t$. Integration against the positive weights preserves its sign. Thus the columns are independent even with prescribed multiple zeros. The claim follows since $\lambda\ne0$.
+
+Every interior extremum costs at least two zeros and each endpoint at least one. In particular the supports are finite. Let $u$ be the number of distinct occupied gas nodes, $r$ the number shared and $e$ the total endpoint incidences in the two supports. Adding the two zero counts gives $2(u+r)-e\leq2n$. We have $e\leq2+r$.
+
+On the other hand, the exact distance equalities, now using the \emph{common} weight \eqref{weight}, express the integrated vacuum column as a linear combination of the occupied gas columns, since the gap is strictly positive. This requires $u\geq n+1$. For $1\le u\le n$ take $u$ bin rows and the present row. The mixed determinant with the vacuum column is nonzero by integration of its strict sign. For $u=0$ the present row alone precludes the representation. Thus
+\[
+ 2n\ \geq\ 2(u+r)-e\ \geq\ 2u+r-2\ \geq\ 2n+r .
+\]
+It follows that $r=0$, $u=n+1$ and $e=2$. The integrated Cramer signs from Theorem~\ref{sandwich} prescribe the sign of the gas difference at every node. At the largest node it is negative, as claimed.
+\end{proof}
+
+\fig{shells.pdf}{The necessary support pattern for five distances. The four interior positions are unknown. Equal spacing in the drawing has no mathematical significance. The alternating colours denote ownership, not the sizes of the weights.}
+
+\subsection{A finite reduction}
+For five distances the search may be restricted to four free interior positions, six gas masses and two vacuum fractions. Two normalisations and five distance equations remain. This reduction does not establish uniqueness of the extremiser or that the lower vacuum fraction vanishes. In particular the convenient grid on the next page need not be optimal.
