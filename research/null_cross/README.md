@@ -1,5 +1,9 @@
 # Five Spheres and the Weight of Light
 
+**[Read version 2.0](v2/) · [Revised PDF](v2/Five_Spheres_v2.pdf)**
+
+This page documents version 1.0. The second version proves a sharper two-reading result with an exact centre and treats finite adaptive sampling. The experiments link to the current edition.
+
 **Sharp bounds on spherical energy from finite null data**  
 Albert Tan Sin Hon · Atlas Open Mathematics · Working paper 1.0 · 27 December 2026
 
