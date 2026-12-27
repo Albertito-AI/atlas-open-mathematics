@@ -1,0 +1,770 @@
+% Compile twice with pdfLaTeX. The diagrams and bibliography are self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage{microtype}
+\usepackage[margin=29mm,top=28mm,bottom=28mm,headheight=16pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{booktabs,graphicx,fancyhdr,titlesec,caption,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{CBD8DC}
+\definecolor{slate}{HTML}{445B6C}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered=true,
+ pdftitle={Five Spheres and the Weight of Light},
+ pdfsubject={Sharp bounds on spherical energy from finite null data},
+ pdfauthor={Albert Tan Sin Hon}]{hyperref}
+\newcommand{\atlas}{\textsf{\textbf{ATLAS}}\enspace\textsf{OPEN MATHEMATICS}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\footnotesize\atlas}
+\fancyhead[R]{\color{slate}\footnotesize\itshape Five Spheres and the Weight of Light}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\enspace /\enspace Working paper 1.0}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\S\thinspace\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 2pt}{4pt}
+\captionsetup{font={small},labelfont={sf,bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false}
+\newtheoremstyle{atlas}{9pt}{8pt}{\itshape}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{atlas}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{E_{\mathrm{MS}}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\uv}{u,v}
+\newcommand{\half}{\tfrac12}
+\newcommand{\paperlink}{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross}
+\newcommand{\arclink}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.045}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+{\noindent\color{sea}\footnotesize\atlas\hfill\sffamily WORKING PAPER\quad 1.0\par}
+\vspace{2pt}{\color{sea}\hrule height .65pt}
+\vspace{8mm}
+{\noindent\fontsize{25}{30}\selectfont\bfseries\color{ink}Five Spheres and the Weight of Light\par}
+\vspace{3pt}
+{\noindent\large\itshape Sharp bounds on spherical energy from finite null data\par}
+\vspace{5mm}
+{\noindent\textbf{Albert Tan Sin Hon}\hfill \small 27 December 2026\par}
+{\noindent\small\color{slate}Atlas Open Mathematics\quad $\cdot$\quad
+\href{https://orcid.org/0009-0001-8996-7933}{ORCID 0009-0001-8996-7933}\par}
+\vspace{6mm}
+\noindent\smallcap{Abstract}\par
+\begingroup\small\noindent
+Consider two families of radial light rays which meet on a sphere. Suppose we know the area there and at one earlier and one later cut of each family, together with the four affine intervals. How much energy can we assign to the sphere? For positive radii throughout and non-negative radial null stress, spherical general relativity gives a closed interval, each end of which is given by a choice among four products. We construct a smooth local solution of Einstein's equations for every value in the interval, using only non-negative streams of lightlike matter. One set of readings admits both a flat neighbourhood and a future trapped sphere. We then allow bounded errors in the radii. For positive error bounds and bounded focusing, four suitably placed readings and the central radius have exactly the same worst-case accuracy for energy as the two entire noisy radius profiles. The calculation gives the optimal spacing and the error, including the change of regime when positivity of the radii becomes decisive.
+\par\endgroup
+\vspace{4mm}
+\noindent{\small\textit{Keywords.} Misner--Sharp energy, null focusing, trapped spheres, characteristic data, optimal recovery.}
+\section{Of the question to be answered}
+Suppose that a sphere has an area of $400\pi$, and that at equal affine distances, taken as unity, on either side of it along either of its light directions, the area is $324\pi$. One would naturally place a maximum of the radius at the middle sphere. Each of the four comparisons favours this judgement. Yet they permit the neighbourhood of that sphere to be a portion of ordinary flat spacetime.
+
+In the flat portion one of the two radii must be increasing, the other decreasing. The changes which reconcile these unequal motions with the four equal areas take place a little way from the sphere. We may displace them, retaining every one of our measurements, until both radii are decreasing towards the future. A sphere of the latter sort is called future trapped. The distinction is a considerable one to have escaped the observations.
+
+It is therefore of some interest to invert the usual order of the inquiry. Instead of choosing a distribution of matter and following the rays through it, let us retain the measured magnitudes and vary the intervening matter in every way allowed by the hypotheses. What, in this variation, remains determined?
+
+The answer depends on how much liberty one allows the matter to concentrate. With no restriction beyond its sign, the entire uncertainty is expressed by four products. With a limit on the concentration, there arises a particular distance at which to take the measurements. It may be shorter than the portion of the ray at our disposal. In that case to observe beyond it, or even to observe everywhere along both rays, does nothing to diminish the greatest error that must be allowed for.
+
+\vfill
+\noindent{\footnotesize\sffamily\color{slate}%
+\href{\arclink}{Explore the geometry in three dimensions}\hfill
+\href{\paperlink}{Derivations, sources and reproducible checks}}\par
+\vspace{2mm}{\color{mist}\hrule}
+\newpage
+\section{The two measures of change}\label{sec:geometry}
+An area $A$ supplies a length $r=\sqrt{A/(4\pi)}$. No rod need have been laid from a centre to the sphere. Indeed, a centre need never enter the portion of spacetime under consideration. The word \emph{radius} will throughout refer to this determination by area.
+
+Consider a smooth four-dimensional Lorentzian metric of signature $(-,+,+,+)$ with round orbits of spherical symmetry. In the two-dimensional space of orbits choose a future unit time vector $U$ and a perpendicular unit space vector $S$ at the sphere in question. Write
+\begin{equation}
+ k_u=U+S,\qquad k_v=U-S,\qquad g(k_u,k_v)=-2 .
+ \label{eq:normal}
+\end{equation}
+The two vectors are null. Continue each as the tangent to its affinely parametrised geodesic and put the origin of each parameter at the common sphere. We give the parameters the dimension of length. Thus $u/c$ and $v/c$ have the dimension of time. Neither measures proper time elapsed on a light ray, which is zero.
+
+Let $R$ be the common radius, $x=k_u(r)$ and $y=k_v(r)$ there. In the notation of Misner and Sharp \cite{ms}, expressed invariantly by Hayward \cite[eq.~(4)]{hay}, the energy belonging to this sphere is
+\begin{equation}
+ \boxed{\quad\C:=\frac{2G\E}{c^4R}=1-g^{-1}(\dd r,\dd r)
+ =1+(Ur)^2-(Sr)^2=1+xy.\quad}
+ \label{eq:energy}
+\end{equation}
+For $U$ tangent to an observer with proper time $\tau$, $Ur=c^{-1}\dd r/\dd\tau$. The space derivative is measured in the instantaneous orthogonal direction. Time enters with one sign, space with the other. Their difference survives a change of radial observer. In fact a boost replaces $(k_u,k_v)$ by $(\lambda k_u,\lambda^{-1} k_v)$, $\lambda>0$, and leaves $xy$ unaltered. The invariant here is familiar. Our question concerns the passage to it from a finite number of areas.
+
+The energy scale $c^4R/(2G)$ has units of joules. It includes the gravitational contribution in the Misner--Sharp convention. No volume integral of a local matter density is stipulated. A vacuum sphere need not have zero energy. In particular, a Schwarzschild vacuum remembers its mass. A regular centre, asymptotic flatness and a prescribed history of collapse would each supply information absent from this question.
+
+\subsection{What could a clock furnish?}
+There is a useful way of specifying the calibration without choosing a static spacetime. Suppose a synchronous family of freely falling clocks exists on the measured patch, with unit velocity field $V=-\nabla(c\tau)$ and $V=U$ at the crossing. For an affine light tangent $k$ as in \eqref{eq:normal}, the frequency relative to that at the crossing is $\nu/\nu_0=-g(V,k)$. Hence along that ray
+\begin{equation}
+ \frac{\dd(c\tau)}{\dd s}=\frac{\nu}{\nu_0},
+ \qquad \Delta s=c\int_{\tau_1}^{\tau_2}\frac{\nu_0}{\nu(\tau)}\dd\tau .
+ \label{eq:clock}
+\end{equation}
+This is one possible idealisation of the input. It requires the frequency history, a clock field and the identification of the cuts. A single round trip does not generally supply it. In a static chart the lapse enters even the relation to coordinate time \cite[eqs.~(5.4)--(5.7)]{visser}. We shall count radius readings conditional on the calibration.
+
+
+\newpage
+\section{Five areas and an interval}\label{sec:interval}
+Put $r_u(s)=r(s,0)$ and $r_v(s)=r(0,s)$ on the two axes, using a subscript on the single-variable function as a label. For $i\in\{u,v\}$ let the positive radii be $P_i,R,F_i$ at $-a_i,0,b_i$, respectively, with $a_i,b_i>0$. Define the two secants in the order
+\begin{equation}
+ l_i=\frac{F_i-R}{b_i},\qquad h_i=\frac{R-P_i}{a_i},\qquad I_i=[l_i,h_i].
+ \label{eq:sec}
+\end{equation}
+We require $r>0$ throughout both segments, excluding passage through a centre even between cuts. The order is intentional. Along a light ray the second of these numbers concerns the earlier portion of its course.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\draw[mist,->] (0,-1.9)--(0,2.04) node[above,slate,font=\footnotesize\sffamily]{future};
+\draw[mist,->] (-3.3,0)--(3.3,0) node[right,slate,font=\footnotesize\sffamily]{space};
+\draw[sea,very thick,->] (-3.05,-1.85)--(3.12,1.89) node[right]{$k_u$};
+\draw[clay,very thick,->] (3.05,-1.85)--(-3.12,1.89) node[left]{$k_v$};
+\foreach \x/\y/\col/\a/\b in {-2.35/-1.42/sea/P_u/left,2.35/1.42/sea/F_u/right,2.35/-1.42/clay/P_v/right,-2.35/1.42/clay/F_v/left,0/0/ink/R/right}{
+ \begin{scope}[shift={(\x,\y)}]
+ \shade[ball color=\col!65!white] (0,0) circle (0.34);
+ \draw[white,opacity=.8,thin] (-.34,0) arc[start angle=180,end angle=360,x radius=.34,y radius=.115];
+ \draw[white,opacity=.6,thin] (0,.34) arc[start angle=90,end angle=270,x radius=.14,y radius=.34];
+ \node[\b=3.7mm,fill=white,inner sep=1.5pt] at (0,0) {$\a$};
+ \end{scope}}
+\foreach \x/\y/\a/\c in {-1.13/-.94/a_u/sea,1.13/-.94/a_v/clay,-1.13/.94/b_v/clay,1.13/.94/b_u/sea}
+ \node[\c,fill=white,inner sep=1pt] at (\x,\y) {$\a$};
+\end{tikzpicture}
+\caption{Each point of the orbit diagram stands for an entire round sphere. The diagonal lines are null. The icons indicate the cuts, with their radii named beside them. Angles and sizes are schematic.}\label{fig:cross}
+\end{figure}
+\vspace{-3pt}
+\begin{theorem}[Exact finite data]\label{th:exact}
+A smooth local spherical solution of Einstein's equations with non-negative radial null stress along both segments exists for these data if and only if $l_i\le h_i$ on both axes. In that event put
+\[
+ {\cal P}=\{l_ul_v,\ l_uh_v,\ h_ul_v,\ h_uh_v\}.
+\]
+The set of all possible energies of the common sphere is precisely
+\begin{equation}
+ \boxed{\qquad \frac{c^4R}{2G}\,[\,1+\min{\cal P},\ 1+\max{\cal P}\,].\qquad}
+ \label{eq:main}
+\end{equation}
+Every value, including the endpoints, occurs already for two non-interacting streams of non-negative radial null dust with zero cosmological constant. Either stream may vanish. The solution can be taken vacuum in a neighbourhood of the common sphere.
+\end{theorem}
+
+Here \emph{local} means on an open set containing both entire compact segments, including their four ends, together with their symmetry spheres. We need no solution on the full rectangle spanned by the two segments. This distinction will matter in the proof.
+
+\newpage
+\section{Why all the intermediate values occur}\label{sec:exist}
+\subsection{The restriction imposed by focusing}
+Write $f(s)$ for either radius. Its logarithmic area derivative, the expansion of the light front, is $\theta=2f'/f$. Spherical symmetry makes the shear vanish, and the radial congruence is hypersurface orthogonal. The null Raychaudhuri equation gives
+\begin{equation}
+ \theta'=-\frac{\theta^2}{2}-\operatorname{Ric}(k,k),
+ \qquad f''=-\frac f2\operatorname{Ric}(k,k)
+           =-\frac{4\pi G}{c^4}fT(k,k).
+ \label{eq:focus}
+\end{equation}
+See \cite[eqs.~(3)--(4)]{jac} and \cite[eq.~(10a)]{hay}. The terms proportional to the metric vanish upon contraction with a null vector. Even a cosmological term drops out of this equation. The requirement $T(k,k)\ge0$ makes the radius concave. Thus $l_i\le f'(0)\le h_i$. On a rectangle the product $xy$, being affine in either variable separately, takes its extrema at corners. This proves necessity in Theorem~\ref{th:exact}.
+
+One might ask why the observation of the second differences should fail to settle the first derivatives. Put $w=-f''$. Integration twice gives, with $d=f'(0)$,
+\begin{equation}
+ h-d=\int_{-a}^0 \frac{a+t}{a}w(t)\dd t,\qquad
+ d-l=\int_0^b\frac{b-t}{b}w(t)\dd t .
+ \label{eq:mom}
+\end{equation}
+The data specify the sum of two non-negative moments. They do not prescribe their division. Each integral can assume any non-negative value by scaling a smooth non-negative bump supported strictly inside its own half-interval. On setting $f(0)=R$, $f'(0)=d$ and integrating $f''=-w$, we obtain the required endpoints. Each part lies above its positive chord. Straight extensions a short way beyond the ends stay positive. This construction leaves a straight portion on either side of zero, even for an extreme value of $d$.
+
+\subsection{The missing converse}
+Two such functions might conceivably be prevented from occurring together by the remaining field equations. It is this possibility which must be excluded before the bounds can be called sharp.
+
+\begin{lemma}[Realisation on the crossing segments]\label{lem:real}
+Let $f$ and $g$ be smooth positive concave functions, respectively on slightly enlarged compact intervals about zero, with $f(0)=g(0)=R$. They are the affine radii on the two axes of a smooth spherical spacetime with non-negative radial null dust satisfying the dominant energy condition.
+\end{lemma}
+\noindent
+In the lemma, as in the theorem, all assertions concern a neighbourhood of the two segments. The freedom to make this neighbourhood narrow is essential. The proof also specifies the stress tensor, so that the choice of matter may be examined independently of the interpolation.
+
+\newpage
+\subsection{Construction of the metric}
+\begin{proof}[Proof of Lemma~\ref{lem:real}]
+Use geometrical units $G=c=1$ for this construction. Seek
+\[
+ \dd s^2=-4q\,\dd u\,\dd v+r^2\dd\Omega^2,\qquad
+ X=r^2,\qquad Y=\frac12\log(qr/R),\qquad q=R e^{2Y}/\sqrt X.
+\]
+Here $\dd\Omega^2$ is the unit round metric and $g_{uv}=-2q$. Prescribe $q=1$ on both axes, $r(u,0)=f(u)$ and $r(0,v)=g(v)$. Then the two coordinates on the axes are affine and have \eqref{eq:normal}. The neutral, zero cosmological constant specialisation of the Ori--Gorbonos equations \cite[eqs.~(6)--(8), (21)--(30)]{ori} is
+\begin{equation}
+ X_{uv}=-2q,\qquad Y_{uv}=\frac{q}{2X}.
+ \label{eq:field}
+\end{equation}
+Their variables are $X$ and $2Y+\log(2R)$ in fixed length units. Subscripts on two-variable quantities now denote partial derivatives.
+
+Here are the local existence details. Write $Z=(X,Y)$, $\Phi(Z)$ for the right side of \eqref{eq:field}, and $Z_0(u,v)=Z(u,0)+Z(0,v)-Z(0,0)$ from the prescribed data. Take the union of two closed strips $J_u\times[-\eta,\eta]$ and $[-\eta,\eta]\times J_v$, where $J_i$ extend a little past the measured segments. The rectangle from the origin to each of its points is still in the union. Solve
+\begin{equation}
+ Z(u,v)=Z_0(u,v)+\int_0^u\!\int_0^v\Phi(Z(s,t))\dd t\,\dd s .
+ \label{eq:fp}
+\end{equation}
+For sufficiently small $\eta$, $X_0$ has a fixed positive lower bound there, by compactness of the axes. On a fixed small uniform ball about $Z_0$, $\Phi$ is bounded by $M$ and Lipschitz with constant $L$, independently of further decreases of $\eta$. Put $A=\sup |uv|$ on the union. Since $A\to0$, we can arrange that $AM$ is less than the ball radius and $AL<1$. The integral operator is then a contraction. Differentiating the integral once in either variable first supplies continuous first derivatives. Repetition gives smoothness in the interior. Signed integrals cover all four quadrants.
+
+For $a=u,v$ put $D_a=X_{aa}/2-Y_aX_a$. Differentiation of \eqref{eq:field} gives $\partial_v D_u=\partial_u D_v=0$, since $q_u/q=2Y_u-X_u/(2X)$ and likewise in $v$. In the Einstein tensor the mixed and angular components vanish, while $G_{aa}=-2D_a/X$. Evaluating $D_a$ on its initial axis gives
+\begin{equation}
+ T_{uu}=\frac{-f(u)f''(u)}{4\pi r^2},\qquad
+ T_{vv}=\frac{-g(v)g''(v)}{4\pi r^2}.
+ \label{eq:dust}
+\end{equation}
+These are the only components. Each term is a non-negative multiple of the square of a null covector. Their sum obeys the dominant energy condition. The two conserved fluxes give the separate dust transport laws \cite[eq.~(1.5)]{mos}.
+\end{proof}
+\noindent
+Apply the lemma to the pair of functions constructed from \eqref{eq:mom}. The fluxes vanish near zero. The image of the slope rectangle under $1+xy$ is connected and contains both extrema. This completes the proof of Theorem~\ref{th:exact}.
+
+
+\newpage
+\section{The four equal readings}\label{sec:example}
+Return to the example with $R=10$ and $a_i=b_i=1$, the four remaining radii all being $9$. Both derivative intervals are $[-1,1]$. The admissible compactness $\C$ fills $[0,2]$. The length $G\E/c^4$ ranges from $0$ to $10$ length units. The following formula exhibits the freedom explicitly.
+
+Set $\alpha=1/8$. Define $J(t)=0$ for $0\le t\le\alpha$ and, for $t>\alpha$, put $w=(t-\alpha)/(1-\alpha)$ and $J(t)=w\exp(1-1/w)$. For any $-1\le d\le1$ put
+\begin{equation}
+ f_d(s)=10+ds-\bigl(1+d\,\operatorname{sgn}s\bigr)J(|s|).
+ \label{eq:family}
+\end{equation}
+All derivatives of the correction vanish at its join. For $t>\alpha$ we have $J''(t)=\exp(1-1/w)/[(1-\alpha)^2 w^3]>0$. Consequently $f_d$ is smooth and concave, with $f_d(-1)=f_d(1)=9$, $f_d(0)=10$ and $f_d'(0)=d$. The two choices of $d$ on the axes are independent.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=5.2cm,y=2.45cm,font=\footnotesize\sffamily]
+ \foreach \t in {9,9.5,10,10.5}{
+ \draw[mist] (-1,\t-9)--(1,\t-9);
+ \node[slate,left] at (-1,\t-9) {\t};}
+ \foreach \s in {-1,-.5,0,.5,1}{\draw[mist] (\s,0)--(\s,1.50);
+ \node[slate,below=2pt] at (\s,0){$\s$};}
+ \foreach \d/\c in {-1/clay,0/slate,1/sea}{
+ \draw[\c,line width=1.05pt] plot[domain=-1:1,samples=171] (\x,{1+\d*\x-(1+\d*sign(\x))*max(.002,(abs(\x)-.125)/.875)*exp(1-1/max(.002,(abs(\x)-.125)/.875))});}
+ \foreach \x/\y in {-1/0,0/1,1/0}{\fill[ink] (\x,\y) circle(2pt);}
+ \node[clay] at (-.66,1.395) {$d=-1$};
+ \node[sea] at (.66,1.395) {$d=+1$};
+ \node[slate,fill=white,inner sep=1pt] at (.04,.64) {$d=0$};
+ \node[slate,above] at (-1,1.51) {radius};
+ \node[slate,below=14pt] at (0,0) {signed affine length $s$};
+\end{tikzpicture}
+\caption{Three members of \eqref{eq:family}. All pass through the same three black points on one axis. The maximum may precede the crossing, follow it or occupy an interval about it.}
+\label{fig:curves}
+\end{figure}
+\vspace{-3pt}
+The correction vanishes near zero. In the small square $|u|,|v|<\alpha$ wherever the solution is defined, both streams vanish. For $(x,y)=(1,-1)$, $q=1$ and $r=10+u-v$ solve the characteristic equations there with the required data. By local uniqueness this is the solution near the crossing. With $t=u+v$ and $\rho=10+u-v$ its metric is $-\dd t^2+\dd\rho^2+\rho^2\dd\Omega^2$. Thus flatness in this example is literal.
+
+For $(-1,-1)$ both future expansions are negative. This vacuum portion is locally Schwarzschild with mass parameter $10$ by spherical vacuum rigidity \cite[Prop.~4]{hay}. Only the neighbourhood is vacuum in either case. Requiring vacuum all the way to the four cuts would force both radius functions to be affine and would exclude these very data.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize\sffamily]
+\foreach \d/\offset/\col in {-1/-4/clay,0/0/slate,1/4/sea}{
+ \begin{scope}[shift={(\offset,0)}]
+ \foreach \i in {-10,...,10}{
+  \pgfmathsetmacro{\s}{\i/10}
+  \pgfmathsetmacro{\w}{max(.002,(abs(\s)-.125)/.875)}
+  \pgfmathsetmacro{\r}{.44*(2+\d*\s-(1+\d*sign(\s))*\w*exp(1-1/\w))}
+  \draw[\col!75,fill=\col!5,thin] (0,\s) ellipse[x radius=\r cm,y radius={.24*\r cm}];
+ }
+ \foreach \a in {205,240,270,300,335}{
+ \draw[\col!80,thin] plot[domain=-1:1,samples=51,variable=\t]
+ ({.44*cos(\a)*(2+\d*\t-(1+\d*sign(\t))*max(.002,(abs(\t)-.125)/.875)*exp(1-1/max(.002,(abs(\t)-.125)/.875)))},
+ {\t+.1056*sin(\a)*(2+\d*\t-(1+\d*sign(\t))*max(.002,(abs(\t)-.125)/.875)*exp(1-1/max(.002,(abs(\t)-.125)/.875)))});
+ }
+ \draw[ink,thick] (-.88,0) arc[start angle=180,end angle=360,x radius=.88,y radius=.2112];
+ \node[\col] at (0,-1.39) {$d=\d$};
+ \end{scope}}
+ \draw[slate,-Stealth] (-5.87,-1)--(-5.87,1) node[above]{$s$};
+\end{tikzpicture}
+\caption{One angular dimension restored. Each horizontal circle depicts an equator as affine length increases upwards. To reveal small changes we plot $r-8$ as the ring radius. The three dark equators agree. This is a plot of data, not an isometric embedding.}
+\end{figure}
+\newpage
+\section{What the product forgets}\label{sec:saddle}
+To each pair of rates there corresponds one energy. Inverting this assignment introduces another ambiguity which persists even if the energy is known exactly. The substitution $(x,y)\mapsto(-x,-y)$ preserves $\C$ and reverses the two expansions. An assertion that a sphere is future trapped requires the two signs.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x={(2.23cm,-.78cm)},y={(1.68cm,.87cm)},z={(0cm,1.55cm)},font=\footnotesize\sffamily,line join=round]
+ \draw[mist] (-1,-1,0)--(1,-1,0)--(1,1,0)--(-1,1,0)--cycle;
+ \foreach \i in {-1,-.5,0,.5,1}{
+ \draw[mist,thin] (\i,-1,0)--(\i,1,0) (-1,\i,0)--(1,\i,0);}
+ \draw[slate,->] (-1,-1,0)--(-1,-1,2.4) node[above right]{$\C$};
+ \draw[slate,->] (-1,-1,0)--(1.28,-1,0) node[right]{$x$};
+ \draw[slate,->] (1,-1,0)--(1,1.3,0) node[right]{$y$};
+ \draw[densely dashed,slate] (1,1,0)--(1,1,2);
+ \foreach \i in {0,...,15}{
+  \foreach \j in {15,14,...,0}{
+   \pgfmathsetmacro{\p}{\i/8-1}
+   \pgfmathsetmacro{\q}{\j/8-1}
+   \pgfmathsetmacro{\tone}{12+80*abs((\p+.0625)*(\q+.0625))}
+   \pgfmathtruncatemacro{\side}{(\p+.0625)*(\q+.0625)>0}
+   \ifnum\side=1\def\col{clay}\else\def\col{sea}\fi
+   \path[draw=ink!49,fill=\col!\tone!white,line width=.19pt]
+    (\p,\q,{1+\p*\q})--({\p+.125},\q,{1+(\p+.125)*\q})--
+    ({\p+.125},{\q+.125},{1+(\p+.125)*(\q+.125)})--
+    (\p,{\q+.125},{1+\p*(\q+.125)})--cycle;
+  }}
+ \draw[ink,line width=.8pt] (-1,0,1)--(1,0,1) (0,-1,1)--(0,1,1);
+ \foreach \p/\q in {-1/-1,1/1,1/-1,-1/1}{
+ \fill[ink] (\p,\q,{1+\p*\q}) circle (1.9pt);}
+ \node[above left,clay,align=right] at (-1,-1,2) {Future trapped\\$(-1,-1)$};
+ \node[above right,clay,align=left] at (1,1,2) {Past trapped\\$(1,1)$};
+ \node[below,sea] at (1,-1,0) {Flat example $(1,-1)$};
+ \node[above=4pt,sea,fill=white,inner sep=2pt] at (-1,1,0) {$(-1,1)$};
+\end{tikzpicture}
+\caption{The graph of $\C=1+xy$ over the admissible square. The two dark rulings mark $xy=0$. This is a surface of possible data, not a spatial embedding of the gravitational field. The rear zero lies behind the surface in this projection.}
+\label{fig:saddle}
+\end{figure}
+\vspace{-5pt}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}\begin{tabular}{@{}lccp{7.3cm}@{}}
+\toprule
+$(x,y)$ & $\C$ & $G\E/c^4$ & Geometry at the crossing for \eqref{eq:family}\\
+\midrule
+$(1,-1)$ & $0$ & $0$ & Flat, with opposed expansions\\
+$(0,-1)$ & $1$ & $5$ & One expansion zero, the other negative\\
+$(-1,-1)$ & $2$ & $10$ & Both future expansions negative\\
+$(1,1)$ & $2$ & $10$ & Both future expansions positive\\
+\bottomrule
+\end{tabular}
+\end{center}
+For compatible data, the four outer readings force future trapping precisely when $h_u<0$ and $h_v<0$. They allow it precisely when $l_u<0$ and $l_v<0$. Both statements follow by making the choices independently. The distinction between a trapped sphere and an event horizon is material. An event horizon is defined by reference to the distant future of a spacetime which our construction has no occasion to specify.
+
+One can also determine when a single energy is forced. Either both intervals are singletons or one is the singleton $\{0\}$. Indeed, if the first varies, any fixed nonzero member of the second makes the product vary. In the exceptional case a whole interval of uncertainty in one expansion disappears from the energy.
+
+
+\newpage
+\section{More cuts, and an uncertain middle radius}
+\subsection{When additional cuts tell us nothing}
+Take any finite sequence of positive radii on an axis at distinct ordered parameters, including zero with at least one neighbour on either side. Denote consecutive chord slopes by $m_j$ and derivatives at the nodes by $d_j$.
+
+\begin{proposition}\label{prop:chords}
+The data and derivatives admit a smooth concave interpolant if and only if, on every gap,
+\begin{equation}
+ d_j>m_j>d_{j+1}\quad\text{or}\quad d_j=m_j=d_{j+1}.
+ \label{eq:gaps}
+\end{equation}
+If successive chord slopes strictly decrease, the closed interval between the two chords adjacent to zero is the exact set of central derivatives. Thus any finite number of more distant cuts satisfying this strict condition leaves \eqref{eq:main} unchanged.
+\end{proposition}
+\begin{proof}
+The mean of a continuous non-increasing derivative lies strictly between its two end values unless the derivative is constant. Conversely, use a straight line in the equality case. In a strict gap of length $L$, let $-f''$ be a symmetric smooth non-negative bump with integral $d_j-d_{j+1}$, centred a fraction
+\[
+       \frac{m_j-d_{j+1}}{d_j-d_{j+1}}
+\]
+of the way along the gap. Choose the support strictly inside. Integrating once gives the final derivative and integrating twice gives the prescribed chord. All pieces join smoothly since they are straight near each node. With strictly decreasing chords take the other interior derivatives strictly between their neighbours, and the outermost derivatives beyond the extreme slopes. If the central derivative equals one adjacent chord, set the derivative at the far end of that chord equal to it as well. All other gaps retain the strict inequalities. Lemma~\ref{lem:real} then applies.
+\end{proof}
+Mere weak decrease is insufficient. The four successive slopes $2,2,1,1$ require two incompatible derivatives at the middle node. This example also explains why linear interpolation followed by indiscriminate smoothing can alter the problem.
+
+\subsection{A common uncertainty}
+Let $R$ range over a positive closed interval, keeping the four other readings fixed. Intersect it with $R\ge(b_iP_i+a_iF_i)/(a_i+b_i)$ for each $i$. On the remaining interval compute the extrema of the four cubics $R[1+e_u(R)e_v(R)]$, $e_i\in\{l_i,h_i\}$. Endpoints and the real stationary points inside suffice. Multiply by $c^4/(2G)$. This gives the exact range since the feasible triples $(R,x,y)$ form a compact convex set and the energy is continuous. An empty intersection rejects the data.
+
+For example let all four lengths equal one, $P_i=1$, $F_i=2$ and $3/2\le R\le2$. The lower cubic is $R[1+(2-R)^2]$. Its minimum $50/27$ occurs at $R=5/3$. Testing only the two stated endpoints gives $15/8$ and $2$, missing the least possible energy. The same unknown radius enters both chords and the multiplier.
+
+\newpage
+\section{The interval concealed between observations}\label{sec:gap}
+It might appear that complete knowledge of the two curves, except for an arbitrarily short interval at their intersection, would remove any substantial doubt. There is one sense in which this is true and another in which it is false.
+
+\begin{theorem}[Concentration]\label{th:blind}
+Fix $R>2L>0$ and $0<\delta<L$. Two smooth solutions as in Lemma~\ref{lem:real} can have the same central radius and identical radius profiles on $\delta\le |s|\le L$ on both axes, one flat near the crossing and one future trapped there. The uniform distance between their full pairs of profiles is at most $5\delta/2$. On each entire axis the integral of $-r_i''$ is only $4$.
+\end{theorem}
+\begin{proof}
+On both outer intervals prescribe
+\begin{equation}
+ r_i(s)=R+\delta/2-2|s|.
+ \label{eq:outside}
+\end{equation}
+The two chord slopes to zero are $3/2$ and $-3/2$. The outer derivatives are $2$ and $-2$. By the bump construction of Proposition~\ref{prop:chords} either central derivative $+1$ or $-1$ is permissible. Use $(1,-1)$ in one solution and $(-1,-1)$ in the other, keeping the second profile fixed. Near the crossing the conclusions of \S\ref{sec:example} hold with $10$ replaced by $R$. Inside the omitted interval concavity gives $r_i\ge R-3\delta/2$ by the chords and $r_i\le R+\delta$ by the tangent at zero. The derivative falls from $2$ to $-2$, proving the integral assertion.
+\end{proof}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=5cm,y=1.04cm,font=\footnotesize\sffamily]
+ \fill[pale] (-.34,-.15) rectangle (.34,2.36);
+ \draw[slate,->] (-1.1,0)--(1.14,0) node[right]{$s$};
+ \draw[slate,->] (-1.04,0)--(-1.04,2.46) node[above]{$r$};
+ \draw[mist,dashed] (0,0)--(0,2.42);
+ \foreach \x/\t in {-1/{-L},-.34/{-\delta},0/{0},.34/{\delta},1/L}{
+ \draw[slate] (\x,.05)--(\x,-.05) node[below]{$\t$};}
+ \draw[ink,very thick] (-1,.17)--(-.34,1.49) (.34,1.49)--(1,.17);
+ \foreach \a/\b in {1/sea,-1/clay}{
+ \begin{scope}[xscale=\a]
+ \draw[\b,thick] (-.34,1.49)--(-.2,1.77) ..controls (-.17,1.83) and (-.17,1.83).. (-.14,1.86) --(0,2)--(.038,2.038) ..controls (.056,2.056) and (.056,2.056).. (.075,2.018) --(.34,1.49);
+ \end{scope}}
+ \foreach \x/\y in {-.34/1.49,.34/1.49,0/2}{\fill[ink] (\x,\y) circle(1.8pt);}
+ \node[ink,above] at (0,2.07) {$R$};
+ \node[slate] at (-.76,1.61) {identical};
+ \node[slate] at (.76,1.61) {identical};
+\end{tikzpicture}
+\caption{One light direction in Theorem~\ref{th:blind}. The coloured arcs indicate the two ways of joining the same outer lines through $R$. The width of the shaded region can tend to zero. The joins are schematic.}
+\end{figure}
+\vspace{-4pt}
+The compactness difference remains $2$. Thus an integrated focusing budget alone supplies no uniform modulus of recovery for this class. The two families approach the peaked profile $R-2|s|$. It has no derivative at zero. The agreement concerns the intrinsic radii and their affine labels. A transverse derivative on an outer segment would be additional information.
+
+\newpage
+\section{How regularity restores a measure of certainty}\label{sec:holder}
+Suppose first that concave profiles converge pointwise to a function differentiable at zero. Keep two neighbours of zero fixed. The limiting lower and upper secants bound the lower and upper limits of the central derivatives. Bringing the neighbours to zero now forces both limits to equal the same derivative. Equation~\eqref{eq:energy} gives convergence of the energy if the common radii converge to a positive number. The exceptional feature of Theorem~\ref{th:blind} was the absence of a differentiable limiting radius. There is no contradiction between convergence at each smooth profile and failure of a uniform estimate over them all.
+
+We can be more precise. Let the error in each radius reading be at most $\varepsilon$, denote the measured function by $z$, and suppose
+\[
+ 0\le w=-f'',\qquad \|w\|_{L^p[-L,L]}\le M,\qquad
+ 1<p\le\infty,\qquad \beta=1-1/p,\qquad p'=1/\beta .
+\]
+For $0<h\le L$, the two integrals in \eqref{eq:mom} are non-negative and each is at most $M h^\beta/(p'+1)^{1/p'}$ by H\"older's inequality. The centred difference involves half their \emph{difference}. Thus
+\begin{equation}
+ \left|\frac{z(h)-z(-h)}{2h}-f'(0)\right|
+ \le \frac{\varepsilon}{h}+\frac{M h^\beta}{2(p'+1)^{1/p'}} .
+ \label{eq:holder}
+\end{equation}
+For fixed positive $M$ the choice $h$ proportional to $(\varepsilon/M)^{1/(1+\beta)}$ gives error of order $\varepsilon^{\beta/(1+\beta)}$ as $\varepsilon\downarrow0$. With fixed $R$ the same power bounds the error of the product, since positivity and the tangent inequality give $|f'(0)|<R/L$. One may clip the slope estimates to the closed interval with these bounds before multiplying.
+
+\begin{proposition}[Optimal exponent]\label{prop:exp}
+For fixed $R,L,M>0$, the exponent $(p-1)/(2p-1)$ for finite $p$, and $1/2$ for $p=\infty$, cannot be increased uniformly, even when the entire two profiles are observed with that error and the common radius is exact.
+\end{proposition}
+\begin{proof}
+Take the two smooth profile shapes of Theorem~\ref{th:blind} with inner half-width one, subtract their common central value and continue the outer lines indefinitely. Call the resulting functions $F_+$ and $F_-$. They have derivatives $\pm1$ at zero. Their second derivatives have compact support. On the first axis use
+\[
+       R+A\delta^{1+\beta} F_\pm(s/\delta).
+\]
+The norms of the second derivatives are $A\|F_\pm''\|_p$ for $\delta<L$. Take $A>0$ small enough. The radii stay positive for small $\delta$, since the tails are linear. The two profiles differ by at most $5A\delta^{1+\beta}/2$. Their midpoint can be reported in both cases with error $5A\delta^{1+\beta}/4$. On the second axis choose the same line of nonzero slope $b$, $|b|<R/L$. The compactness gap is $2A|b|\delta^\beta$. Any common answer errs by at least half this gap in one case. Lemma~\ref{lem:real} supplies both metrics.
+\end{proof}
+
+
+\newpage
+\section{How far from the sphere ought one to look?}\label{sec:design}
+The preceding discussion leads to a question of design. An increase of distance reduces the effect of the error in a radius. It also allows more matter to intervene. Is there a separation for which the two kinds of ignorance together cost us least?
+
+Fix the exact radius $R>0$. On each axis specify a half-length $H_i>0$, a finite focusing bound $K_i\ge0$ and an absolute error $\varepsilon_i\ge0$. Require
+\begin{equation}
+ r_i>0,\quad r_i(0)=R,\quad 0\le-r_i''\le K_i
+ \quad\text{on }[-H_i,H_i].
+ \label{eq:model}
+\end{equation}
+For a report $z_i$ we assume $|z_i(s)-r_i(s)|\le\varepsilon_i$ wherever a reading is taken, with $z_i(0)=R$. No averaging or stochastic independence may be presumed. The observer may use any function of the reports. Its risk is the supremum of the absolute error over every permitted spacetime and every permitted report. The infimum of this risk over the functions is denoted $\rad$. We distinguish three experiments.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item In the first one knows both reported functions over their entire intervals.
+\item In the second one observes just one symmetric pair on each axis, choosing the two distances with knowledge of $H_i,K_i,\varepsilon_i$.
+\item In the third the four outermost readings, at $\pm H_i$, are prescribed.
+\end{itemize}
+All include the exact central measurement. Write
+\begin{align}
+ B_i&=R/H_i,\qquad
+ e_i(t)=\varepsilon_i/t+K_i t/4,\label{eq:e}\\
+ D_i&=2\min\{B_i,\ \inf_{0<t\le H_i}e_i(t)\},\qquad
+ D_i^{\rm end}=2\min\{B_i,e_i(H_i)\}.\label{eq:D}
+\end{align}
+Here $B_i$ bounds a dimensionless rate and $D_i$ bounds the difference of two such rates. The quantity $K_i$ has units of inverse length.
+
+\begin{theorem}[Optimal recovery of energy]\label{th:minimax}
+For the entire noisy profiles use $D_i$ from \eqref{eq:D}. The exact minimax error in joules is
+\begin{equation}
+ \boxed{\ \rad_E=\frac{c^4R}{4G}
+ \max\{B_vD_u,\ B_uD_v,\ B_vD_u+B_uD_v-D_uD_v\}.\ }
+ \label{eq:risk}
+\end{equation}
+For the outermost readings alone use $D_i^{\rm end}$ in place of $D_i$. If $\varepsilon_i>0$ on both axes, the first risk is already attained using just four readings in addition to $R$, at the distances
+\begin{equation}
+ t_i^*=\min\{H_i,2\sqrt{\varepsilon_i/K_i}\}
+ \quad (t_i^*=H_i\ \text{when }K_i=0).
+ \label{eq:tstar}
+\end{equation}
+\end{theorem}
+The positivity condition enters through $B_i$. When $\varepsilon_i=0<K_i$ the infimum in \eqref{eq:D} is approached at zero. The finite design then has the same infimal risk by a limiting argument. No positive distance attaining the scalar infimum is asserted in that case.
+
+\newpage
+\section{Two indistinguishable motions}\label{sec:pairs}
+First suppress the index of the axis. Let $p,p'$ be the central slopes of two admissible profiles capable of giving one and the same report. We seek the closure of these pairs. Some endpoints are limits, owing to positivity and smoothness.
+
+\begin{lemma}\label{lem:poly}
+For continuous coverage the closed set of pairs is
+\begin{equation}
+ {\cal H}(B,D)=\{(p,p')\in[-B,B]^2:|p-p'|\le D\}.
+ \label{eq:hex}
+\end{equation}
+For endpoint observations it is $\mathcal H(B,D^{\rm end})$.
+\end{lemma}
+\begin{proof}
+The tangent at zero bounds a concave function above. Positivity at both ends implies $|p|<B$. For either sign of $s$ the loss below that tangent is between zero and $Ks^2/2$. Subtracting the two readings shows that
+\begin{equation}
+ \left|p-\frac{z(t)-z(-t)}{2t}\right|\le e(t).
+ \label{eq:centre}
+\end{equation}
+This proves both inclusions in the asserted outer bounds.
+
+For the reverse inclusion first take $-B<p'<p<B$ and $d=p-p'<D$. With $K>0$ put $a=\min(H,d/K)$, $s_+=\max(s,0)$ and
+\begin{align}
+ \phi(s)&=\frac K2\{(s_+)^2-((s-a)_+)^2\},\notag\\
+ f(s)&=R+ps-\phi(s),\qquad g(s)=R+p's-\phi(-s).
+ \label{eq:pair}
+\end{align}
+For $K=0$ take $\phi=0$. For $s\ge0$ the difference $f(s)-g(s)=ds-\phi(s)$ increases until $a$, then stays constant if $a<H$ (take $a=H$ for $K=0$). On the negative side it is odd. Its greatest absolute value is
+\[
+ \max_{0\le t\le H}(dt-Kt^2/2)<2\varepsilon ,
+\]
+because $d<2\inf e(t)$ and $\varepsilon>0$ whenever $D>0$. The smaller profile on each side is the unbent line on that side. Both are therefore strictly positive. Their midpoint is a common permitted report.
+
+To obtain smooth radii, replace the curvature $K{\bf1}_{(0,a)}$ of the correction by non-negative smooth functions supported in $(0,a)$, bounded by $K$ and converging in integral norm. Integrate twice with zero initial value and derivative. The change of either radius is bounded by $H$ times that integral error. The strict margins preserve positivity and the common-report property. This argument leaves the slopes unchanged and gives affine pieces near the crossing.
+
+For endpoints alone take $0<d<D^{\rm end}$, and set $M=(dH-2\varepsilon)_+$. Then $M<KH^2/2$ if $K>0$. Choose smooth curvature in $(0,H)$ bounded by $K$, with moment $\int_0^H(H-t)\phi''(t)\dd t=M$. Approximate the constant bound from below and scale to the desired moment. For $M=0$ take zero curvature. Use \eqref{eq:pair} with this correction.
+
+
+The endpoint differences have magnitude $dH-M\le 2\varepsilon$ and the smaller value at each end lies on the unbent line. Positivity between them follows by concavity. In particular equal reports are possible even for $\varepsilon=0$. Identical lines supply all diagonal pairs with $|p|<B$, including the case $D=0$ or $D^{\rm end}=0$. Interchange the profiles and pass to the closure.
+\end{proof}
+
+\section{From the slope pair to the error in energy}\label{sec:product}
+\begin{proof}[Proof of Theorem~\ref{th:minimax}]
+Given one report, any estimate of a scalar quantity incurs an error at least half the difference between any two compatible values. The midpoint of the infimum and supremum achieves half the diameter. The result applies to a non-closed set of values as well. Thus one must find the greatest possible difference between two energies whose reports can agree.
+
+By Lemmas~\ref{lem:real} and \ref{lem:poly}, the closures of the two slope-pair sets may be combined independently. In particular, an extremising sequence of physical examples exists even if a polygon vertex itself would require a zero radius at an endpoint. Divide $(x,x')$ by $B_u$ and $(y,y')$ by $B_v$. Put $a=D_u/B_u$, $b=D_v/B_v$. The resulting hexagons have the respective vertices
+\[
+ \pm(1,1),\quad\pm(1,1-a),\quad\pm(1-a,1),
+ \qquad\text{and the same three pairs with $b$ for $a$.}
+\]
+Coincident vertices cause no difficulty. The difference of products is bilinear in the two pairs, so its absolute maximum occurs at two vertices. Up to sign, the possibilities after division by $B_u B_v$ are
+\[
+      0,\quad a,\quad b,\quad a+b-ab,\quad |a-b|.
+\]
+For $0\le a,b\le2$ the fourth number is non-negative and the last cannot exceed $\max(a,b)$. Restoring the factors and halving the diameter gives \eqref{eq:risk}.
+
+For a concrete estimator take the centred difference in \eqref{eq:centre} with its error interval $[-e_i(t),e_i(t)]$ added, and intersect the result with $[-B_i,B_i]$. Take the midpoint of the extremes of \eqref{eq:energy} over the resulting rectangle. On compatible reports the intervals are nonempty. When $t=t_i^*$, any two slopes in one interval differ by at most $D_i$. The polygon calculation therefore gives the same upper bound from these four observations alone. A report of the entire curves includes those observations and hence cannot have larger optimal risk. The lower construction already applies to the entire curves. Differentiating $e_i$ gives \eqref{eq:tstar}. If necessary take the limit as $t\downarrow0$. For fixed endpoints use $t=H_i$ and the endpoint version of Lemma~\ref{lem:poly}.
+\end{proof}
+
+There is a distinction here between the best guarantee before seeing the readings and the uncertainty after seeing particular readings. The former is unchanged by the extra observations. The latter may be reduced. In particular, a run of error-free collinear measurements may oblige a radius to be straight where a pair of its outer chords alone would have left considerable freedom.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=5.05cm,y=5.5cm,font=\footnotesize\sffamily]
+ \draw[mist] (0,.25)--(2,.25) (0,.5)--(2,.5);
+ \draw[slate,->] (0,0)--(2.18,0) node[right]{$t$};
+ \draw[slate,->] (0,0)--(0,.622) node[left]{$e(t)$};
+ \draw[sea,thick] plot[domain=.105:2,samples=120] (\x,{1/(16*\x)+\x/4});
+ \draw[slate,dashed] (.5,0)--(.5,.25) (2,0)--(2,.53125);
+ \fill[sea] (.5,.25) circle(2pt);
+ \fill[clay] (2,.53125) circle(2pt);
+ \foreach \t in {.5,1,1.5,2} {\node[below] at (\t,0) {$\t$};}
+ \foreach \t in {.25,.5}{\node[left] at (0,\t) {$\t$};}
+ \node[sea,above] at (.65,.275) {minimum at $1/2$};
+ \node[clay,above left] at (2,.53) {outer end};
+\end{tikzpicture}
+\caption{The slope error bound $1/(16t)+t/4$ in the design of \S13.1. Moving a cut too close magnifies error. Moving it too far admits greater focusing.}
+\end{figure}
+\newpage
+\section{The geometry of the error}\label{sec:graphic}
+A change in the origin of the largest error is visible if both experiments have the same $B$ and $D$. With $z=D/B$, the worst absolute error in compactness is
+\begin{equation}
+ \rad_{\C}=\frac{B^2}{2}
+ \begin{cases}
+ z(2-z),&0\le z\le1,\\
+ z,&1\le z\le2 .
+ \end{cases}
+ \label{eq:sym}
+\end{equation}
+While $z<1$, the joint displacement of the two rates is most costly. Beyond unity one obtains a greater separation by keeping one rate near its largest magnitude and changing the other alone. The two constructions exchange precedence exactly at unity.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[font=\footnotesize\sffamily,>=Stealth]
+ \begin{scope}[x=1.84cm,y=1.84cm,shift={(-1.9,0)}]
+ \draw[mist] (-1,-1) rectangle (1,1);
+ \filldraw[fill=pale,draw=sea,thick] (-1,-1)--(-.25,-1)--(1,.25)--(1,1)--(.25,1)--(-1,-.25)--cycle;
+ \draw[slate,->] (-1.13,0)--(1.17,0) node[right]{$p/B$};
+ \draw[slate,->] (0,-1.1)--(0,1.17) node[above]{$p'/B$};
+ \draw[sea,dashed] (-1,-1)--(1,1);
+ \foreach \x/\y in {-1/-1,-.25/-1,1/.25,1/1,.25/1,-1/-.25}
+ {\fill[sea] (\x,\y) circle(1.9pt);}
+ \node[clay] at (.61,-.6) {$z=3/4$};
+ \node[slate] at (0,-1.42) {A\quad Permitted slope pairs};
+ \end{scope}
+ \begin{scope}[shift={(1.17cm,-1.84cm)},x=2.08cm,y=1.84cm]
+ \foreach \x in {0,1,2}{
+  \draw[mist] (\x,0)--(\x,2);
+  \node[slate,below] at (\x,0){$\x$};}
+ \foreach \y in {1,2}{
+  \draw[mist] (0,\y)--(2,\y);
+  \node[slate,left] at (0,\y){$\y$};}
+ \draw[slate,->] (0,0)--(2.22,0) node[right]{$z$};
+ \draw[slate,->] (0,0)--(0,2.2) node[above]{$2\rad_{\C}/B^2$};
+ \draw[clay,dashed] (0,0)--(1,1);
+ \draw[sea,dashed] plot[domain=1:2,samples=30] (\x,{\x*(2-\x)});
+ \draw[sea,line width=1.25pt] plot[domain=0:1,samples=30] (\x,{\x*(2-\x)});
+ \draw[clay,line width=1.25pt] (1,1)--(2,2);
+ \fill[ink] (1,1) circle(2.1pt);
+ \node[sea] at (.52,1.22) {$z(2-z)$};
+ \node[clay] at (1.71,1.34) {$z$};
+ \node[slate] at (1,-.42) {B\quad Greatest product difference};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left, each point describes a pair of possible worlds on just one axis. Right, the upper envelope of two competing errors. The corner at $z=1$ is a change of extremiser.}
+\label{fig:hex}
+\end{figure}
+
+\subsection{A numerical design}
+Take $R=4$, $H_i=2$, $K_i=1$ and $\varepsilon_i=1/16$ in one consistent length unit. Then $B=2$, $t^*=1/2$, $D=1/2$ and $D^{\rm end}=17/16$. Substitution gives
+\[
+ \rad_{\C}(\text{entire curves})=\rad_{\C}(\text{chosen pair on each axis})=\frac78,
+ \qquad \rad_{\C}(\text{outer ends})=\frac{799}{512}.
+\]
+The exact centre and four chosen readings improve the worst error by about $44$ per cent relative to using the outer ends. There is still appreciable uncertainty. A result about the best design is quite consistent with a poor absolute determination of energy.
+
+Under $s_u\mapsto\lambda s_u$, $s_v\mapsto s_v/\lambda$, the first $H$ scales by $\lambda$, the first $K$ by $\lambda^{-2}$ and the first $B,D$ by $\lambda^{-1}$. The other axis has the reciprocal changes. Each term in \eqref{eq:risk} is invariant. A bound on focusing must be carried along with the calibration which gave it meaning.
+
+
+\newpage
+\section{Three checks on the physical meaning}\label{sec:check}
+\subsection{Vacuum, and the danger of a clock in the wrong place}
+In Minkowski space take $r=R+u-v$, $q=1$ with all four arm lengths smaller than $R$. The intervals reduce to $\{1\}$ and $\{-1\}$ and \eqref{eq:main} gives zero. In a Schwarzschild exterior of mass parameter $m=GM/c^2$, take the instantaneous static frame at $R>2m$. Here $Ur=0$ and $Sr=\sqrt{1-2m/R}$. The radius is affine along each vacuum segment by \eqref{eq:focus}. The finite estimate is therefore exact and gives $\E=Mc^2$.
+
+Multiplying both parameters by two and forgetting to change the normalisation would turn the flat example into $\C=3/4$. The new inner product is $-1/2$. For tangents of inner product $-\kappa$, the correct expression is $\C=1+2xy/\kappa$. The spurious energy belongs entirely to the choice of units for the two null directions.
+
+\subsection{A universe filled with radiation}
+In a fixed system of geometrical units consider the spatially flat radiation solution
+\[
+ \dd s^2=\eta^2(-\dd\eta^2+\dd\chi^2+\chi^2\dd\Omega^2),
+ \qquad r=\eta\chi,\qquad (\eta,\chi)=(1,1/2)\ \text{at the crossing}.
+\]
+On the two rays $\chi=1/2\pm(\eta-1)$ the affine variable is $s=(\eta^3-1)/3$. Direct differentiation gives $r''=-2r/\eta^6$. We have $(x,y)=(3/2,-1/2)$, $\C=1/4$ and $G\E/c^4=1/16$. Alternatively, contracting the gradient of $\eta\chi$ with the inverse metric gives $\C=\chi^2/\eta^2$ at every point.
+
+For the cuts $\eta=3/4$ and $5/4$ the lengths are $37/192$ and $61/192$. This time the finite data leave a genuine range.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Ray & $P$ & $F$ & $l$ & $r'(0)$ & $h$\\
+\midrule
+Increasing $\chi$ & $3/16$ & $15/16$ & $84/61$ & $3/2$ & $60/37$\\
+Decreasing $\chi$ & $9/16$ & $5/16$ & $-36/61$ & $-1/2$ & $-12/37$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $97/2257\le\C\le1249/2257$. The true value is inside. Replacing the affine lengths by the conformal time differences $1/4,1/4$ would give $l=7/4>5/4=h$ for the first ray. A perfectly admissible solution would appear to violate the energy condition.
+
+\subsection{Passage through a centre}
+Even in flat spacetime, tracing a straight ray through the origin gives a radius of the form $|1+s|$. At $s=-2,0,1$ its values are $1,1,2$. The apparent increase of the secant slopes is caused by the vanishing radius between cuts. The hypothesis on the full segments cannot be tested merely by inspecting the five positive readings.
+
+\newpage
+\section{The relation to earlier investigations}\label{sec:prior}
+The distinction between relations of measure at a point and the grounds for extending them to an unexamined region is an old one. In the concluding part of his lecture on geometry Riemann \cite[part III]{riemann} asks what warrant experience offers when one passes to sufficiently small distances. The question here is narrower. We grant the differential equations and ask how much of their infinitesimal data can be recovered from observations at a distance. The finiteness of the observations enters as a hypothesis on precisely the same footing as a restriction on the matter.
+
+\subsection{Gravity and optical measurements}
+Misner and Sharp's spherical mass and Hayward's invariant formulation give \eqref{eq:energy} and the significance of the threshold $\C=1$ \cite{ms,hay}. The cancellation in \eqref{eq:focus} is the usual radial focusing calculation \cite{jac}. Ori and Gorbonos give the two-variable system and its conserved fluxes \cite{ori}. Gorbonos and Wolansky discuss characteristic data and local successive approximation \cite[p.~5]{gw}. Moschidis treats the two-stream equations and a global problem with an inner reflecting boundary \cite{mos}. Our local argument never passes a stream through a regular centre. Luk and Rodnianski's much broader characteristic theory includes measure-valued null dust and describes the jump in expansion at a shell \cite[Thm.~1.13 and \S10.3]{lr}. This provides an important comparison for the concentration in \S\ref{sec:gap}, whose individual examples remain smooth.
+
+Korzy\'nski and Villa obtain a weighted integral of null stress at first order for a distance comparison \cite[eqs.~(48)--(49)]{kv}. Korzy\'nski and Serbenta bound angular diameter distance by parallax distance under the absence of singular points in an initially parallel bundle \cite[Thm.~III.1 and Cor.~III.3]{ks}. Stock, Di Dio and Durrer investigate Hawking energy on sections of an observer's perturbed cosmological light cone \cite{stock}. In the present problem an area belongs to an orbit of symmetry. This is a stronger starting datum than the angular size of an object of unknown dimensions. Furthermore, both future and past cuts of two congruences enter our experiment. One observer at the crossing could not have received all these observations.
+
+\subsection{Interpolation and recovery}
+The finite-jet conditions for convex extension in Azagra and Mudarra \cite[Cor.~1.11]{am} place the elementary one-dimensional argument of \S7 in a wider context. The continuity argument of \S\ref{sec:holder} is related to convergence of subgradients at a differentiable limit \cite[Lemma~3.5]{km}. To see the classical differentiation problem inside \eqref{eq:model}, add $Kt^2/4$ to a single profile. Its second derivative now has absolute value at most $K/2$, and its central derivative is unchanged. The balance in \eqref{eq:tstar} is consequently familiar from the inequalities of Landau type discussed by Balazard \cite[\S7.3.2, Props.~7.7--7.8]{bal}.
+
+\newpage
+The half-diameter argument is a general principle of optimal recovery \cite[p.~1]{fou}. Estimating a product from inaccurate information has precedents too. Babenko, Parfinovych and Skorokhodov \cite[\S4]{bab} investigate recovery of scalar products of sequences from information about coordinate products. Here one observes the two functions separately. The quantity wanted is a product of derivatives, and positivity constrains how far either derivative can be translated without losing the class of admissible radii.
+
+The proposed contribution lies in the conjunction of three statements. The entire interval determined by the four products is realised by solutions with non-negative null dust. The error for a pair of independently measured radii is exactly the polygonal maximum in \eqref{eq:risk}. Finally, four well-placed noisy measurements attain the same energy guarantee as continuous observation when the common radius and calibrations are known. These are mathematical claims within Einstein gravity. The sources consulted do not settle historical priority for their joint formulation.
+
+\section{What remains to be determined}
+\subsection{A global question}
+Take the example of \S\ref{sec:example} and require a spacetime admitting a complete asymptotically flat initial hypersurface, a regular centre on it and a specified matter evolution. Which portions of the interval survive? A regular centre can introduce positivity restrictions invisible to the two axes. A pair of characteristic strips supplies neither the required centre nor the required exterior. One would need an extension theorem or an obstruction, with the four affine labels preserved. Simply discarding negative masses would leave the principal question untouched, since the whole interval of the example is already non-negative.
+
+\subsection{A question of observation}
+A physically economical experiment would replace affine labels by the readings of a specified network of clocks and frequency comparisons. The errors of \eqref{eq:clock} would then be correlated with the errors of the radii. Even a common uncertainty in the middle radius introduced interior stationary points in \S7. A useful next problem is to determine the sharp risk when the two calibrations have a common bounded drift. The reciprocal boost freedom must first be removed, lest an apparent instrumental error merely redescribe the same experiment.
+
+\subsection{A final distinction}
+If we are given the two infinitesimal changes of area, the energy follows at once. If we are given areas at a distance, what intervenes is matter, and the liberty to distribute it along the rays. The same liberty which makes exact determination impossible also tells us how to place the observations when the concentration of the matter is limited.
+
+In the example with which we began, every outer sphere was smaller than the middle one. The inference that the latter was a maximum failed because the four comparisons gave no account of where the bending of the rays had occurred. It is perhaps worth observing how little has been added in the second inquiry. One bounds the bending, without prescribing its place. Out of that single further hypothesis there arises a distance at which to look.
+
+
+\newpage
+\section*{Appendix. A second computation of the field equations}
+\addcontentsline{toc}{section}{Appendix. A second computation of the field equations}
+The factor of two in the normalisation of the null coordinates can affect every numerical conclusion. For this reason it is useful to give identities which hold before any differential equation is imposed. Write
+\[
+ {\cal A}=X_{uv}+2q,\qquad {\cal B}=Y_{uv}-q/(2X),\qquad
+ D_a=X_{aa}/2-Y_aX_a .
+\]
+For the metric of Lemma~\ref{lem:real} the two nonzero Christoffel symbols intrinsic to the orbit metric are $\Gamma^u_{uu}=q_u/q$ and $\Gamma^v_{vv}=q_v/q$. In addition to those of the unit sphere, the angular couplings are
+\[
+ \Gamma^A_{aB}=(r_a/r)\delta^A_B,\qquad
+ \Gamma^u_{AB}=\frac{rr_v}{2q}\gamma_{AB},\qquad
+ \Gamma^v_{AB}=\frac{rr_u}{2q}\gamma_{AB},
+\]
+where $\gamma$ denotes the unit round metric, capital letters are angular indices and $a=u,v$ without summation. Contracting the curvature gives
+\begin{align*}
+ \operatorname{Ric}_{aa}&=-2(r_{aa}-q_a r_a/q)/r,\\
+ \operatorname{Ric}_{uv}&=-(\log q)_{uv}-2r_{uv}/r,\\
+ \operatorname{Ric}_{AB}&=\{1+(r_u r_v+r r_{uv})/q\}\gamma_{AB}.
+\end{align*}
+Since $G_{\mu\nu}=\operatorname{Ric}_{\mu\nu}-g_{\mu\nu}\operatorname{Scal}/2$, it follows that
+\begin{equation}
+ G_{aa}=-2D_a/X,\qquad G_{uv}={\cal A}/X,\qquad
+ G_{AB}=-\frac{X{\cal B}+{\cal A}/4}{q}\gamma_{AB}.
+ \label{eq:residual}
+\end{equation}
+A further useful check, with $a,b$ distinct in $\{u,v\}$, is
+\[
+ \partial_bD_a=\half\partial_a{\cal A}-Y_a{\cal A}-X_a{\cal B}.
+\]
+These identities remain regular when either expansion vanishes. No division by a vanishing expansion is hidden in the construction.
+
+\subsection*{Reproduction and scope}
+The \href{\paperlink}{companion repository} contains an exact rational implementation, a separate symbolic calculation from the metric and the research record. The \href{\arclink}{interactive edition} plots \eqref{eq:family} against the surface \eqref{eq:energy}. Its vertical coordinate $z$ is $\C$. The figures are mathematical constructions. No astronomical data were fitted.
+
+\noindent\textit{Provenance.} Albert Tan Sin Hon directed the inquiry. OpenAI Codex (GPT-6) assisted with the literature search, derivations, exposition, computational checks and graphics. This working paper invites independent mathematical and physical scrutiny. It has not undergone journal peer review. The arguments, scope and attribution should be checked before any assertion of priority.
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4.8pt plus .7pt minus .6pt}
+\bibitem{ms} C. W. Misner and D. H. Sharp,
+\href{https://cir.nii.ac.jp/crid/1360574093894771712}{Relativistic equations for adiabatic, spherically symmetric gravitational collapse}.
+\emph{Physical Review} \textbf{136} (1964), B571--B576. DOI 10.1103/PhysRev.136.B571.
+
+\bibitem{hay} S. A. Hayward,
+\href{https://arxiv.org/pdf/gr-qc/9408002}{Gravitational energy in spherical symmetry}.
+\emph{Physical Review D} \textbf{53} (1996), 1938--1949. See \S\S II--III, especially (4), (10a)--(10c) and Propositions 1 and 4.
+
+\bibitem{visser} M. Visser, \href{https://arxiv.org/pdf/2211.07835}{Efficient computation of null affine parameters}.
+arXiv:2211.07835, \S5, especially (5.4)--(5.7).
+
+\bibitem{jac} T. Jacobson, \href{https://arxiv.org/pdf/0707.3222}{When is $g_{tt}\,g_{rr}=-1$?}
+arXiv:0707.3222, pp.~2--3, equations (3)--(4).
+
+\bibitem{ori} A. Ori and D. Gorbonos,
+\href{https://arxiv.org/pdf/gr-qc/0612136}{A simplified mathematical model for the formation of null singularities inside black holes I. Basic formulation and a conjecture}.
+arXiv:gr-qc/0612136, \S\S2.2, 3.2--3.3.
+
+\bibitem{mos} G. Moschidis, \href{https://arxiv.org/pdf/1704.08685}{The Einstein--null dust system in spherical symmetry with an inner mirror: structure of the maximal development and Cauchy stability}.
+arXiv:1704.08685, \S1.1, (1.4)--(1.5).
+
+\bibitem{riemann} B. Riemann, \href{https://www.kurims.kyoto-u.ac.jp/EMIS/classics/Riemann/Geom.pdf}{Ueber die Hypothesen, welche der Geometrie zu Grunde liegen}. G\"ottingen lecture (1854), \emph{Plan der Untersuchung} and part III. Transcription by D. R. Wilkins, corrected April 2000.
+
+\bibitem{gw} D. Gorbonos and G. Wolansky, \href{https://arxiv.org/pdf/gr-qc/0612173}{A simplified mathematical model for the formation of null singularities inside black holes II}.
+arXiv:gr-qc/0612173, \S2, p.~5.
+
+\bibitem{lr} J. Luk and I. Rodnianski, \href{https://arxiv.org/pdf/2009.08968}{High-frequency limits and null dust shell solutions in general relativity}.
+arXiv:2009.08968, Theorem 1.13 and \S10.3, p.~88.
+
+\bibitem{kv} M. Korzy\'nski and E. Villa,
+\href{https://arxiv.org/pdf/1912.04988}{Geometric optics in relativistic cosmology: new formulation and a new observable}.
+arXiv:1912.04988, (48)--(49).
+
+\bibitem{ks} M. Korzy\'nski and J. Serbenta,
+\href{https://arxiv.org/pdf/2111.12789}{Testing the null energy condition with precise distance measurements}.
+arXiv:2111.12789, Theorem III.1 and Corollary III.3.
+
+\bibitem{stock} D. Stock, E. Di Dio and R. Durrer, \href{https://arxiv.org/pdf/2305.00711}{The Hawking energy in a perturbed Friedmann--Lema\^itre universe}. arXiv:2305.00711, abstract and \S\S1--2.
+
+\bibitem{am} D. Azagra and C. Mudarra, \href{https://arxiv.org/pdf/1507.03931}{Whitney extension theorems for convex functions of the classes $C^1$ and $C^{1,\omega}$}. arXiv:1507.03931, Theorem 1.10 and Corollary 1.11.
+
+\bibitem{km} J. Kitagawa and R. McCann, \href{https://arxiv.org/pdf/1708.04152}{Free discontinuities in optimal transport}. arXiv:1708.04152, Lemma 3.5, pp.~10--11.
+
+\bibitem{bal} M. Balazard, \href{https://gradmath.org/wp-content/uploads/2020/11/GJM2020_Balazard.pdf}{Autour d'un probl\`eme extr\'emal \'etudi\'e par Edmund Landau}. \emph{Graduate Journal of Mathematics} \textbf{5} (2020), 88--110, especially p.~97.
+
+\bibitem{fou} S. Foucart, \href{https://foucart.github.io/publi/OR_NonlinearQ_v3.pdf}{Optimal algorithms for nonlinear estimation with convex models}. Author's manuscript, \S1, last display on p.~1.
+
+\bibitem{bab} V. F. Babenko, N. V. Parfinovych and D. S. Skorokhodov, \href{https://arxiv.org/pdf/2110.08543}{Optimal recovery of operator sequences}. arXiv:2110.08543, \S4, especially Theorem 8.
+\end{thebibliography}
+\endgroup
+\end{document}

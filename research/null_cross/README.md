@@ -1,0 +1,68 @@
+# Five Spheres and the Weight of Light
+
+**Sharp bounds on spherical energy from finite null data**  
+Albert Tan Sin Hon · Atlas Open Mathematics · Working paper 1.0 · 27 December 2026
+
+[Read the illustrated paper](Five_Spheres.pdf) · [Edit the LaTeX](Five_Spheres.tex) · [Rotate the energy surface and play](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/) · [Research question](https://github.com/Albertito-AI/atlas-open-mathematics/issues/40) · [Sources and limitations](sources.md)
+
+A round sphere has areal radius 10. One calibrated affine unit earlier and later on **each** of two radial light directions, the radius is 9. Must the middle sphere be at a maximum?
+
+Both a flat neighbourhood and a future trapped sphere fit these readings. To see why, hold all five points fixed on the two plots in the interactive edition. Move the tangent on one plot without moving the tangent on the other. A change in the distribution of focusing between the readings changes the energy assigned to the crossing. The proof that a spacetime can realise each pair of tangents is the crucial step.
+
+## What the paper claims
+
+The spacetime is smooth, four-dimensional and spherically symmetric. The radius stays positive throughout both segments. The two future light tangents have inner product −2 at their crossing. Affine lengths equal the speed of light times the calibrated affine intervals. Ordinary timestamps alone need not give these lengths.
+
+* **Theorem 1** gives the exact energy interval for any compatible five radii. It also gives a rejection test for incompatible data. Lemma 2 constructs the metric and non-negative radiation streams locally.
+* **Theorem 4 and Proposition 5** separate concentration of focusing from conditions that yield stable estimates. The exterior radius curves can agree exactly outside an arbitrarily short gap.
+* **Theorem 6** gives the sharp worst-case error with bounded focusing and bounded absolute errors. For strictly positive error bounds, four strategically placed readings and the exact central radius match continuous noisy observation in worst-case accuracy. This statement concerns calibrated intervals with known bounds. Additional data can still help a particular observer.
+* The result concerns the Misner–Sharp energy of a sphere. It proves no global result about a regular centre or an event horizon. No new force or modification of general relativity is assumed.
+
+## Reproduce
+
+Run from the repository root using Python 3.10 or newer. The first two commands need only the standard library.
+
+```sh
+python3 -B -m unittest discover -s tests -p 'test_null_cross.py' -v
+python3 -B -m unittest discover -s tests -v
+python3 -B research/null_cross/check_tensor.py
+```
+
+The third command uses SymPy 1.14.0. It recomputes the Einstein tensor from Christoffel symbols for two metrics. The [reference implementation](bounds.py) accepts integers and rational inputs, with no silent rounding. It raises an error if a requested square root cannot be expressed as a rational number. See the [test cases](../../tests/test_null_cross.py).
+
+```python
+from fractions import Fraction
+from research.null_cross.bounds import Axis, secants, compactness_interval, minimax
+
+rates = secants(9, 10, 9, 1, 1)
+assert compactness_interval(rates, rates) == (0, 2)
+arm = Axis(2, 1, Fraction(1, 16))
+assert arm.spacing() == Fraction(1, 2)
+assert minimax(4, arm, arm) == Fraction(7, 8)
+assert minimax(4, arm, arm, endpoints=True) == Fraction(799, 512)
+```
+
+Multiply a compactness or its absolute error by $c^4R/(2G)$ for joules. Compile twice in this directory with `pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape Five_Spheres.tex`. All figures, mathematics and references are in that file. The tested build used pdfTeX 1.40.26, the LaTeX format dated 2024-11-01 and Palatino with embedded fonts. The supplied PDF has 19 pages. Binary identity across TeX environments is not assumed.
+
+## Transfer exercise
+
+Two axes have equal radius 12 at the crossing and unit affine spacings. The earlier and later radii are 12 and 12 on the first axis, 11 and 10 on the second. Which energy is forced? Can the sign of the second expansion be recovered? What happens to the energy if you double both affine spacings while keeping the required normalisation?
+
+<details>
+<summary>Check the reasoning</summary>
+
+The first derivative vanishes. The other can be anywhere in [−2, 1]. Compactness is exactly 1 and the energy is $6c^4/G$ in the corresponding length units. Doubling the physical spacings in a new, correctly calibrated experiment halves the derivative intervals. The first still vanishes. A common rescaling of both coordinate parameters on the same physical rays instead changes their inner product and calls for the normalisation correction in §14.
+
+</details>
+
+## Research status
+
+[Question revision 1](problem.json) · [Checks, attribution and disagreements](record.md)
+
+| Dimension | Status |
+| --- | --- |
+| Verification | Written proofs with finite exact and symbolic checks. No proof assistant or independent human referee has certified the claims. |
+| Novelty | Established energy and focusing laws. The finite-data realisation and minimax theorems are proposed contributions. Priority is open. |
+| Publication | Public working paper. No journal submission, acceptance or peer review is asserted. |
+
+Project direction by Albert Tan Sin Hon. OpenAI Codex (GPT-6) assisted with investigation, proofs, writing, figures, software and tests. Original explanatory materials follow the [repository content licence](../../LICENSE-CONTENT.md) and original code the [MIT licence](../../LICENSE).
