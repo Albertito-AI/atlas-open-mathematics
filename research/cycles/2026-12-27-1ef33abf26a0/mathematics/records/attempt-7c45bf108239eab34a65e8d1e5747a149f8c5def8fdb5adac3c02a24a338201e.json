@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "certificate": {
+      "determinant": "-15"
+    },
+    "solution": [
+      "-6",
+      "-7"
+    ],
+    "status": "unique"
+  },
+  "case": {
+    "A": [
+      [
+        3,
+        -6
+      ],
+      [
+        -2,
+        -1
+      ]
+    ],
+    "b": [
+      24,
+      19
+    ],
+    "id": "case-f37e88bb4ff0625a1d336ed381327d0a2c1877636caf4d02ff21ec2fd96d729f",
+    "kind": "unique"
+  },
+  "epistemic_status": "exact_certificate_verified",
+  "id": "attempt-7c45bf108239eab34a65e8d1e5747a149f8c5def8fdb5adac3c02a24a338201e",
+  "live_model": false,
+  "method": "predetermined_exact_solver",
+  "novelty": "known_mathematics",
+  "phase": "public_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": true,
+    "reason": "exact substitution and nonzero determinant prove a unique solution"
+  }
+}
