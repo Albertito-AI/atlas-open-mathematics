@@ -3,7 +3,7 @@
 **Sharp bounds on spherical energy from finite null data**  
 Albert Tan Sin Hon · Atlas Open Mathematics · Working paper 2.0 · 27 December 2026
 
-[Read the illustrated PDF](Five_Spheres_v2.pdf) · [LaTeX source](Five_Spheres_v2.tex) · [Try both experiments](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/) · [Source audit](sources.md) · [Question](problem.json) · [Research record](record.md) · [Archived version 1.0](https://zenodo.org/records/25683499)
+[Zenodo 2.0 · DOI 10.5281/zenodo.25684170](https://zenodo.org/records/25684170) · [Read the illustrated PDF](Five_Spheres_v2.pdf) · [LaTeX source](Five_Spheres_v2.tex) · [Try both experiments](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/) · [Source audit](sources.md) · [Question](problem.json) · [Research record](record.md) · [Archived version 1.0](https://zenodo.org/records/25683499)
 
 Two light fronts meet on a round sphere. On each front, an earlier and a later sphere have smaller area. The middle radius might seem to be a maximum. Even a flat neighbourhood of the crossing can give these readings. The missing information lies in how the light fronts were focused between the cuts.
 
