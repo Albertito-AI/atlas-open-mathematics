@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which questions decide the sign? · Five Spheres VIII</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f7f6f1;font:16px/1.55 system-ui,sans-serif}main{width:min(1080px,94%);margin:2em auto}
+header{border-top:3px solid #006b69;padding-top:1em}h1,h2{font:normal clamp(30px,4vw,50px)/1.14 Georgia,serif;margin:.6em 0 .3em}h2{font-size:clamp(24px,3vw,32px)}small,.tag{font:bold 12px/1.6 system-ui;letter-spacing:1.4px;text-transform:uppercase;color:#006b69}p{margin:.4em 0 1em}
+nav,.keys{display:flex;gap:.45em;flex-wrap:wrap}button{border:1px solid #b4c4c9;color:inherit;background:white;padding:.7em .95em;border-radius:4px;font:600 14px/1.24 system-ui;cursor:pointer}
+button:hover{border-color:#006b69}button[aria-pressed=true]{background:#006b69;color:white;border-color:#006b69}button:focus-visible,input:focus-visible{outline:3px solid #b95a32;outline-offset:2px}
+article{background:white;border:1px solid #d4dedd;margin:1em 0;padding:clamp(14px,3vw,35px)}section{display:grid;gap:1.5em;grid-template-columns:1.8fr 1fr;align-items:start}
+aside{background:#eaf4f2;padding:1.15em;border-top:3px solid #006b69}aside strong{font:normal 27px/1.3 Georgia;display:block;margin:.3em 0;color:#006b69}
+label,output{font-weight:600}output{float:right}input{display:block;width:100%;accent-color:#006b69;margin:1em 0 1.4em}canvas{width:100%;height:312px;display:block}
+.legend{font-size:14px;margin-bottom:.4em;font-weight:600}.legend span{display:inline-block;margin-right:1em}.note,footer,details,aside p{font-size:14px;color:#405569}details{padding-top:1em;margin-top:1.25em;border-top:1px solid #cad8dc}summary{cursor:pointer;font-weight:650;color:#152d42}details p{margin-top:.8em}#reset{margin-left:auto}a{color:#006b69}.keys button{width:40px;padding:9px 1px}.keys{margin-bottom:1em}#out{border-top:1px solid #c1d8d7;padding-top:1em}
+@media(max-width:760px){section{grid-template-columns:1fr}main{margin-top:1em}canvas{height:255px}#reset{margin-left:0}nav button{flex:1 0 auto}aside{padding:1em}}
+</style>
+<main><header><span class="tag">Atlas Open Mathematics &nbsp; / &nbsp; Five Spheres VIII</span>
+<h1>Which questions decide the sign?</h1>
+<p>Try four experiments on what an observer can learn. The calculations run on this device.</p></header>
+<nav aria-label="Experiment"></nav>
+<article><small id="num"></small><h2 id="title"></h2><p id="intro"></p>
+<section><div><div class="legend" id="legend"></div><canvas id="c" role="img" aria-label="Experiment graph"></canvas><div class="note" id="caption"></div></div>
+<aside><div id="controls"></div><div id="out" aria-live="polite"></div></aside></section>
+<details><summary>Mathematics and limits</summary><p id="explain"></p></details></article>
+<footer>Albert Tan Sin Hon · 28 December 2026 · Working papers for scrutiny<br>Original text and diagrams CC BY 4.0 · Code MIT · <a href="https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v8">Source and derivations</a> · <a href="https://doi.org/10.5281/zenodo.25683498">Series</a></footer></main>
+<script>
+const $=x=>document.getElementById(x),teal='#006b69',red='#a44225',navy='#152d42',G=$('c'),ctx=G.getContext('2d');
+const tabs=['Identity','Hydrogen','Lensing','Angular powers'];
+let tab=0,seen,mode;
+const data={"z": [700, 705, 710, 715, 720, 725, 730, 735, 740, 745, 750, 755, 760, 765, 770, 775, 780, 785, 790, 795, 800, 805, 810, 815, 820, 825, 830, 835, 840, 845, 850, 855, 860, 865, 870, 875, 880, 885, 890, 895, 900, 905, 910, 915, 920, 925, 930, 935, 940, 945, 950, 955, 960, 965, 970, 975, 980, 985, 990, 995, 1000, 1005, 1010, 1015, 1020, 1025, 1030, 1035, 1040, 1045, 1050, 1055, 1060, 1065, 1070, 1075, 1080, 1085, 1090, 1095, 1100, 1105, 1110, 1115, 1120, 1125, 1130, 1135, 1140, 1145, 1150, 1155, 1160, 1165, 1170, 1175, 1180, 1185, 1190, 1195, 1200, 1205, 1210, 1215, 1220, 1225, 1230, 1235, 1240, 1245, 1250, 1255, 1260, 1265, 1270, 1275, 1280, 1285, 1290, 1295, 1300, 1305, 1310, 1315, 1320, 1325, 1330, 1335, 1340, 1345, 1350, 1355, 1360, 1365, 1370, 1375, 1380, 1385, 1390, 1395, 1400, 1405, 1410, 1415, 1420, 1425, 1430, 1435, 1440, 1445, 1450, 1455, 1460, 1465, 1470, 1475, 1480, 1485, 1490, 1495, 1500], "X": [[0.00125867, 0.00129788, 0.00133938, 0.00138336, 0.00143003, 0.00147961, 0.00153234, 0.00158851, 0.0016484, 0.00171235, 0.00178071, 0.00185388, 0.00193229, 0.00201641, 0.00210676, 0.00220391, 0.00230848, 0.00242113, 0.00254262, 0.00267372, 0.00281533, 0.00296836, 0.00313385, 0.00331289, 0.00350665, 0.00371642, 0.00394354, 0.00418947, 0.00445576, 0.00474405, 0.0050561, 0.00539376, 0.00575898, 0.00615382, 0.00658046, 0.00704118, 0.00753837, 0.00807452, 0.00865226, 0.00927431, 0.00994351, 0.01066281, 0.01143529, 0.01226411, 0.01315259, 0.01410411, 0.01512221, 0.01621051, 0.01737275, 0.01861278, 0.01993453, 0.02134207, 0.02283953, 0.02443115, 0.02612126, 0.02791426, 0.02981464, 0.03182695, 0.03395582, 0.0362059, 0.03858191, 0.04108861, 0.04373079, 0.04651322, 0.04944073, 0.0525181, 0.05575012, 0.05914154, 0.06269706, 0.06642133, 0.07031894, 0.07439438, 0.07865205, 0.08309623, 0.08773109, 0.09256063, 0.09758872, 0.10281905, 0.1082551, 0.11390018, 0.11975738, 0.12582954, 0.13211927, 0.13862893, 0.14536059, 0.15231605, 0.15949682, 0.1669041, 0.17453876, 0.18240135, 0.1904921, 0.19881087, 0.20735718, 0.21613018, 0.22512865, 0.234351, 0.24379526, 0.25345905, 0.26333962, 0.27343383, 0.28373811, 0.2942485, 0.30496066, 0.31586979, 0.32697071, 0.33825782, 0.34972511, 0.36136614, 0.37317406, 0.38514161, 0.3972611, 0.40952444, 0.4219231, 0.43444815, 0.44709025, 0.45983965, 0.4726862, 0.48561933, 0.49862811, 0.5117012, 0.52482691, 0.53799315, 0.55118751, 0.56439725, 0.57760929, 0.59081028, 0.60398657, 0.61712428, 0.63020933, 0.64322742, 0.65616413, 0.66900492, 0.68173517, 0.69434026, 0.70680558, 0.7191166, 0.73125892, 0.74321832, 0.75498084, 0.76653279, 0.77786088, 0.78895222, 0.79979442, 0.81037564, 0.82068465, 0.83071088, 0.8404445, 0.84987645, 0.85899853, 0.86780343, 0.87628476, 0.88443713, 0.89225616, 0.89973857, 0.90688215, 0.91368583, 0.9201497, 0.92627502, 0.93206426, 0.93752108, 0.94265034], [0.00172335, 0.00177527, 0.00183015, 0.00188823, 0.00194976, 0.00201504, 0.00208437, 0.00215809, 0.00223658, 0.00232026, 0.00240956, 0.002505, 0.0026071, 0.00271647, 0.00283375, 0.00295965, 0.00309495, 0.00324049, 0.0033972, 0.00356607, 0.00374819, 0.00394475, 0.00415701, 0.00438636, 0.00463426, 0.00490232, 0.00519222, 0.0055058, 0.005845, 0.00621187, 0.0066086, 0.00703751, 0.00750103, 0.00800175, 0.00854236, 0.00912569, 0.0097547, 0.01043249, 0.01116226, 0.01194736, 0.01279127, 0.01369756, 0.01466997, 0.01571231, 0.01682853, 0.01802268, 0.01929894, 0.02066155, 0.02211489, 0.02366339, 0.02531158, 0.02706407, 0.02892552, 0.03090066, 0.03299425, 0.0352111, 0.03755603, 0.04003388, 0.04264949, 0.04540766, 0.0483132, 0.05137084, 0.05458525, 0.05796104, 0.06150272, 0.06521468, 0.0691012, 0.0731664, 0.07741424, 0.0818485, 0.08647279, 0.09129048, 0.09630472, 0.10151843, 0.10693426, 0.1125546, 0.11838154, 0.12441689, 0.13066215, 0.1371185, 0.14378681, 0.15066759, 0.15776103, 0.16506698, 0.17258493, 0.18031403, 0.18825309, 0.19640056, 0.20475454, 0.2133128, 0.22207276, 0.23103151, 0.24018583, 0.24953217, 0.25906666, 0.26878514, 0.27868318, 0.28875603, 0.29899871, 0.30940595, 0.31997225, 0.33069187, 0.34155885, 0.35256702, 0.36370998, 0.37498116, 0.38637379, 0.39788093, 0.40949547, 0.42121013, 0.43301748, 0.44490993, 0.45687975, 0.46891905, 0.48101981, 0.49317388, 0.50537294, 0.51760855, 0.52987213, 0.54215496, 0.55444817, 0.56674276, 0.57902959, 0.59129937, 0.60354267, 0.61574993, 0.62791144, 0.64001736, 0.65205772, 0.66402243, 0.67590128, 0.68768395, 0.69936004, 0.71091906, 0.72235045, 0.73364363, 0.74478798, 0.7557729, 0.76658782, 0.77722222, 0.78766569, 0.79790797, 0.80793893, 0.81774871, 0.82732767, 0.8366665, 0.84575624, 0.85458836, 0.86315477, 0.87144792, 0.87946085, 0.88718722, 0.89462142, 0.9017586, 0.90859474, 0.91512674, 0.92135245, 0.92727076, 0.93288161, 0.93818614, 0.94318661]], "r": [[1057.491202806985, 0.03343769027724571, 143.2052479722599, 0.00013742593431352972, 0.020474926968633497, 0.11975738036961299], [1065.290258741134, 0.02657869195399666, 113.82987701876404, 0.00019774820387819363, 0.020249770052627434, 0.1437868064484584]]};
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+const range=(name,a,b,val,d)=>'<label for="s">'+name+'</label><output id="o"></output><input type="range" id="s" min="'+a+'" max="'+b+'" step="'+d+'" value="'+val+'">';
+function graph(lo,hi,low,high,xlab,ylab,curves,mark){
+ let w=G.clientWidth,h=G.clientHeight,d=window.devicePixelRatio||1;G.width=w*d;G.height=h*d;ctx.scale(d,d);
+ const X=x=>48+(w-68)*(x-lo)/(hi-lo),Y=y=>h-46-(h-72)*(y-low)/(high-low);
+ function line(pts,c,l,dash=[]){ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=l;ctx.setLineDash(dash);pts.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)));ctx.stroke();ctx.setLineDash([])}
+ ctx.font='12px system-ui';ctx.fillStyle=navy;ctx.fillText(ylab,2,13);ctx.textAlign='right';
+ for(let i=0;i<=4;i++){let y=low+i*(high-low)/4;line([[lo,y],[hi,y]],'#d5e1e4',1);ctx.fillText(+y.toFixed(2),41,Y(y)+4)}
+ ctx.textAlign='center';for(let i=0;i<=4;i++){let x=lo+i*(hi-lo)/4;ctx.fillText(+x.toFixed(2),X(x),h-27)}
+ ctx.fillText(xlab,(w+28)/2,h-4);
+ if(mark!==null)line([[mark,low],[mark,high]],'#748894',1,[3,4]);
+ for(const [pts,c,l,dash] of curves){line(pts,c,l,dash);for(const [x,y] of pts)if(x===mark||tab===0){ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(x),Y(y),3.5,0,7);ctx.fill()}}
+ G.setAttribute('aria-label',ylab+' against '+xlab+'. '+$('caption').textContent);
+}
+function setup(i){
+ tab=i;seen=new Set([1,2,3,4]);mode=false;
+ document.querySelectorAll('nav .tab').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('num').textContent='Experiment 0'+(i+1)+' / 04';
+ let [title,intro,fields,why]=[
+ ['Can you decide the sign?','Choose coordinates to measure. Each answer is zero. Two different sequences can still fit that exact record.','<div class="keys">'+seq(12,j=>'<button data-q="'+(j+1)+'">'+(j+1)+'</button>').join('')+'</div><button id="next">Ask the next question</button><p></p>', 'For a sequence of norm at most one the target is √3 times the sum of 2⁻ʲ xⱼ. Set measured coordinates to zero. On the others choose xⱼ proportional to ±2⁻ʲ with total squared norm one. This gives both extreme values. The bounds include the entire infinite tail.'],
+ ['A changing supply of electrons','Compare the free electron fraction as two universes expand.',range('Redshift',700,1500,1100,5),'Two pure-hydrogen integrations use the same atomic inputs and evolve their own matter temperature and electron fraction. The total dust fractions are 0.3 and (2 − 4R)/3 with R = 0.00009. Each ruler uses its own drag root. These synthetic controls illustrate a difference. They are separate from the existence proof.'],
+ ['The same shear from different distances','Two power laws have opposite acceleration signs. Switch from distance to normalised shear and watch the curves coincide.',range('Magnitude of q₀',.05,.8,.28,.01)+'<button id="swap">Show shear ratios</button><p></p>','Set t = 1 + z. H = t^(1 − e) or t^(1 + e). At lens redshift 0.25, divide 1 − χ(lens)/χ(source) by its value at source redshift 1. The constant factor cancels. These models lie outside the positive future vacuum theorem.'],
+ ['How far can an angular mode see?','Increase the angular order to see why mathematical recovery can be experimentally difficult.',range('Angular order',2,256,32,1),'The model has a constant unit Weyl potential and k times distance equal to 6. The raw estimate takes the order-th root of the absolute transfer times the odd double factorial. The corrected estimate also removes the leading angular weight. The calculation uses logarithms to avoid underflow.']
+ ][i];
+ $('title').textContent=title;$('intro').textContent=intro;$('controls').innerHTML=fields;$('explain').textContent=why;
+ document.querySelectorAll('input').forEach(e=>e.oninput=draw);
+ if(!i){document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let k=+b.dataset.q;seen.has(k)?seen.delete(k):seen.add(k);draw()});$('next').onclick=()=>{let j=1;while(seen.has(j))j++;if(j<=12)seen.add(j);draw()}}
+ if(i===2)$('swap').onclick=()=>{mode=!mode;draw()};
+ draw()
+}
+function angular(n){
+ let term=1,sum=1/(n*(n+1)),df=0;
+ for(let j=1;j<60;j++){term*=-18/(j*(2*n+2*j+1));sum+=term/((n+2*j)*(n+2*j+1))}
+ for(let j=1;j<=n;j++)df+=Math.log10(2*j+1)
+ return [6*Math.abs(sum)**(1/n),6*Math.abs(sum*n*(n+1))**(1/n),n*Math.log10(6)+Math.log10(Math.abs(sum))-df]
+}
+function draw(){
+ const v=tab?+$('s').value:seen.size;if(tab)$('o').value=v;
+ const legend=(a,b)=>$('legend').innerHTML='<span style="color:'+teal+'">━ '+a+'</span><span style="color:'+red+'">┅ '+b+'</span>';
+ const say=(a,b,d)=>{$('out').innerHTML='<strong>'+a+'</strong><p>'+b+'</p>';$('caption').textContent=d};
+ if(tab===0){
+    for(const b of document.querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',seen.has(+b.dataset.q));
+    $('next').disabled=v===12;
+    const r=Math.sqrt(1-[...seen].reduce((sum,j)=>sum+3*4**(-j),0));
+    let curve=seq(13,j=>[j+1,seen.has(j+1)?0:Math.sqrt(3)*2**(-j-1)/r]);
+    legend('Positive witness','Negative witness');say('±'+r.toFixed(7),v+' of 12 selectable coordinates measured. These are the largest opposite target values compatible with all answers.','Selected coordinates are zero in both sequences. Coordinate 13 and all later ones remain available even after all twelve questions.');
+    graph(1,13,-1,1,'Coordinate index','Value in each compatible sequence',[[curve,teal,2],[curve.map(([x,y])=>[x,-y]),red,2,[5,4]]],null);
+ }else if(tab===1){
+    let j=(v-700)/5,x=data.X.map(r=>r[j]);legend('Accelerating','Coasting');say((100*x[0]).toFixed(3)+'% vs '+(100*x[1]).toFixed(3)+'%','Free electrons per hydrogen nucleus. Sound horizons are '+data.r.map(r=>r[2].toFixed(2)).join(' and ')+' Mpc.','Each point is sampled from a separate integration. Redshift increases towards earlier times.');
+    graph(700,1500,0,1,'Redshift','Free electron fraction',data.X.map((r,m)=>[r.map((y,j)=>[data.z[j],y]),m?red:teal,2.5,m?[6,4]:[]]),v)
+ }else if(tab===2){
+    $('swap').textContent=mode?'Show distances':'Show shear ratios';
+    const f=(e,z)=>Math.expm1(e*Math.log1p(z))/e,ratio=(e,z)=>(1-f(e,.25)/f(e,z))/(1-f(e,.25)/f(e,1));
+    const curves=[v,-v].map((e,m)=>[seq(177,j=>[.25+j/64,(mode?ratio:f)(e,.25+j/64)]),m?red:teal,m?2:3,m?[6,4]:[]]);
+    legend('Accelerating','Decelerating');say((mode?ratio:f)(v,3).toFixed(5)+' vs '+(mode?ratio:f)(-v,3).toFixed(5),mode?'Normalised shear at source redshift 3. Both curves are the same.':'Comoving distances at source redshift 3 in units of c/H₀.',mode?'The common foreground factor disappears after normalisation.':'The two models have the same present expansion rate.');
+    graph(.25,3,0,mode?1.8:2.6,'Source redshift',mode?'Normalised shear':'Comoving distance',curves,null)
+ }else{
+    const [r,p,l]=angular(v);legend('Corrected estimate','Raw root');
+    say(p.toFixed(5),'Corrected estimate of 6. The absolute transfer has base-ten logarithm '+l.toFixed(2)+'.','The horizontal line marks the true value. Higher orders improve the estimate while the measured signal fades.');
+    graph(2,256,1,6.4,'Angular order','Recovered distance × wavenumber',[[[[2,6],[256,6]],navy,1,[3,4]],[seq(255,j=>[j+2,angular(j+2)[1]]),teal,2],[seq(255,j=>[j+2,angular(j+2)[0]]),red,2,[5,4]]],v)
+ }
+}
+let nav=document.querySelector('nav');tabs.forEach((n,j)=>{let b=document.createElement('button');b.className='tab';b.dataset.i=j;b.textContent='0'+(j+1)+'   '+n;b.onclick=()=>setup(j);nav.appendChild(b)});
+let reset=document.createElement('button');reset.id='reset';reset.textContent='Reset';reset.onclick=()=>setup(tab);nav.appendChild(reset);
+setup(0);window.addEventListener('resize',draw)
+</script></html>

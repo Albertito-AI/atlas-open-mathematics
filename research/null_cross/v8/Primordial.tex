@@ -1,0 +1,164 @@
+\bpage{A boundary condition at the beginning}\label{early}
+A time chosen very early is still a time chosen. I shall prescribe the growing perturbation at the singular end itself. There the streaming speed of every massive particle of nonzero momentum tends to one. The scattering rate of the photons, on the other hand, becomes infinite. Both facts enter the proof.
+
+Use the matter of \S\ref{model} and the scalar synchronous convention of Ma and Bertschinger \cite[eqs.~(21), (22), (42)]{mb}. A dot denotes conformal time differentiation. For a mode $k>0$ put
+\[
+ J=\dot a=a^2H,\quad \HH=J/a,\quad D=a\partial_a,\quad
+ Y=h+6(\eta-\eta_*),\qquad \eta_*=-1 .
+\]
+Here and below the angular fields are bounded continuous functions of direction, and for the gas also of physical momentum at each positive time. The geodesic marker fixes the time slicing by $\theta_c=0$. We set $h(0)=0$ to fix the remaining scalar spatial freedom. In present critical density units write
+\[
+ U=a^4\delta\rho,\qquad \Sigma=a^4\sum_i(\rho_i+p_i)\sigma_i .
+\]
+Here $\delta\rho$ is total and $\sigma_i$ has the sign in their equation (22). A cosmological constant has no perturbation. I use the energy constraint and the traceless spatial equation first,
+\begin{equation}
+\begin{aligned}
+ Dh&=(2a^2k^2\eta+3U)/J^2,\\
+ D^2Y+(1+D\log J)DY&=(2a^2k^2\eta-9\Sigma)/J^2 .
+\end{aligned}\label{earlymetric}
+\end{equation}
+We shall recover the other equations by conservation.
+
+\begin{theorem}[Regular growing column]\label{regular}
+For the early opacity $K=\kappa/a^2$, $\kappa>0$, there is a unique solution near zero with $h,Y,Dh,DY=O(a^2)$ and with the vanishing retarded species data specified below. It has the adiabatic coefficients \eqref{mode}. Its state at a sufficiently small positive scale factor is analytic in the background profile in the ball of \S\ref{model}. The estimates hold locally uniformly for bounded $k$. After removal of the common $k^2$ factor from the induced fields the solution extends analytically to $k=0$ in the variables used below.
+\end{theorem}
+The fixed datum is the limiting curvature amplitude. The coefficients of the growing solution depend on the free radiation fraction.
+
+\bpage{The freely streaming matter}
+Write $w^2=a^2+(1-a^2)x$, $\beta=\sqrt{x}/w$ and $\Dop=p\partial_p=2x(1-x)\partial_x$. For the directional cosine $\xi$ let $\av{A}=\frac12\int_{-1}^1 A\,\dd\xi$. With $P_\ell$ the Legendre polynomials put
+\[
+ T^0=-h/6-YP_2(\xi)/3,\qquad
+ S=\dot T^0=\dot\eta-(\dot h+6\dot\eta)\xi^2/2 .
+\]
+If $f_0$ is the unperturbed momentum density, write $\delta f=-p f'_0 T$ and $Q=\Dop T$. The collisionless equation \cite[eqs.~(39), (40), (55), (56)]{mb} and its momentum derivative at fixed metric give
+\begin{align*}
+ (J\partial_a+ik\xi\beta)T&=S,\\
+ (J\partial_a+ik\xi\beta)Q&=-ik\xi\beta(1-\beta^2)T .
+\end{align*}
+Integrate from zero with zero data. Additional free massless radiation has brightness satisfying the first equation with speed one and source $4S$. The phase in the propagator from $s$ to $a$ is
+\[
+ -ik\xi\int_s^a\frac{\beta(b,x)}{J(b)}\,\dd b .
+\]
+Differentiation under this integral is justified by $|\Dop\beta|=|\beta(1-\beta^2)|\le1$. Although the speed has no joint limit at $a=x=0$, the phase vanishes uniformly as $a\to0$.
+
+On $0<a\le a_*<1/2$ use the metric norm
+\[
+ M=\sup a^{-2}(|h|+|Y|+|Dh|+|DY|).
+\]
+Since $J$ stays away from zero and $0\le\beta\le1$, the integrating factor gives $T=T^0+O(|k|Ma^3)$ and $Q=O(|k|Ma^3)$ uniformly in angle and physical momentum.
+
+Integration by parts in momentum gives the gas terms
+\begin{align*}
+ U_g&=\int w\av{(3+\beta^2)T+Q}\,\dd\mu,\\
+ \Sigma_g&=-\int w\beta^2\av{(\xi^2-1/3)[(5-\beta^2)T+Q]}\,\dd\mu .
+\end{align*}
+Indeed the radial number element is proportional to $p^2\dd p$. Moving $-p f'_0$ onto its weight adds three plus the logarithmic derivative of that weight. For energy and stress these derivatives are $\beta^2$ and $2-\beta^2$. The boundary terms vanish. The density of the geodesic marker has contrast $\delta_c=-h/2$.
+
+\bpage{Separating the rapid scattering}
+Use the angular convention $A_\ell=i^\ell\av{P_\ell A}$ for photon brightness $F$ and polarisation $G$. Thus $\delta_\gamma=F_0$ and $\theta_\gamma=3kF_1/4$. Put $R_b=L_ba$ with $L_b=3\Omega_b/(4\Omega_\gamma)$, $K=a n_e\sigma_T c/H_0$, $\Pi=F_2+G_0+G_2$ and $V_i=\theta_i/k$. The elastic Thomson equations with zero intrinsic baryon pressure are \cite[eqs.~(59), (60), (63), (66)]{mb}
+\begin{align*}
+ \dot F+ik\xi F&=4S+K[-F+F_0-4i\xi V_b-\Pi P_2/2],\\
+ \dot G+ik\xi G&=K[-G+\Pi(1-P_2)/2],\\
+ \dot\delta_b&=-k V_b-\dot h/2,\qquad
+ \dot V_b=-\HH V_b+K(V_\gamma-V_b)/R_b .
+\end{align*}
+The collision term has zero intensity monopole. The exchanged momenta cancel with weights $4\rho_\gamma/3$ and $\rho_b$. A first variation of the scattering rate multiplies a vanishing background collision term. The homogeneous rate itself must still be computed in each universe. The temperature used in that calculation enters the perturbation equations through the opacity only. This approximation neglects recoil, thermal pressure and perturbations of the energy of binding.
+
+To exhibit this cancellation in the evolution, set
+\[
+ W=V_\gamma+R_bV_b,\quad U_v=V_\gamma-V_b,\quad
+ g_v=k(F_0-2F_2)/4 .
+\]
+Since $\dot R_b=\HH R_b$, the exact equations reduce to
+\begin{align*}
+ \dot W&=g_v,\qquad \dot F_0=-2\dot h/3-4kV_\gamma/3,\\
+ \dot U_v+\left[K(1+R_b^{-1})+\frac{\HH}{1+R_b}\right]U_v
+ &=g_v+\frac{\HH W}{1+R_b}.
+\end{align*}
+In particular $V_b=(W-U_v)/(1+R_b)$ and $V_\gamma=W-R_b V_b$.
+
+Take continuous angular fields with the uniform norm. Set $Z=(F_{\ge2},G)$ where $F_{\ge2}=F-F_0+4i\xi V_\gamma$. Its collision term is $-K(I-\mathcal P)Z$, where
+\[
+ \mathcal P Z=\tfrac12\Pi(-P_2,1-P_2),\qquad
+ \mathcal P^2=\tfrac7{10}\mathcal P .
+\]
+In extracting $\Pi$ again one obtains the three coefficients $1/10$, $1/2$ and $1/10$. Consequently $10\mathcal P/7$ is a projection. Its range decays at rate $3K/10$ and its kernel at rate $K$ under scattering alone. This separation is exact even for the infinite hierarchy.
+
+\bpage{The regular solution of the scattering equations}
+Keep the metric fixed for the moment. The equation for the remaining angular fields is
+\[
+ J\partial_a Z+K(I-\mathcal P)Z
+ =-\tfrac43\dot Y(P_2,0)+k\mathcal L(F_0,V_\gamma,Z).
+\]
+The operator $\mathcal L$ is bounded in the uniform norm. It multiplies the reconstructed fields by $-i\xi$ and removes the first two projections in the intensity. All integrals start at zero with no incoming homogeneous component.
+
+The damping kernels for $Z$ on its two fixed subspaces, and for $U_v$, from $s$ to $a$ are bounded by
+\[
+ C\exp[-c(a-s)/a^j],\qquad
+ j=2\ \text{for } Z,\quad j=3\ \text{for } U_v .
+\]
+Indeed $\Re(1/J)$ stays strictly positive even for sufficiently small complex changes of the weights. Integrate the real part of each decay rate divided by $J$ from $s$ to $a$. A source $O(s^r)$ in the scale factor equation, $r\ge0$, therefore produces $O(a^{r+j})$.
+
+For bounded continuous retarded fields these estimates first give $W=O(a)$, $U_v=O(a^3)$ and then $F_0,Z=O(a^2)$. Thus no bounded solution with the stated data escapes the following norm. Take trial $F_0,Z$ of norm $M_1=\sup a^{-2}(|F_0|+\norm{Z})$. Compute $W$ and then $U_v$ by integration. These are $O(|k|M_1a^3)$ and $O(|k|M_1a^5)$. Update $F_0,Z$ by their integrals. Differences of inputs of norm $m$ give output differences bounded pointwise by $Cma^4$ for bounded $k$. The map contracts for small $a_*$, yielding $M_1\le CM$. In particular
+\[
+ F_0=-2h/3+O(k^2Ma^4),\quad
+ \delta_b=-h/2+O(k^2Ma^4),\quad Z=O(Ma^3).
+\]
+
+For each massless species $i$ with brightness $F_i$, the contributions to $U,\Sigma$ are $\Omega_i F_{i0}$ and $2\Omega_i F_{i2}/3$. The rest dust adds $a[(B-\Omega_b)\delta_c+\Omega_b\delta_b]$ to $U$ and no shear.
+
+Put $J_*^2=R+\int\sqrt{x}\,\dd\mu$ and $f_*=(J_*^2-\Omega_\gamma)/J_*^2$. For $j=0,1,2$ one has $|w\beta^{2j}-\sqrt{x}|\le3a$ by $0\le w-\sqrt{x}\le a$. Using $\av{(\xi^2-1/3)T^0}=-2Y/45$, the sum over all species is
+\begin{equation}
+ U=-\tfrac23J_*^2h+O(Ma^3),\qquad
+ \Sigma=\tfrac8{45}f_*J_*^2Y+O(Ma^3).
+ \label{earlystress}
+\end{equation}
+The photon shear contributes only to the remainder. Free radiation retains a quadrupole at order two because it experiences no such damping.
+
+\bpage{Solving the singular metric equations}
+By \S\ref{model}, $J^2=J_*^2+O(a)$ and $D\log J=O(a)$, since $Dw=w(1-\beta^2)$. Insert \eqref{earlystress} in \eqref{earlymetric}. We obtain
+\begin{align*}
+ (D+2)h&=2a^2k^2\eta_*/J_*^2+E_h,\\
+ (D^2+D+8f_*/5)Y&=2a^2k^2\eta_*/J_*^2+E_Y .
+\end{align*}
+The errors are bounded by $Ca^3(M+|k|^2)$, and their differences by $Ca^3$ times the metric norm of the input difference. The latter follows from linearity of the entire species solution in the trial metric.
+
+In $\log a$ invert the two left sides by convolution from $-\infty$. The kernels at delay $s\ge0$ are
+\[
+ e^{-2s},\qquad
+ \frac{\exp(r_+s)-\exp(r_-s)}{r_+-r_-},\qquad
+ r_\pm^2+r_\pm+8f_*/5=0 .
+\]
+Use $s\exp(r_+s)$ at a double root. Both roots have nonpositive real part. At delay $s$ the argument of a source is $a e^{-s}$. The kernels and the derivative of the second are integrable against $e^{-2s}$. Recover $Dh$ from its equation. Thus an order-two source gives finite metric norm, while order three gains a factor $a_*$. No homogeneous solution allowed by this norm survives. The map contracts on the complete space of continuously differentiable pairs of finite metric norm for sufficiently small $a_*$. This argument requires no differentiability of any limiting radiation fraction with respect to time at zero.
+
+Freeze $f_*$ on the left at its real base value when varying weights. The extra term on the right has arbitrarily small operator norm. All integrals are analytic in those parameters by the same uniform bounds. In particular one applies domination to the damped exponential for each $s>0$ before integrating towards zero. Uniformly converging iterates preserve analyticity. As $M=O(|k|^2)$, substitution gives
+\begin{equation}
+ \begin{aligned}
+ h&=\frac{k^2\eta_*}{2J_*^2}a^2+O(|k|^2a^3),\\
+ Y&=\frac{5k^2\eta_*}{(15+4f_*)J_*^2}a^2+O(|k|^2a^3).
+ \end{aligned}\label{mode}
+\end{equation}
+The remainders retain their order after one $D$ derivative.
+
+\bpage{Consistency, curvature and growth}
+Let $E^\mu{}_\nu$ be the linearised mixed Einstein residual after subtraction of the matter source. We have $E^0{}_0=0$, $E^0{}_i=ik_i M_r$, $E^i{}_0=-ik_i M_r$ and $E^i{}_j=P_r\delta^i_j$. The scalar spatial shear equation gives the last form. Conservation and the linearised Bianchi identity yield
+\[
+ k^2 M_r=3\HH P_r,\qquad \dot M_r+4\HH M_r+P_r=0 .
+\]
+The geometric momentum term is proportional to $k_i\dot\eta/a^2$ and the matter momentum is $O(a^{-2})$ or smaller in magnitude for fixed $k>0$. Hence $a^4M_r\to0$. In fact
+\[
+ \partial_\tau(a^4M_r)=-\frac{k^2}{3\HH}a^4 M_r
+\]
+in conformal time $\tau$. The coefficient is integrable at zero, so $M_r=P_r=0$. This proves the remaining equations, including the momentum constraint
+\[
+ k^2\dot\eta=4\pi G a^2\sum_i(\rho_i+p_i)\theta_i
+\]
+in physical density units.
+
+Set $\tau=0$ at the singular end. Then $\tau=a/J_*+O(a^2)$. Equations \eqref{mode} give $h\sim C(k\tau)^2$ with $C=\eta_*/2$ and
+\[
+ \eta=\eta_*-\frac{5+4f_*}{6(15+4f_*)}C(k\tau)^2+O(k^2\tau^3).
+\]
+Dust and baryons have leading contrast $-h/2$, radiation and the relativistic gas $-2h/3$. These are the usual growing adiabatic coefficients \cite[eqs.~(96), (97)]{mb}, \cite{modes}. The velocity divergences are $O(k^4 a^3)$ since only the odd angular fields enter momentum, and streaming first creates them from even fields of order $k^2a^2$. Thus the curvature shift to the total comoving frame tends to zero.
+
+Finally, all the integral maps above are analytic in bounded complex $k$ locally, using $V_i$ as the velocity variables and reconstructing the dipole from $V_\gamma$. Their affine forcing contains $k^2$. Dividing $h,Y$ and the induced species fields by $k^2$ gives the same contractions with a regular forcing at zero. In particular $\delta_c/k^2=a^2/(4J_*^2)+O(a^3)$ has strictly positive initial growth. The limiting calculation provides no additional homogeneous scalar mode. \hfill$\square$

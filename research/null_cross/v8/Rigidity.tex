@@ -1,0 +1,74 @@
+\bpage{How growth alone can settle the sign}\label{growth}
+\begin{theorem}[Calibrated growth]\label{rigid}
+Suppose the squared marker transfers agree on a product of two sets, one of positive wavenumbers having a finite accumulation point and one of positive scale factors having an accumulation point in $(0,1]$. Then $H$ agrees throughout \eqref{fried}. Equality of the pointwise powers with a common strictly positive primordial density on the sampled modes suffices.
+\end{theorem}
+\begin{proof}
+Continue the energy and traceless equations \eqref{earlymetric} through the finite interval. Their coefficients and angular operators are bounded there from any positive start, analytic in $k$ also at zero. The chemical switch is at a fixed time, independent of $k$. By Theorem~\ref{regular} and the successive integral series the function $\delta_c/k^2$ is real analytic in $k$ through zero for each epoch. Thus the squared transfers determine the square of the limit
+\[
+ D_c(a)=\lim_{k\to0}\delta_c(k,a)/k^2 .
+\]
+In the rescaled system the streaming term vanishes at zero. The baryons follow the marker, radiation has contrast $4D_c/3$, the massive monopole is $D_c/3$ and the $Q$ monopole vanishes. Thus $\delta\rho/k^2\to(\rho+p)D_c$ in total. The energy constraint and the background equation give
+\begin{align}
+ D_c'&=\frac{1}{a^3H^2}+\frac{H'}{H}D_c,\qquad
+ D_c=H(a)\int_0^a\frac{\dd u}{u^3 H(u)^3},\label{growthid}\\
+ (H^2/D_c^2)'&=-2/(a^3D_c^3).\label{invg}
+\end{align}
+Primes now mean $\partial_a$. The integration constant vanishes by \eqref{mode}. The limit is positive and real analytic for $a>0$, irrespective of the switch. Equality of squares therefore gives equality of $D_c$ everywhere by analytic continuation in $a$. Finally $H(1)=1$ fixes the constant in \eqref{invg}.
+\end{proof}
+The limit is a curvature-normalised response, not a physical measurement of a homogeneous gauge mode. Growth inversion has a long history \cite{star}. The point here is to obtain a closed expression in the presence of the moving species and radiation by extracting the long-wave coefficient.
+
+\bpage{A two-epoch test with an error budget}\label{budget}
+The initial coefficient $D_c\sim a^2/(4J_*^2)$ has strictly positive derivative. This positivity persists. In conformal time $\dot D_c=[1-4\pi G_{\rm N}a^2(\rho+p)D_c]/\HH$ in consistent physical units. Its instantaneous equilibrium increases strictly since every dust, radiation and massive contribution to $a^2(\rho+p)$ decreases. For a massive shell the factor is $a^{-2}w(1+\beta^2/3)$, with $D\log w\le1$ and nonincreasing physical $\beta$. Initially the equilibrium is twice $D_c$ to leading order. A first contact is impossible. The early derivative remainder in \eqref{mode} and continuous dependence on each later compact interval give actual growing modes for sufficiently small positive $k$. In the finite theorem we can insist on one of them.
+
+\lead{A limit requiring only the last part of the history}
+At the present endpoint \eqref{growthid} gives
+\begin{equation}
+ q_0=\frac{1-D_c'(1)}{D_c(1)}-1 .\label{direct}
+\end{equation}
+Even if the history is given only up to a constant multiplier, two models with equal $J_*$ have equal normalisation by the early coefficient, provided the proportionality extends by analyticity. If the marker signals are known only through a scale-dependent bias, this inference is unavailable.
+
+Let $|D_c''|\le M_2$ on $[1-h,1]$ and suppose two estimates $y_1,y_0$ of $D_c(1),D_c(1-h)$ each have absolute error at most $e$. For $y_1>e$ set $\widehat q=[1-(y_1-y_0)/h]/y_1-1$. Then
+\[
+ |\widehat q-q_0|\le
+ \frac{M_2h/2+2e/h+2e}{y_1}.
+\]
+Indeed the backward difference costs $M_2h/2+2e/h$ and $|1+q_0|\le2$ by \eqref{fried}. The first two terms balance at $h=2\sqrt{e/M_2}$ when admissible. A finite-$k$ estimate must include its extrapolation error. Locally this is $O(k^2)$ for $\delta_c/k^2$ by parity and analyticity, with no uniform observational constant asserted. The factor $1/h$ is the cost of replacing a derivative by samples.
+
+\bpage{The distance at the edge of a lensing integral}\label{angular}
+Put $K_+=\sup\operatorname{supp}\pi>0$, using the actual edge of the common bounded band. At fixed source $s$, let $C_\ell(s)=\int |L_\ell(k,s)|^2\dd\pi(k)$ in the normalisation of \eqref{born}. The entire line of sight enters every $C_\ell$. Nevertheless its far endpoint can be read off.
+
+\begin{theorem}[Distances from powers]\label{lens}
+If $\mathcal W(K_+,s)\ne0$, then
+\begin{equation}
+ \boxed{\displaystyle\lim_{\ell\to\infty}
+ [((2\ell+1)!!)^2 C_\ell(s)]^{1/(2\ell)}
+ =K_+\chi(s).}\label{lenslimit}
+\end{equation}
+Any unbounded subsequence of orders suffices. Equal powers in two models at a set of such source planes with a finite accumulation point in $[0,\infty)$ imply equality of the expansion. The respective positive finite spectral edges need not be given beforehand.
+\end{theorem}
+\begin{proof}
+Write $D_s=\chi(s)$ and change variables to $u=\chi(z)/D_s$. Uniformly on bounded arguments,
+$j_\ell(y)=y^\ell[1+O(1/\ell)]/(2\ell+1)!!$ by the power series \cite{dlmf}. Hence
+\[
+ \frac{\ell(\ell+1)(2\ell+1)!!}{(kD_s)^\ell}L_\ell(k,s)
+ =\mathcal W(k,s)+o(1)
+\]
+uniformly on the band. Indeed $\ell(\ell+1)u^{\ell-1}(1-u)\dd u$ is a probability measure concentrating at one, and $\mathcal W$ is jointly continuous. The upper bound follows by $k\le K_+$. Every sufficiently small interval ending at $K_+$ has positive mass, and there the normalised transfer has magnitude bounded below uniformly for large $\ell$. Take roots and shrink the interval. Known spin factors of polynomial size with polynomially bounded reciprocal have no effect.
+
+Thus $K_{+,1}\chi_1=K_{+,2}\chi_2$ on the stated set. Continue analytically and use $\chi_i'(0)=1$ to obtain equality of the two edges. Differentiation gives the result.
+\end{proof}
+
+\bpage{Nonvanishing and the price of large angular order}
+The endpoint hypothesis in Theorem~\ref{lens} is a condition on the model. It is satisfied at sufficiently early finite source planes. Indeed, at fixed $k>0$, \eqref{mode} and \eqref{earlystress} give
+\[
+ \lim_{a\downarrow0}\mathcal W(k,a)=
+ \frac{10+2f_*}{15+4f_*}\eta_* .
+\]
+Here the source is indexed by scale factor. The time-shift contribution in \eqref{weyl} subtracts $5\eta_* /(15+4f_*)$ and the stress subtracts $2f_*\eta_* /(15+4f_*)$. This verifies a nonzero example without discarding the relativistic shear. There is no suggestion of a population of luminous galaxies at such epochs. For actual sources the condition must be checked.
+
+\fig{orders.pdf}{A constant unit Weyl potential and $kD_s=6$. The exact integral and its two root estimates are calculated from the convergent series. On the right the uncorrected estimate is compared with the estimate after multiplication inside the root by $\ell(\ell+1)$.}
+
+Even in this deliberately favourable example the signal rapidly falls below any fixed positive threshold. In general the formula implies decay on the scale of $[(K_+D_s)^\ell/(2\ell+1)!!]^2$ up to subexponential factors. Taking an exact root is not a stable way to operate on additive noise. An unbounded physical spectrum has no finite $K_+$. Simply cutting the multipole sum short does not cure that problem.
+
+\lead{Two logically independent converses}
+A complete growth record discards the sign ambiguity by its long wavelength content. A suitably complete angular power record does so through an endpoint in distance. Either is sufficient under its own assumptions. Neither proof states that the observed sky supplies either ideal record.

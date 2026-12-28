@@ -1,0 +1,75 @@
+\bpage{Can a moving drag epoch cancel an early difference?}\label{oldresponse}
+I return to the six Maxwell scales of \cite[\S27]{seven}. The old opacity was prescribed. With separate ionisation calculations even the sign of its variation requires care. A bound on the displacement will suffice.
+
+Write $T=t_i=3001$ and $e=\norm{\Delta\log H}$ on $1\le t\le T$. Interpolate linearly in $\log H$ with parameter $\theta\in[0,1]$. This preserves $0\le tH'/H\le2$ and the hydrogen comparison bounds, which use only these inequalities and the common atomic inputs. No intermediate universe is needed.
+
+In $\ell=\log(T/t)$, write the hydrogen equations as
+\[
+ (\log X)_\ell=-Q[C-I(X^{-1}-1)],\qquad
+ (\log M)_\ell=-2+\gamma(T_\gamma/M-1),
+\]
+where $C=n\alpha(M)X$, $I=\beta_B^*\exp[-(E_1-E_2)/T_\gamma]$ and
+\[
+ Q=\frac{\mathsf H+A}{\mathsf H(\mathsf H+B_c)},\qquad
+ \gamma=\Gamma/\mathsf H.
+\]
+By the hydrogen comparison, $0\le\gamma(T_\gamma/M-1)\le1$ and the first bracket lies between zero and $C$.
+
+Let $U=\partial_\theta\log X$, $W=\partial_\theta\log M$ with zero initial data. Bars denote running suprema of absolute values. Since $Q_X\ge0$ and $|\partial_{\log H}\log Q|\le1$, the coefficient of $U$ in $U_\ell$ is at most $-QC$. The remaining terms are bounded by $QC(1.1466|W|+e)$ by the logarithmic slope of $\alpha$. In $W_\ell$ the diagonal is negative and $\partial_{\log X}\log\gamma=1/(1+X)$. Integrating factors give
+\[
+ \bar U\le1.1466\bar W+e,\qquad
+ \bar W(\ell)\le\int_0^\ell(\bar U+e)\dd u .
+\]
+Thus $\norm{\Delta\log X}\le 2T^{1.1466}e<20000e$ by Grönwall and integration in $\theta$.
+
+The drag integrands differ in logarithm by at most $20001e$. Each increases, since it is proportional to $Xt^3/H$. The depth $D_d$ therefore satisfies $zD_d'\ge D_d$. Comparing depths at either root and integrating this inequality gives $|\Delta\log d|\le20001e$. Write $c_s=[3(1+L_b/t)]^{-1/2}$. Since $H\ge\sqrt B\,t^{3/2}$, for $B=.05$ we have $zc_s/H\le2/(9\sqrt B)<1$. Moving the lower redshift limit alone changes the ruler by at most $20001e$.
+
+\bpage{What the five exact distances suppress}\label{oldsix}
+\begin{proposition}\label{oldsep}
+Take the six scales $\tau_i=sv_i$, $s=10^{-14}$, $v_i=(2i+1)/12$, $0\le i\le5$, with $B=.05$, $R=.00009$. Impose the five calibrated distances at $z=.1,.3,.6,1,1.5$. Among distinct models on these labels with equal distances, the larger vacuum fraction gives the smaller sound horizon under the present hydrogen prescription.
+\end{proposition}
+Keep $\Omega_b=.049$ within the old total $B$ and use the present blackbody photon fraction. The remaining dust fraction is $.001$. These subdivisions preserve both old expansion functions. Here $700<L_b<800$ and $.002<c\sigma_T n_0/H_0<.003$. The roots lie above $1.5$ and below $3000$ by the same depth bounds. This comparison changes the microphysics of the old example. It does not impose the common vacuum condition of the new construction.
+
+\lead{Proof of Proposition~\ref{oldsep}}
+Let $L=\sum_i|\Delta\lambda_i|>0$ for the present gas energy weights. Set $p_i=\Delta\lambda_i/L$, $\delta=\Delta V/L=-\sum_i p_i$, $u=t^2-1$ and $f(b)=\mathbb E\sqrt{1+bY}$ for $Y\sim\chi^2_3$. Then
+\[
+ F(u)=\Delta(H^2/t^3)/L=\delta t^{-3}+\sum_i p_i f(\tau_i t^2)/f(\tau_i).
+\]
+In addition to zero, $F$ vanishes inside each successive bin by equality of distance increments. The zero count and sign argument of \cite[\S\S21,27]{seven} give $\sgn F=\sgn\delta\ne0$ beyond the last bin. This part of that proof uses no opacity.
+
+Put $d_j=(2j+1)!!$, $c_j=|\binom{1/2}{j}|$, $h_j=|\binom{-3/2}{j}|$. At a Rolle zero of $F^{(5)}$ in $[0,5.25]$, the gas derivative divided by $5!$ is bounded by $c_5d_5s^5$. Hence
+\[
+ |\delta|\le6.25^{6.5}d_5s^5/99<K_0s^5,\qquad K_0=1.565\cdot10^7 .
+\]
+Everywhere on $u\ge0$, $|F^{(5)}|/5!\le(c_5d_5+K_0h_5)s^5<4.3\cdot10^7s^5$. Interpolate at any five of the zeros. On $1\le t\le T$ the error product is at most $T^{10}$, so $H^2/t^3\ge B$ gives
+\[
+ e\le 4.3\cdot10^7s^5 T^{10} L/(2B)<3\cdot10^{-27}L .
+\]
+Thus even the moving boundary contributes less than $7\cdot10^{-23}L$ in absolute value.
+
+\bpage{A surviving difference in the radiation era}\label{oldtail}
+Write $m_j=\sum_i p_iv_i^j$. For $1\le j\le4$ use a Rolle zero $\xi$ of $F^{(j)}$ in $[0,5.25]$. Removing the signed binomial from the derivative of each gas term divided by $j!$ leaves
+\[
+ \frac{\mathbb E[(\tau_iY)^j(1+(1+\xi)\tau_i Y)^{1/2-j}]}{f(\tau_i)} .
+\]
+By the mean value theorem, $1\le f(b)\le1+3b/2$ and $h_j/c_j=4j^2-1$,
+\[
+ |m_j|\le\frac{(4j^2-1)K_0s^{5-j}}{d_j}
+       +s[(j-1/2)6.25(2j+3)+1.5] .
+\]
+Thus $|m_j|<2\cdot10^{-12}$ for $0\le j\le3$ including $m_0=-\delta$, and $|m_4|<1.1\cdot10^{-8}$.
+
+For $1\le y=\sqrt s\,t\le1.01$ interpolate $f(vy^2)$ at the six $v_i$ in Newton form, placing a largest $|p_i|$ last. The fifth divided difference exceeds
+\[
+ c_5\Pr(Y\ge2)\frac{2^5}{3^{9/2}}>.003
+\]
+by the fifth derivative formula and monotonicity of $b^5/(1+b)^{9/2}$. Indeed integrating the density with $e^{-Y/2}\le1-Y/2+Y^2/8$ gives $\Pr(Y<2)\le(4/3-4/5+2/7)/\sqrt\pi<1/2$.
+
+Summed against $p_i$, the last monic product has magnitude at least $2!3!/6^6=2/6^5$, since only the last node contributes. The lower Newton terms together have absolute coefficient sum at most $2.02+\sum_{j=1}^4(2y^2)^jc_jd_j<710$, with quartic coefficient below $40$ in magnitude. Their weighted sum costs less than $4.42\cdot10^{-7}$. Restoring $f(\tau_i)$ in the denominators costs less than $4\cdot10^{-14}$. Consequently $|\Delta J^2|=aL|F|>3\cdot10^{-7}aL$ including the vacuum term.
+
+Here $J^2<10^{-4}$ by $af(sv/a^2)\le a+\sqrt{3s}$ and $c_s>1/2$. Put $a_+=10^{-7}$, $a_-=a_+/1.01$. Rationalisation yields
+\[
+ \left|\int_{a_-}^{a_+} c_s\Delta(1/J)\dd a\right|
+ >\frac{(a_+-a_-)\,3\cdot10^{-7}a_-L}{4\cdot10^{-6}}>10^{-18}L .
+\]
+The whole integral to either fixed drag limit has this same sign, opposite to $\delta$. The displacement bound cannot reverse it. \hfill$\square$

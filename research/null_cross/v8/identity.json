@@ -1,0 +1,23 @@
+{
+  "problem_id": "ATLAS-IDENTITY-01",
+  "revision": 1,
+  "version": "1.0",
+  "base_commit": "9385085397f0412722938f3c49f50884f7dc923a",
+  "series": "https://doi.org/10.5281/zenodo.25683498",
+  "title": "When Are Two Universes the Same? Identity, experiments and adaptive inference",
+  "author": "Albert Tan Sin Hon",
+  "orcid": "0009-0001-8996-7933",
+  "date": "2026-12-28",
+  "statement": "What does it mean for two universes to be identical? Can adaptive exact measurements decide a sign?",
+  "assumptions": [
+    "Real Banach ball, affine target, scalar real analytic tests with the all-order derivative restriction.",
+    "Termination at boundary inputs. Additional separability and measurability conditions for randomised tests."
+  ],
+  "verification": "Internal adversarial review and partial computational checks. No independent refereeing or formal verification.",
+  "novelty_status": "Priority unestablished.",
+  "resource_limit": {
+    "new_external_spend": 0
+  },
+  "interactive": "Five_Spheres_VIII_Lab.html",
+  "related_problem": "ATLAS-NULL-CROSS-01"
+}

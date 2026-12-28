@@ -1,0 +1,49 @@
+\bpage{One foreground and a succession of sources}\label{geom}
+How much can be recovered if the strength of a lens is unknown? In this separate experiment even the spatial curvature may differ between the two worlds. Use $c=H_0=1$, $t=1+z$, $\chi(z)=\int_0^z\dd v/H(v)$ and curvature $\mathcal K$ positive for closed space. Define
+\[
+ S''=-\mathcal K S,\quad S(0)=0,\quad S'(0)=1,\quad
+ C=S',\qquad Y(z)=C(\chi(z))/S(\chi(z)).
+\]
+Here primes act on radial distance. At a fixed thin lens $l$ and a source $s$ behind it, the geometrical factor is
+\[
+ \beta_s=\frac{S(\chi_s-\chi_l)}{S(\chi_s)}
+        =C(\chi_l)-S(\chi_l)Y(z_s).
+\]
+The second equality follows from the addition law. True shear in a fixed component is proportional to $\beta_s$. Reduced shear has the form $\gamma_*\beta_s/(1-\kappa_*\beta_s)$. Allow unknown constants for each world. In either case a nonconstant reading is a fractional linear function of $Y$. Dividing by one nonzero reference reading preserves this form.
+
+The experiment keeps the same line of sight and the same foreground as the source recedes. Unknown multiplicative calibration and a constant additive offset in the measured component are harmless if the resulting dependence on the source is nonconstant. A calibration free to change from source to source would undo the experiment. As usual, take the distance factors and the readings to be defined at the sampled planes.
+
+\begin{theorem}[Curvature from a foreground]\label{curvscreen}
+In each model suppose $H$ is positive and real analytic for $z>-1$, with
+\[
+ H^2=V-\mathcal K t^2+O(t^3)\quad(t\downarrow0),\qquad V>0 .
+\]
+Let the readings be $(a+bY)/(c_1+dY)$ with real coefficients independent of source redshift and $ad-bc_1\ne0$. If the two models give identical finite readings on a set of source redshifts behind the lens with a finite accumulation point, their curvatures and normalised expansion histories coincide.
+\end{theorem}
+
+The asymptote follows for a constant vacuum with dust, radiation and any finite positive mixture of massive collisionless particles. Each shell contributes a term proportional to $t^3\sqrt{1-x+t^2x}$, bounded by $t^3$ times its weight for $t\le1$. Positivity throughout the continuation is an additional hypothesis for closed models. It excludes recollapse before the limit. The argument uses the functional form of the expansion. It asks for no future measurement.
+
+\bpage{How the distance ambiguity is removed}\label{geomproof}
+\begin{proof}[Proof of Theorem~\ref{curvscreen}]
+Inverting one reading gives a fractional linear relation between $Y_Q$ and $Y_P$. Cross-multiply in $C,S$ before continuing the identity analytically, so that poles cause no difficulty. Near the observer both $Y_i=1/z+O(1)$. The transformation must fix infinity and have slope one. Thus $Y_Q=Y_P+A$.
+
+Since $C^2+\mathcal K S^2=1$, we have $\dd Y/\dd\chi=-(Y^2+\mathcal K)$. Consequently
+\[
+ H_Q=H_P U(\chi_P),\qquad
+ U=(C_P+A S_P)^2+\mathcal K_Q S_P^2 .
+\]
+This identity too continues across zeros of $S$. Put $r=\lim_{z\downarrow-1}\chi_P(z)$ and $u=U(r)=\sqrt{V_Q/V_P}>0$. Insert $\chi_P=r+t/\sqrt{V_P}+O(t^3)$ and compare the linear and quadratic terms in the expansion of $H_Q$. They give
+\[
+ U'(r)=0,\qquad U''(r)=\mathcal K_Pu-\mathcal K_Q/u .
+\]
+There is a second expression for the same derivative. Write $v=(C_P,S_P)^\top$ and $U=v^\top Mv$ with $M$ symmetric, diagonal $1,A^2+\mathcal K_Q$ and off-diagonal $A$. At $r$ we have $v^\top Mv'=0$. Since $\det[v,v']=1$, taking determinants in this basis gives $u(v')^\top Mv'=\det M=\mathcal K_Q$. Thus $v''=-\mathcal K_Pv$ yields
+\[
+ U''(r)=2(\mathcal K_Q/u-\mathcal K_Pu).
+\]
+Hence $U''(r)=0$. The equation $U'''+4\mathcal K_PU'=0$ now makes $U$ constant. At the observer $U(0)=1$ and $U'(0)=2A$. Thus $A=0$, $\mathcal K_Q=\mathcal K_P$ and $H_Q=H_P$.
+\end{proof}
+
+In flat space the surviving geometrical freedom before imposing dynamics is $\chi_Q=\chi_P/(1+A\chi_P)$, familiar from \cite[eq.~(32)]{bernstein}. A foreground of finite width also qualifies whenever its source dependence is exactly affine in $Y$ with nonzero slope. The analogous scaling in \cite[eqs.~(4)--(10)]{zhang} uses projection and separation approximations. An arbitrary cross-spectrum need not obey it.
+
+\lead{An exact failure without the vacuum hypothesis}
+For $0<e<1$ let $H_P=t^{1-e}$ and $H_Q=t^{1+e}$ in flat space. Direct integration gives $\chi_P=(t^e-1)/e$ and $\chi_Q=\chi_P/(1+e\chi_P)$. Thus $\beta_{s,Q}=\beta_{s,P}/(1+e\chi_{l,P})$. All shear ratios agree although $q_{0,P}=-e$ and $q_{0,Q}=e$. Both expansions tend to zero in the future. The geometric data alone have left a genuine choice of sign.

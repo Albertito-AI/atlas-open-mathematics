@@ -1,0 +1,55 @@
+\bpage{Three checks that can be repeated}\label{checks}
+\lead{Separate histories}
+The controls in the opening illustration put all matter at rest in the background, with $R=.00009$. The total matter fraction is $D_m$, the vacuum $1-R-D_m$. Both controls use \eqref{chemistry} and \eqref{ruler}. An implicit Runge--Kutta calculation and a backward differentiation calculation give the following values to the precision shown. No survey is fitted.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$D_m$ & $q_0$ & $X(z=1100)$ & $d$ & $r c/H_0$ (Mpc)\\
+\midrule
+$.3$ & $-.54982$ & $.119757$ & $1057.49$ & $143.205$\\
+$(2-4R)/3$ & $0$ & $.143787$ & $1065.29$ & $113.830$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest discrepancy in $X$ on the 4,000 sampled epochs in either run is below $2\cdot10^{-9}$. Agreement between solvers tests the integration of the same equations. It says nothing about the magnitude of neglected helium or radiative transfer corrections.
+
+\lead{The derivative experiment}
+For the first control the quadrature \eqref{growthid} gives $D_c(1)=1.0379443982$. Backward differences at $h=.01,.001,.0001$ give $\widehat q$ of $-.554135,-.550249,-.549863$. The exact answer from the matter fractions is $-.54982$. These values exhibit the bias even before measurement errors enter.
+
+\lead{The angular experiment}
+For a unit constant potential put $y=kD_s$. Termwise integration of the Bessel series gives
+\[
+ \frac{(2\ell+1)!!L_\ell}{y^\ell}
+ =\sum_{m\ge0}\frac{(-y^2/2)^m}
+ {m!\prod_{j=1}^m(2\ell+2j+1)(\ell+2m)(\ell+2m+1)} .
+\]
+At $y=6$, order $128$, the logarithm to base ten of $|L_\ell|$ is about $-159.87$. Direct quadrature checks the series through order 32 at the listed powers of two. These are synthetic lensing kernels. The existence argument for the common records is analytic. No machine-generated pair solving the full coupled system is claimed.
+
+\bpage{What a second experiment must preserve}
+\fig{screen.pdf}{The two power laws of \S\ref{geomproof} with $e=.28$ and foreground redshift $.25$. The continuous teal and broken red curves coincide on the right. Both models violate the positive future vacuum hypothesis.}
+The word identical has now acquired several precise meanings. The equalities in the finite theorem concern selected outputs. In the Gaussian experiment even the whole law of a chosen finite vector agrees. The curved-screen calculation instead permits an unknown foreground response, while the growth theorem fixes the calibration of a linear matter mode. The three experiments cannot be substituted for one another.
+
+\lead{Is there a physical counterexample?}
+The construction is exact in its equations. A single species is collisionless from the outset and can have a strictly decreasing momentum profile. But prescribing a kinetic equation still leaves an initial function to choose. A specified thermal relic with a fixed production history need not have this freedom. Furthermore, a very cold common profile with matched vacuum need not admit a large difference in $q_0$. Indeed
+\[
+ |\Delta q_0|\le\tfrac12\int_I x|\Delta g(x)|\dd x .
+\]
+At fixed vacuum the relevant first speed moment must straddle the coasting value. Nothing shown here reverses a sign inferred far from that surface.
+
+\lead{The next obstruction}
+A real lensing survey mixes modes across a noncompact range. Replacing the compact spectral support by an observed angular cutoff would be unjustified. One must bound the differentiated gravitational and kinetic response at large $k$, include the window and bias operators, then ask whether the resulting family still satisfies \eqref{slot}. A physical prior on the possible homogeneous distributions could decide the question sooner.
+
+\bpage{What should be credited and what should be tested}
+\lead{Antecedents}
+The relationship between a background distribution and cosmological data has been studied, for instance, in the neutrino inverse problem \cite{alvey}. The underlying perturbation equations, mode classification, hydrogen rates, angular projection and growth reconstruction all have precedents \cite{mb,modes,hyrec,seager,hanson,star}. Geometric shear scaling and distance degeneracies are established subjects \cite{zhang,bernstein}. A broader reconstruction programme for shear is discussed in \cite{taylor}. The earlier paper in this series supplies the continued-label separation and rank argument in the finite-start setting \cite{seven}.
+
+\lead{Proposed contributions}
+The specific combination to scrutinise is the passage from a regular primordial solution to the derivative estimates for a deformable single-species profile, including the order of vanishing at the lensing observer. The chemical inverse test with a hidden temperature, the spherical power endpoint formula and the removal of the remaining fractional distance transformation under the stated future asymptote are separate candidate results. They are conditional mathematical statements. I have no basis to assert historical priority.
+
+\lead{Tests that would matter}
+A failure of local analytic dependence at the singular endpoint would undermine the finite theorem. A physical observable whose derivative has linear growth in the continued momentum label could evade the separation argument. Neither objection would refute the independent conditional calculation for the curved foreground. Conversely, a counterexample to the projected angular result would have to address the assumed finite spectral edge and the nonvanishing endpoint.
+
+\feature{There is one way an observation can be decisive that has little to do with the number of measurements. A second derivative at the right place can contain exactly what a long list of values lacks. The identity of two records is a statement about the questions we have allowed ourselves to ask.}
+
+\smallskip\noindent{\small\textbf{Research record.} The \href{\git}{public archive} includes the derivations, sources, computational checks, an offline laboratory and a separate mathematical study of adaptive observations. OpenAI Codex assisted with the research, proofs, writing, calculations, figures and internal adversarial checks. External refereeing and priority review remain open.}

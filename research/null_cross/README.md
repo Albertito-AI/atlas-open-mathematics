@@ -1,5 +1,13 @@
 # Five Spheres and the Weight of Light
 
+**[Version 8.0 · What the First Light Leaves Undecided](v8/) · [33-page paper](v8/Five_Spheres_VIII.pdf) · [Four offline experiments](v8/Five_Spheres_VIII_Lab.html) · [Series archive](https://doi.org/10.5281/zenodo.25683498)**
+
+A regular primordial perturbation and separately evolved hydrogen histories still allow exact finite agreement on the specified growth and projected lensing records with opposite present acceleration. The homogeneous momentum profile may vary. Complete calibrated growth and certain complete lensing experiments instead force the same expansion. [Proof checks and limits](v8/record.md) · [Sources](v8/sources.md)
+
+**[Observational identity I · When Are Two Universes the Same?](v8/identity.md) · [17-page mathematical paper](v8/When_Are_Two_Universes_the_Same.pdf)**
+
+Can a sequence of exact questions chosen in response to previous answers force a decision? This independent research track studies analytic measurement families, sign recovery, randomised procedures, a smooth counterexample and a sharp error bound.
+
 **[Version 7.0 · How Much of a Universe Can We Hear?](v7/) · [34-page paper](v7/Five_Spheres_VII.pdf) · [Four offline experiments](v7/Five_Spheres_VII_Lab.html) · [Zenodo 7.0](https://doi.org/10.5281/zenodo.25703442)**
 
 An independently calculated sound horizon distinguishes the earlier pair under the stated opacity. Yet any finite selection of the specified growth, perturbation and distance readings can admit a new pair that shares the drag redshift, ruler, vacuum and abundance while disagreeing about present acceleration. The number of cold populations is unrestricted. A sufficiently resolved angular history or an ideal single snapshot can determine expansion. The paper assumes a finite starting epoch and a prescribed ionisation history. [Checks and limits](v7/record.md) · [Sources](v7/sources.md)

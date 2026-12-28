@@ -1,0 +1,4 @@
+Upper bound for expansion log difference per L 2.5475833968265053e-27
+Absolute moment bounds 1.565e-63 1.7125e-13 6.7125e-13 1.4212500005216667e-12 1.0435754583333333e-08
+Lower bound for radiation interval per L 7.352220370551907e-18
+PASS. Arithmetic bounds only. No assertion about rounded weights.

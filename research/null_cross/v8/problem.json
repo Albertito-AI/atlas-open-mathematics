@@ -1,0 +1,25 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 8,
+  "version": "8.0",
+  "base_commit": "9385085397f0412722938f3c49f50884f7dc923a",
+  "prior_revision": "https://doi.org/10.5281/zenodo.25703442",
+  "series": "https://doi.org/10.5281/zenodo.25683498",
+  "title": "What the First Light Leaves Undecided. Primordial growth, recombination and gravitational lensing",
+  "author": "Albert Tan Sin Hon",
+  "orcid": "0009-0001-8996-7933",
+  "date": "2026-12-28",
+  "statement": "Can the ambiguity survive common primordial laws, independently evolved recombination and identical lensing and structure growth?",
+  "assumptions": [
+    "Flat expanding constant-vacuum kinetic backgrounds, a single collisionless species with small interior profile variations and common normalised primordial curvature.",
+    "Pure hydrogen three-level recombination with separately evolved matter temperature and finite switch. No late reionisation.",
+    "Finite lists and compact bands from section 14. Distinct idealised complete experiments have separate hypotheses."
+  ],
+  "verification": "Internal adversarial review and partial computational checks. No independent refereeing or formal verification.",
+  "novelty_status": "Priority unestablished.",
+  "resource_limit": {
+    "new_external_spend": 0
+  },
+  "interactive": "Five_Spheres_VIII_Lab.html",
+  "related_problem": "ATLAS-IDENTITY-01"
+}
