@@ -1,0 +1,53 @@
+DESI DR2 transverse Gaussian subvector / six-mean ellipsoid
+0.95 cut strictly between 12.59158724374 and 12.59158724375
+   z       measured      variance      d_i(0)          measured/d_i(0)
+0.510   13.58758434    0.028347374   0.40206051820    33.794873471
+0.706   17.35069094    0.032375244   0.51347453380    33.790752604
+0.934   21.57563956    0.026173282   0.62297596713    34.633181211
+1.321   27.60085612    0.105336516   0.77256826192    35.726106650
+1.484   30.51190063    0.583020277   0.82527051599    36.971998925
+2.330   38.98897396    0.282685779   1.03484965882    37.675978950
+a=0  bias=0.000000000000  K=34.85739824300  score=56.04462256479
+   certified negative proper prefixes -6.05911344 -14.74561552 -18.07031968 -13.14801151 -10.67778164
+a=-.52  bias=0.000000000000  K=29.93736741359  score=4.70472492318
+   feasible example only
+a=-.36775291340  bias=0.000000000000  K=31.54620491108  score=12.59158724339
+   certified negative proper prefixes -0.07636218 -5.18411486 -9.08774446 -7.53911261 -5.82809767
+a=-.36775291339  bias=0.000000000000  K=31.54620491118  score=12.59158724426
+   certified negative proper prefixes -0.07636218 -5.18411486 -9.08774446 -7.53911261 -5.82809767
+Certified maximum q bracket [-0.36775291340, -0.36775291339)
+Lower test at squared speed cap 0
+a=-.63699505752  bias=0.000000000000  K=28.55174131872  score=12.59158724459
+   certified positive proper prefixes 8.17664740 9.19633500 6.43054243 2.97724023 3.42149283
+a=-.63699505751  bias=0.000000000000  K=28.55174131884  score=12.59158724300
+   certified positive proper prefixes 8.17664740 9.19633500 6.43054243 2.97724023 3.42149283
+Certified minimum q bracket (-.63699505752, -.63699505751]
+Lower test at squared speed cap 1e-6
+a=-.63699593788  bias=0.000000000000  K=28.55173489624  score=12.59158724497
+   certified positive proper prefixes 8.17665651 9.19634179 6.43052566 2.97721297 3.42146444
+a=-.63699593787  bias=0.000000000000  K=28.55173489636  score=12.59158724338
+   certified positive proper prefixes 8.17665651 9.19634179 6.43052566 2.97721297 3.42146444
+Certified minimum q bracket (-.63699593788, -.63699593787]
+Speed-one closure, outside the cold regime. Conservative lower test.
+a=-.79322916734  bias=0.000000000000  K=27.61920922343  score=12.59158724621
+   certified positive proper prefixes 8.92735473 8.99499698 3.23192095
+a=-.75974  bias=0.000000000000  K=28.00427664929  score=12.59144298176
+   feasible example only
+Certified minimum q bracket (-.79322916734, -.75974] for s=1
+Critical covariance and standard-error factors 4.4509577291 and 2.1097293023
+a=0  bias=0.026527055500  K=35.17025117166  score=12.59158724616
+   certified negative proper prefixes -2.73095250 -6.66544055 -6.66544055 -6.66544055 -5.70637874
+a=0  bias=0.026527055510  K=35.17025117181  score=12.59158723665
+   certified negative proper prefixes -2.73095250 -6.66544054 -6.66544054 -6.66544054 -5.70637874
+Certified relative box-bias boundary between 0.02652705550 and 0.02652705551
+Endpoint bound 2.5738654058  observed 2.8694558934
+Linear contrast 4.0163606812  diagonal SE 0.6859161649  worst SE 0.9650354708
+Standardised contrast 5.855468768  worst 4.161878815
+Dropping a tracer, kept five means, a=0. Compare with original six-mean cut.
+   omitted z=0.510    score=48.513843904
+   omitted z=0.706    score=44.357145297
+   omitted z=0.934    score=54.847427592
+   omitted z=1.321    score=51.048130199
+   omitted z=1.484    score=50.661036095
+   omitted z=2.330    score=22.737538107
+PASS. Conditional consistency checks, not an official survey fit.

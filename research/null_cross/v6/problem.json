@@ -1,0 +1,25 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 6,
+  "version": "6.0",
+  "base_commit": "9883c1e95ed08e3406644c3e7ce6d44639c82302",
+  "prior_revision": "https://doi.org/10.5281/zenodo.25700755",
+  "series": "https://doi.org/10.5281/zenodo.25683498",
+  "title": "How Cold Is the Ambiguity? Finite light distances, collisionless matter and the sign of cosmic acceleration",
+  "author": "Albert Tan Sin Hon",
+  "orcid": "0009-0001-8996-7933",
+  "date": "2026-12-28",
+  "statement": "Can finitely many light distances conceal opposite signs of present acceleration under realistic restrictions on collisionless matter and measurement errors?",
+  "assumptions": [
+    "Flat homogeneous and isotropic general relativistic expansion, nonnegative constant vacuum and collisionless matter. Fixed known backgrounds for calibrated experiments.",
+    "Three separate cold restrictions. A support cap, Maxwell momentum variance cap or gas-normalised mean squared speed bound.",
+    "For the observation test, a free common scale, the six transverse DESI DR2 ratios in the specified Gaussian experiment and a simultaneous six-mean region.",
+    "The scalar counterexample relaxes the source law."
+  ],
+  "novelty_status": "Targeted comparison only. Priority unresolved.",
+  "verification": "Analytical proofs, rational comparisons and high-precision diagnostics. Internal adversarial checks completed. External review open.",
+  "resource_limit": {
+    "new_external_spend": 0
+  },
+  "interactive": "Five_Spheres_VI_Lab.html"
+}

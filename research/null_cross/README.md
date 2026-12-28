@@ -1,5 +1,9 @@
 # Five Spheres and the Weight of Light
 
+**[Version 6.0 · How Cold Is the Ambiguity?](v6/) · [30-page paper](v6/Five_Spheres_VI.pdf) · [Four offline experiments](v6/Five_Spheres_VI_Lab.html) · [Series archive](https://doi.org/10.5281/zenodo.25683498)**
+
+How many cold particle populations can five distances distinguish? Three Maxwell scales in each model can conceal opposite signs of present acceleration. The paper derives the sharp cold limit with errors and tests six transverse acoustic measurements. Those data exclude nonacceleration under the stated matter and statistical assumptions. Changing the late pressure law reverses the answer. [Checks and limits](v6/record.md) · [Sources](v6/sources.md). Independent assessment remains open.
+
 **[Version 5.1 · What Can Light Tell Us About the Dark Sector?](v5/) · [Paper](v5/Five_Spheres_V.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25700755) · [Four experiments](https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/dark-sector/)**
 
 Can five exact distances distinguish acceleration from deceleration? Two synthetic universes can agree on them and disagree about the sign today. The corrected working paper examines both this finite-data question and a separate, local experiment with dust clocks. [Corrections and limitations](v5/record.md) · [Sources](v5/sources.md). Independent review remains open.
