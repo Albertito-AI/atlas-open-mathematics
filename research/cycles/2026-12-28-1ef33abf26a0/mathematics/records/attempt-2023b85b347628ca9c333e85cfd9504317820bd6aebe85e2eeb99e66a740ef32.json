@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "certificate": {
+      "determinant": "4"
+    },
+    "solution": [
+      "8",
+      "7"
+    ],
+    "status": "unique"
+  },
+  "case": {
+    "A": [
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "b": [
+      60,
+      97
+    ],
+    "id": "case-16406bb4d64d0e19837ed6502dc10fc7195b244fdb1807d91ec63bd9010fc476",
+    "kind": "unique"
+  },
+  "epistemic_status": "exact_certificate_verified",
+  "id": "attempt-2023b85b347628ca9c333e85cfd9504317820bd6aebe85e2eeb99e66a740ef32",
+  "live_model": false,
+  "method": "predetermined_exact_solver",
+  "novelty": "known_mathematics",
+  "phase": "public_transfer_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": true,
+    "reason": "exact substitution and nonzero determinant prove a unique solution"
+  }
+}
