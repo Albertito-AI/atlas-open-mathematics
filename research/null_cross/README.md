@@ -1,6 +1,6 @@
 # Five Spheres and the Weight of Light
 
-**[Version 7.0 · How Much of a Universe Can We Hear?](v7/) · [34-page paper](v7/Five_Spheres_VII.pdf) · [Four offline experiments](v7/Five_Spheres_VII_Lab.html) · [Series archive](https://doi.org/10.5281/zenodo.25683498)**
+**[Version 7.0 · How Much of a Universe Can We Hear?](v7/) · [34-page paper](v7/Five_Spheres_VII.pdf) · [Four offline experiments](v7/Five_Spheres_VII_Lab.html) · [Zenodo 7.0](https://doi.org/10.5281/zenodo.25703442)**
 
 An independently calculated sound horizon distinguishes the earlier pair under the stated opacity. Yet any finite selection of the specified growth, perturbation and distance readings can admit a new pair that shares the drag redshift, ruler, vacuum and abundance while disagreeing about present acceleration. The number of cold populations is unrestricted. A sufficiently resolved angular history or an ideal single snapshot can determine expansion. The paper assumes a finite starting epoch and a prescribed ionisation history. [Checks and limits](v7/record.md) · [Sources](v7/sources.md)
 
