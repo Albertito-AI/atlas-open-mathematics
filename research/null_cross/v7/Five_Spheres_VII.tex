@@ -1,0 +1,678 @@
+\input{style}
+\newcommand{\git}{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v7}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\dif}{\mathrm d}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+\noindent{\color{sea}\atlas\hfill\smallcap{Five Spheres VII\quad / \quad 7.0}}\par
+\vspace{8mm}
+\noindent{\fontsize{23}{28}\selectfont\bfseries How Much of a Universe Can We Hear?}\par
+\medskip\noindent{\large Structure growth, matter perturbations and the acoustic ruler}\par
+\bigskip\noindent\textbf{Albert Tan Sin Hon}\hfill 28 December 2026\\
+\href{https://orcid.org/0009-0001-8996-7933}{\color{slate}\small ORCID 0009-0001-8996-7933}\hfill {\small Working paper for independent scrutiny}
+\par\medskip
+\noindent\includegraphics[width=\linewidth]{opening.pdf}
+\par\smallskip{\footnotesize\color{slate}Free streaming from $z=4$ to today. The field is $\cos(14\xi b)$ for the travel length $b$ of \S\ref{oneinstant}, with $H=t^{3/2}$ and an initial unit monopole. This is a transport illustration without metric forcing.}
+\lead{Abstract}
+A pair of expanding universes can agree at five distances and disagree about the sign of acceleration today. Independently integrated sound horizons separate the earlier pair under a specified opacity. Does this repair the inverse problem? I prove an existence result in spatially flat general relativity with constant vacuum energy and a finite but unrestricted number of cold Maxwell momentum populations. For any finite selection of the specified linear perturbation and growth measurements at positive redshifts, there are different mixtures giving identical readings, identical distances at prescribed points, the same drag redshift and the same integrated acoustic ruler. Even the vacuum fraction and particle abundance can agree. The signs of present acceleration are opposite. The proof continues the response to one velocity label and transfers maximal rank onto the surface of zero acceleration. A nonzero angular tail followed through a redshift interval at fixed positive momentum determines the expansion. A single snapshot can also suffice if it resolves infinitely many angular orders and momenta. For a second experiment with two freely falling tracers I give a sharp population count. The results assume a prescribed ionisation history and finite initial epoch. They do not establish identical primordial production or a fit to the observed sky.
+\vfill
+\noindent{\small\color{sea}\href{\git}{Calculations and source}\quad / \quad
+\href{https://doi.org/10.5281/zenodo.25683498}{Series archive}\quad / \quad
+\href{https://doi.org/10.5281/zenodo.25703000}{Previous paper}}\hfill{\small\color{slate}CC BY 4.0}
+
+\bpage{The question left by five distances}
+There is a simple objection to the last paper \cite{six}. If the particles in its two universes move differently, let them form structure. Follow a density crest. Let the baryons leave their own mark on the light. Surely one can tell the two universes apart by the time the crest has grown.
+
+For the particular pair in that paper the objection succeeds before we follow a single crest. Under the ionisation history specified below the two acoustic lengths differ by about eight parts in a hundred billion. No survey precision is implied by this number. The sign follows without rounding from Proposition~\ref{sign}.
+
+It does not end the question. I shall give the observer leave to choose any finite number of wavelengths and epochs, to measure signed perturbations rather than simply their squares, and to ask for the velocity as well as the density. The observer may insist that the amount of vacuum and the number of massive particles be the same. The calculation of the ruler must be carried out twice. There is still a choice of populations with opposite answers about the acceleration today.
+
+\lead{Three experiments}
+\textbf{I. A finite record.} Theorem~\ref{finite} is the main result. The lists of measurements are prescribed first. Their common values are produced by the proof. The result makes no assertion about an arbitrarily prescribed catalogue of values. Sections~\ref{slot} to \ref{growth} give the proof, including the untruncated angular evolution.
+
+\textbf{II. A history.} If one follows enough of the perturbation as a function of time, free streaming supplies a clock. One nonzero angular tail at a single momentum can suffice. A separate statement explains what additional source information makes even a density history decisive.
+
+\textbf{III. A count.} In a simpler experiment two geodesic tracers supply two integrals per bin. The moving drag boundary supplies a further restriction. In that problem the required number of populations can be calculated exactly.
+
+\feature{\textbf{The distinction to keep.} A finite list may be enlarged before the models are chosen. The proof then chooses a new pair. It gives no single distinct pair that survives every enlargement.}
+In all three experiments light travels locally at the same speed. The freedom concerns the expansion through which light and matter have propagated.
+
+\bpage{What is allowed to differ}
+Use $c=H_0=1$ in equations and the same physical $H_0$ in both models. Set $a_0=1$, $t=1+z=a^{-1}$, $u=t^2-1$. Here $t$ is a redshift variable, never proper time. Write $H$ for $H/H_0$ in these units and $\HH=aH$. Assume the expanding flat Friedmann solution of general relativity. In present critical units fix a rest fraction $B>0$ containing both a geodesic dust marker and cold baryons, and radiation $R>0$ including photons. Write $\alpha=1-B-R$ and assume
+\begin{equation}
+ 0<(1+R)/3<\alpha .
+ \label{margin}
+\end{equation}
+The moving gas has a single fixed particle mass $m$. With $p$ the magnitude of comoving momentum, set $y=p^2/m^2$, $x=y/(1+y)$ and
+\[
+ E(z,x)=\sqrt{1+ux},\qquad \beta(z,x)=t\sqrt{x}/E .
+\]
+These are the energy relative to its value today and the physical speed. Let $\lambda$ assign present energy fractions to a finite set of scales $\tau>0$. Within each population the three Cartesian coordinates $p_i/m$ are independent centred Gaussians with variance $\tau$. Under the number law $y=\tau W$, where $W$ has a chi-squared law with three degrees of freedom. Under the energy law $\nu_\tau$, reweight by $\sqrt{1+y}$ and normalise. Write $\mu=\int\nu_\tau\,\dd\lambda$ and $V=\alpha-\int\dd\lambda>0$.
+
+Dilution and redshifting of momenta \cite{gas,ap} give, with $m_j=\int x^j\dd\mu$,
+\begin{align}
+ H^2&=Rt^4+Bt^3+V+t^3\int E\,\dd\mu ,\label{H}\\
+ q_0&=H_z(0)-1=\tfrac12(1+R+m_1-3V),\label{q}\\
+ N&=\int\sqrt{1-x}\,\dd\mu .\label{N}
+\end{align}
+Here $N$ is rest mass density in critical units, hence fixes number density at fixed $m$. Acceleration means $q_0<0$. Coasting here means $q_0=0$ at the present instant. Equation \eqref{q} follows by differentiation. A common variance bound need not be a strict speed bound. The Gaussian has tails. Its first energy moment satisfies $m_1\le3(\alpha-V)\max\tau$ directly by reweighting.
+
+\bpage{What it means to calculate the ruler twice}\label{ruler}
+Fix the baryon and photon fractions $0<\Omega_b<B$, $0<\Omega_\gamma\le R$, $L=3\Omega_b/(4\Omega_\gamma)$ and $R_b=L/t$. The proper electron density $n_e(z)$ is a prescribed common function. With $\sigma_T$ the Thomson cross section the integral prescription \cite[eqs.~(2)--(5)]{bao} is
+\begin{align}
+ w(z)&=\frac{\sigma_T n_e(z)}{t R_b(z)},&
+ c_s(z)&=[3(1+R_b(z))]^{-1/2},\notag\\
+ 1&=\int_0^{d}\frac{w(z)}{H(z)}\,\dd z,&
+ r&=\int_{d}^{\infty}\frac{c_s(z)}{H(z)}\,\dd z .\label{drag}
+\end{align}
+In dimensional units the depth uses $c/H_0$ times the inverse dimensionless expansion and $r$ is in units $c/H_0$. Each world supplies its own $H$, its own root $d$ and its own sound integral. The transverse prediction is $\chi(z)/r$, where $\chi(z)=\int_0^z H^{-1}\dd z$. A radial prediction is $1/(Hr)$.
+
+Assume a nonnegative locally bounded piecewise continuous $w$, a unique finite positive root with $w(d)>0$, and real analyticity of $w$ in a neighbourhood of every trial root. Use the full family of positive finite mixtures, or its intersection with a convex open ball in total variation containing a coasting base. It suffices to take the entire positive mixture domain of \eqref{H} with a single common root interval on which $w$ is positive analytic. A sufficient global test is a depth below one even with $H=1$ up to the left edge, and a depth above one with $H=t^2$ by the right edge. Indeed $1\le H\le t^2$. Local restrictions are specified in \S\ref{slot}.
+
+\lead{A reproducible example}
+Use $B=.05,\ \Omega_b=.045,\ R=.00009,\ \Omega_\gamma=.00005$, so $L=675$. In the numerical examples take
+\[
+ w=.002\,x_e t^3/675,\qquad
+ x_e=1\quad(z\le7\ {\rm or}\ z\ge1050),\qquad x_e=.0002\quad(7<z<1050).
+\]
+Directly $H\ge\sqrt{B}\,t^{3/2}$ bounds the depth to 1050 below one (integrate the two powers separately). For larger $z$, $H\le t^2$ ensures crossing. This deliberately simple opacity permits exact comparisons. It is neither a recombination calculation nor a derivation of the acoustic peak of a processed galaxy catalogue.
+
+\bpage{The finite experiment}\label{list}
+A reading of a perturbation means a linear transfer amplitude in the dust-comoving synchronous convention described in \S\ref{evolve}. Fix a finite initial redshift $Z>0$ and a finite list of nonzero comoving wavenumbers in common physical units. At $Z$ prescribe the same independent initial variables in both models, with continuous angular profiles. These include $h,\eta,T$, rather than the constrained derivatives or the fractional distribution. In particular, the momentum response of the massive gas is initially independent of momentum. Zero initial gas response is permitted. Hold this prescription fixed while changing the populations.
+
+\begin{theorem}[Finite records]\label{finite}
+Assume \eqref{margin} and the common root conditions of \S\ref{ruler} for all trials. Let $I=[\tau_-,\tau_+]$ be any interval with $0<\tau_-<\tau_+$. Permit finite positive mixtures on $I$ with no prescribed upper bound on the number of occupied labels. For any finite selection from the following list there exist two such mixtures with equal readings and $q_0=\pm\varepsilon$ for some $\varepsilon>0$.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item $V,N,d,r$ themselves, distances, the two acoustic ratios above, expansion rates and any finite number of their redshift derivatives at strictly positive redshifts.
+\item At $0<z<Z$, the signed density, velocity and stress perturbations of the gas and the other species, metric amplitudes and their finite redshift derivatives at regular epochs where the coefficients are smooth. Include finite lists of such modes and initial columns. Angular readings may be brightness or polarisation multipoles, angular projections with the stress-energy weights, or multipoles of the response $T$ at fixed positive $p/m$.
+\item Values today of the integrated metric variables $h,\eta$, marker and baryon contrasts, baryon velocity, finitely many photon or massless radiation moments and multipoles of $T$ at fixed positive momenta. No time derivatives at zero are required.
+\end{enumerate}
+The pair may have the same occupied variance labels with strictly positive weights. A nonzero growing marker mode may be included. All the requirements may be imposed together.
+\end{theorem}
+Exclude individually tagged populations and direct point samples of $\delta f/f_0$. For velocity or stress use the usual integrated moments or their conventional normalisations with nonzero denominators. We do not include a direct measurement of the background pressure today. The common $V$ in \eqref{q} then makes the sign question immediate if that pressure is known. Ratios such as a logarithmic growth rate follow at matched nonzero denominators. For a fixed primordial covariance, powers built from a finite set of matched transfer columns agree. This last observation does not cover arbitrary integrals over a continuum of modes.
+
+\bpage{How to recognise a measurement of acceleration}\label{slot}
+Here is the mathematical difficulty. A finite map on an infinite family may have many equal values and still determine one chosen quantity without error. A count of the unknowns cannot prove Theorem~\ref{finite}.
+
+Let $X$ be the real vector space of finite signed sums of point masses on $I$. For a finite measurement map $F$ require real analyticity in the weights on every finite support, including a neighbourhood of zero for any extra weights. Negative extensions are used only for differentiation. Write $b=\dif q_0$. From \eqref{q},
+\[
+ 2b(\delta_\tau)=\int(3+x)\,\dd\nu_\tau .
+\]
+A slot of a multilinear derivative means one argument with all others fixed in $X$. Suppose each slot of each derivative of positive order of $F$ has the form
+\begin{equation}
+ \delta_\tau\longmapsto
+ \int [G(x)+c_1\sqrt{1-x}]\,\dd\nu_\tau(x).
+ \label{slotform}
+\end{equation}
+Here $G$ is bounded near zero, real analytic on $0<x<\infty$, and $G(x)=o(x)$ at infinity. The term with $c_1$ allows the count \eqref{N}. The function on $x>1$ is only an analytic test of identity. No particle has that squared speed.
+
+\begin{lemma}[Separation]\label{sep}
+A functional of form \eqref{slotform} that vanishes on $\ker b$ vanishes throughout $X$.
+\end{lemma}
+\begin{proof}
+It must be a multiple of $2b$. Subtract the corresponding $c_2(3+x)$ in \eqref{slotform}. Call the resulting integrand $J(x)$. Removing the positive Maxwell normaliser yields
+\[
+ \int_0^\infty e^{-v y}\sqrt{y(1+y)}\,J(y/(1+y))\,\dd y=0,\qquad v=1/(2\tau).
+\]
+This function is analytic for $v>0$ by exponential domination. An interval of zeros suffices. At $v=1,2,\ldots$ push the signed measure with factor $e^{-y}$ forward by $e^{-y}$. Every polynomial moment vanishes, hence the measure is zero by polynomial density on $[0,1]$. Continuity gives $J=0$ on $(0,1)$. Its derivative at one from below forces $c_1=0$ since the other derivatives stay bounded. Continue the remaining identity through one. Sublinear growth forces $c_2=0$.
+\end{proof}
+
+\bpage{A regular point on the coasting surface}
+Take $r_*$ to be the largest rank of $\dif F$ on the admissible positive mixtures, permitting signed directions in $X$ even at absent labels. It is an attained integer between zero and the number of readings. Select a nonzero minor there by fixing $r_*$ output coordinates and $r_*$ atom directions. Denote this determinant as a function of the base by $g$. At rank zero take $g=1$.
+
+\begin{lemma}[Transfer of rank]\label{rank}
+Under \eqref{slotform}, some coasting mixture has $g\ne0$. In fact every coasting mixture can be approached in total variation by such coasting mixtures.
+\end{lemma}
+\begin{proof}
+A coasting mixture exists. A single atom of mass $(3\alpha-1-R)/(3+\int x\,\dd\nu_\tau)$ suffices by \eqref{margin}. Fix any coasting base $\lambda_0$ and an occupied label $\sigma$. Suppose $g$ vanishes on a relative neighbourhood in the positive coasting slice. The directions
+\[
+ h_\tau=\delta_\tau-\frac{b(\delta_\tau)}{b(\delta_\sigma)}\delta_\sigma
+\]
+span $\ker b$. Any finite list can be added to $\lambda_0$ with small strictly positive coefficients. The resulting base remains admissible and coasting. Analyticity on that finite support makes all tangential derivatives of $g$ vanish at $\lambda_0$, since the open positive orthant of sufficiently small coefficients suffices.
+
+Every positive-order derivative of $g$ has property \eqref{slotform} in each slot. In a term of the differentiated determinant the distinguished argument enters exactly one factor. The others are scalars. Fixing all remaining arguments tangent, apply Lemma~\ref{sep} to the first. Then permit the first to be arbitrary and repeat for the second, and so on. All derivatives of every order vanish on arbitrary directions. Analyticity along the segment to the original nonzero minor contradicts this.
+\end{proof}
+This proof uses openness to arbitrarily small additions of new positive atoms, and the segment property. If a root restriction is needed one may take a convex neighbourhood of a coasting base cut out by a strict total variation bound, and maximise the rank there. A common analytic root interval persists under sufficiently small changes. The argument would fail on a fixed small support.
+
+\bpage{Why all the readings can be held fixed}
+At the coasting point of Lemma~\ref{rank}, $b$ is independent of the selected rows. Otherwise a linear combination with \eqref{slotform} would equal the nonzero $b$, contradicting Lemma~\ref{sep}. There are $r_*+1$ atom directions on which the augmented minor of $(F_{\rm sel},q_0)$ is invertible. Put a small positive mass on any of these atoms still missing, compensating at one occupied label to retain $q_0=0$. Continuity retains the minor. On this one finite support all weights now lie in the interior.
+
+Freeze the remaining weights. The ordinary inverse function theorem gives a curve $\lambda(y)$ on which
+\begin{equation}
+ F_{\rm sel}(\lambda(y))=F_{\rm sel}(\lambda(0)),\qquad q_0(\lambda(y))=y,\quad |y|<\varepsilon_* .
+ \label{curve}
+\end{equation}
+The selected minor remains of full row rank after shrinking the interval. Every other row of $\dif F$ is in its span at every point by maximality. Its derivative along the curve is zero. The entire list is constant. Choosing $y=\pm\varepsilon$ gives the required pair once we establish \eqref{slotform}.
+
+\lead{Background readings}
+On bounded redshift intervals a new shell contributes $t^3 E-1$ to $\dif H^2$, since its weight displaces vacuum. This is analytic in the auxiliary positive $x$ and $O(1+\sqrt{x})$ uniformly on those intervals. At fixed $z>0$ the same bound holds for any fixed redshift jet. It need not hold for the jet at zero. The usual product and inverse rules preserve the bound when just one slot is free. The simple drag root is analytic by the implicit function theorem near its positive, regular crossing. Differentiating its integral gives only bounded-interval integrals and positive-redshift evaluations.
+
+For the sound integral on an infinite interval, $H^2\ge Rt^4$ and $E\le t(1+\sqrt{x})$. The ratio of the shell contribution to $H^2$ is uniformly $O(1+\sqrt{x})$. The remaining sound weight is integrable. A uniformly convergent binomial expansion in small signed changes proves analyticity, and the same domination applies in complex neighbourhoods of each positive $x$. This proves \eqref{slotform} for the background list, including $V$ and $N$.
+
+\bpage{The evolution used in the proof}\label{evolve}
+Take a scalar Fourier mode $k>0$. A dot now denotes conformal time differentiation, so $\dot z=-H$. Use the synchronous metric amplitudes $h,\eta$ of Ma and Bertschinger \cite[eqs.~(21), (22), (42)]{mb}. Fix the time slicing by the geodesic dust marker $c$ with $\theta_c=0$. Set $h(Z)=0$ to remove the constant spatial mode. With physical densities restored, $\mathcal J=\sum(\rho_i+p_i)\theta_i$ is momentum divergence. The energy and momentum constraints and marker equation are
+\begin{equation}
+ \dot h=\frac{2}{\HH}(k^2\eta+4\pi G a^2\delta\rho),\qquad
+ \dot\eta=\frac{4\pi G a^2}{k^2}\mathcal J,\qquad
+ \dot\delta_c=-\dot h/2 .
+ \label{constraints}
+\end{equation}
+The perturbation of a true cosmological constant is zero. The term $4\pi G$ multiplies physical densities, equivalently $3/2$ multiplies densities in the chosen critical units. Initial $h,\eta$ and species data determine the two metric derivatives by \eqref{constraints}.
+
+\lead{The massive particles}
+Let $\xi$ denote the cosine of the angle to the wavevector, $\av{A}=\frac12\int_{-1}^1 A(\xi)\dd\xi$ and $f_0(p)$ the isotropic number distribution in momentum space. Set
+\[
+ \delta f=-p f_0'(p) T,\qquad S=\dot\eta-\tfrac12(\dot h+6\dot\eta)\xi^2 .
+\]
+The linear collisionless equation \cite[eqs.~(39), (40), (52)--(56)]{mb} reduces to
+\begin{equation}
+ \dot T+ik\xi\beta T=S .\label{stream}
+\end{equation}
+The sign can be checked by taking the angular average of $S$, which gives $-\dot h/6$. A momentum-independent initial $T$ and common metric give one response function for all populations of this mass. The actual $\delta f$ still depends on $f_0$.
+
+The variable $T$ describes a first variation. For bounded real perturbations it is obtained by differentiating $f_0(p\exp(-\epsilon T))$ at zero. A truncated linear approximation need not be positive at every momentum in the far tail. The backgrounds themselves are positive.
+
+\bpage{What the gas contributes}
+The present measure weights energy, whereas \eqref{stream} differentiates the number distribution. To convert correctly define
+\[
+ \Dop=p\partial_p=2x(1-x)\partial_x,\qquad
+ \mathcal B A=(3+x)A+\Dop A .
+\]
+Integration by parts in $p^2\dd p$ gives
+\[
+ \int_0^\infty p^2\sqrt{p^2+m^2}(-p f_0') A\,\dd p
+ =\int_0^\infty p^2\sqrt{p^2+m^2} f_0\,\mathcal B A\,\dd p .
+\]
+The Gaussian tails and the factor $p^3$ remove the two boundary terms. In critical units the gas contributions to \eqref{constraints} are
+\begin{align}
+ \delta\rho_g&=t^3\int E\av{(3+\beta^2)T+\Dop T}\,\dd\mu ,\label{gasrho}\\
+ \mathcal J_g&=ik t^3\int t\sqrt{x}\av{\xi(4T+\Dop T)}\,\dd\mu .\label{gasj}
+\end{align}
+Pressure and anisotropic stress use the angular trace and trace-free parts of the second moment. Their common radial expression is
+\begin{equation}
+ \mathcal B(E\beta^2 T)= E\beta^2[(5-\beta^2)T+\Dop T] . \label{gasstress}
+\end{equation}
+Indeed $\Dop E/E=\beta^2-x$ and $\Dop\beta/\beta=(1-x)/E^2=1-\beta^2$. Differentiating \eqref{stream} in the label at a \emph{fixed} metric supplies the extra equation
+\begin{equation}
+ (\partial_{\rm conf}+ik\xi\beta)\Dop T=-ik\xi(\Dop\beta) T,\qquad
+ \Dop T(Z)=0 .\label{extra}
+\end{equation}
+Variation of mixture weights is a different derivative and acts on the metric as well. Confusing these two operations would lose the feedback from gravity.
+
+\feature{\textbf{A check on normalisation.} A constant monopole at the initial epoch gives $\delta\rho_g=3(\rho_g+p_g)T$. Replacing energy weights by number weights in \eqref{gasrho} does not preserve this identity in general.}
+
+\bpage{Light, polarisation and baryon drag}
+For photons let $F_\gamma$ be the brightness perturbation and $G_\gamma$ the linear polarisation variable of \cite[eqs.~(59), (60), (63), (66)]{mb}. For either field use the convention
+$A=\sum_{\ell\ge0}(-i)^\ell(2\ell+1)A_\ell P_\ell(\xi)$.
+Suppress $\gamma$ on multipoles and put $\Pi=F_2+G_0+G_2$, $K=a n_e\sigma_T$. Then
+\begin{align}
+ \dot F_\gamma+ik\xi F_\gamma
+ &=4S+K[-F_\gamma+F_0-4i\xi\theta_b/k-\Pi P_2/2],\notag\\
+ \dot G_\gamma+ik\xi G_\gamma
+ &=K[-G_\gamma+\Pi(1-P_2)/2],\label{photon}\\
+ \dot\delta_b&=-\theta_b-\dot h/2,\qquad
+ \dot\theta_b=-\HH\theta_b+K(\theta_\gamma-\theta_b)/R_b .\notag
+\end{align}
+Here $\delta_\gamma=F_0$ and $\theta_\gamma=3kF_1/4$. An additional free massless species obeys the brightness equation with $K=0$. Take the baryons to have zero intrinsic pressure. The momentum exchanges cancel after weighting the two equations by $4\rho_\gamma/3$ and $\rho_b$. The collision operator has zero intensity monopole. This is the cold baryon, elastic Thomson model. Baryon thermal physics and nonlinear scattering are outside it.
+
+The conservation equations and the two temporal Einstein constraints suffice. Indeed the linearised Bianchi identity for the residual Einstein tensor, with its temporal components zero, makes the spatial trace zero since $\HH>0$ and its spatial divergence zero. In the scalar sector at $k\ne0$ those two conditions annul the remaining spatial tensor. Thus use of \eqref{constraints} does not discard the stress equation.
+
+\lead{Why the hierarchy need not be cut off}
+Use continuous functions of $\xi$ and, for $T,\Dop T$, of physical $x\in[0,1]$. The momentum coefficients extend continuously to the endpoints. Streaming is bounded multiplication, angular averages and the collision terms are bounded maps. On a finite initial interval and at fixed $k>0$ this is a linear equation on a product of Banach spaces with bounded piecewise continuous coefficients in redshift. Equivalently one can integrate the equations in angle without any multipole closure. No uniform claim as $k\to\infty$ or $Z\to\infty$ follows.
+
+\bpage{The response of a single inserted population}\label{insert}
+Denote the state just constructed by $Y$. After eliminating the metric derivatives and changing to redshift the equations read $Y'=A(z,\lambda)Y$. The operator uses only the two gas integrals \eqref{gasrho} and \eqref{gasj} for gravity. Standard successive substitution gives a convergent series, with terms bounded by $\|Y(Z)\|(\int\|A\|)^j/j!$. In a small complex neighbourhood of any finite set of real weights $H^2$ remains away from zero on the compact interval. The series then converges locally uniformly and gives the required analytic dependence.
+
+Insert a single new variance. In the differentiated equations the derivative of the state solves an inhomogeneous linear equation with forcing $(\dif A)Y$. Its \emph{direct} dependence on the added variance is an average of shell contributions. In differentiating the gas integral one integrates the already computed $T,\Dop T$ against the added energy law. The change of $T$ induced by the new metric is propagated by the homogeneous operator. The insertion is linear even though the original forward map was nonlinear.
+
+\lead{Continue only the inserted label}
+Keep every other label physical. For the inserted shell solve \eqref{stream} and \eqref{extra} at the fixed history of the base. The solution is given by the free propagation factor
+\[
+ \exp\left(-ik\xi\int_z^v\!\frac{\beta(r,x)}{H(r)}\,\dd r\right),\quad z\le v\le Z ,
+\]
+multiplying the initial response or the source integrated with $\dd v/H(v)$. It is analytic locally in $x>0$ with the positive square roots at real $x$. At $x\ge1$ the phase is real and
+\begin{align}
+ \int_z^Z\beta(v,x)\,\dd v&=(E(Z,x)-E(z,x))/\sqrt{x},\notag\\
+ \int_z^Z|\Dop\beta(v,x)|\,\dd v
+ &=\frac{x-1}{\sqrt{x}}\left(\frac1{E(z,x)}-\frac1{E(Z,x)}\right).\label{bad}
+\end{align}
+Thus $|T|\le C$ and $|\Dop T|\le C\sqrt{x}/E(z,x)$ there. The second integral is \emph{not} bounded uniformly in $x$ at zero redshift. It is the reason the endpoint requires a separate argument.
+
+\bpage{The price of coming all the way to today}
+At every fixed positive redshift $z$, $E\asymp\sqrt{x}$ for $x\ge1$, and $\beta,\Dop\beta$ are bounded by constants depending on $z$. All direct insertions of the three moments are $O(\sqrt{x})$. On compact regular subintervals away from zero, any fixed number of redshift derivatives satisfies the same bound by \eqref{stream} and \eqref{extra} and differentiation of the displayed coefficients.
+
+At $z=0$, $E=1$ while $\beta^2=x$. No such pointwise assertion is justified. Nevertheless, throughout $0\le z\le Z$ both density and momentum insertions are bounded by
+\[
+ C\left(1+\sqrt{x}+\frac{x}{E(z,x)}\right),\qquad
+ \int_0^Z\frac{x\,\dd z}{E(z,x)}
+ \le E(Z,x)-1=O(\sqrt{x}).
+\]
+The last inequality uses $E_z=tx/E$. Consequently variation of constants bounds the inserted state by $O(1+\sqrt{x})$ even at today. The stress term \eqref{gasstress} is absent from the two constraints. Inserting it directly under a time integral without further argument would be unsafe.
+
+\lead{Higher derivatives}
+Fix any finite list of additional physical weight directions. Derivatives of the base state and of $1/H$ are bounded on the compact interval. In the formula of \S\ref{insert}, weight derivatives of the phase are bounded by constants times $\int_0^Z\beta\,\dd z$ and one $\Dop$ derivative of that phase is bounded as in \eqref{bad}. The product rule therefore leaves the same two estimates for $T,\Dop T$ and their physical weight derivatives. Differentiating the variation-of-constants formula now gives the same $O(1+\sqrt{x})$ bound in the distinguished slot at every order. At physical $x$ near zero all the expressions stay bounded. Local complex domination gives analyticity in the distinguished label under the integrals.
+
+This proves \eqref{slotform} for the finite list, taking real and imaginary parts separately. Products and regular normalisations preserve it because a distinguished slot enters just one factor at a time. Equation \eqref{curve} therefore applies. In particular the proof does not treat an endpoint pressure, a present metric derivative or today's exact gas stress as an ordinary integrated reading.
+
+\bpage{A growing perturbation rather than an empty sky}\label{growth}
+It would be uninformative to arrange that all perturbations vanish. Here is an admissible initial column with strict marker growth. At the finite initial epoch take $\eta=-1$, $h=0$ and all species perturbations zero. Amplitude is factored out. The metric derivative is then fixed by the energy constraint. This is a curvature initialisation, with no assertion of a unique primordial growing mode.
+
+Take small nonzero $k$. Divide $h$, $\eta+1$, the density contrasts and all even angular parts of both photon fields and all gas and free radiation variables (including $\Dop T$) by $k^2$, the odd angular parts by $k^3$, and $\theta_b$ by $k^4$. The rescaled system has a continuous limit at zero. Indeed $ik\xi$ maps even to odd with one power of $k$ and odd to even with an extra $k^2$ after scaling. In \eqref{gasj} only the odd part contributes, so $\mathcal J=O(k^4)$ cancels the two powers in the denominator of $\dot\eta$ and the two in its rescaling. The baryon term $\theta_b/k$ has the required odd order. The rescaled affine systems converge in integrated operator norm after adjoining a constant component.
+
+Write $D=\lim_{k\to0}\delta_c/k^2$. At the limit baryons follow $D$, the gas monopole is $D/3$ and the radiation contrasts are $4D/3$, by angular averaging. Hence $\delta\rho/k^2\to(\rho+p)D$. From \eqref{constraints},
+\begin{equation}
+ \dot D=\frac{1-4\pi G a^2(\rho+p)D}{\HH},\qquad D(Z)=0 .\label{grow}
+\end{equation}
+The instantaneous equilibrium $[4\pi G a^2(\rho+p)]^{-1}$ increases strictly as $a$ increases. Each rest or radiation term in $a^2(\rho+p)$ decreases. Each moving shell contributes a positive multiple of $a^{-1}E(1+\beta^2/3)$, also decreasing. The vacuum contributes zero. A first contact with the rising equilibrium is impossible. Thus $\dot D>0$ throughout and $D>0$ after the initial time.
+
+By compactness and continuous dependence this strict derivative persists at sufficiently small fixed $k>0$ in a neighbourhood of one coasting base. Apply the rank argument inside that convex neighbourhood. More modes may be added without losing this one. This is a long-wavelength example, without any observational wavelength requirement. This completes Theorem~\ref{finite}. \hfill$\square$
+
+\lead{A solvable check}
+In the rest limit choose $R=.00009$, total dust $(2-4R)/3$ and complete with vacuum. For $Z=1000$, equation \eqref{grow} gives $D(1)$ in scale-factor notation equal to $\int_{1/1001}^1 \HH(a)^{-3}\dd a$, using the integrating factor $1/H$. The integral and direct evolution both give $0.555303721673$ to the digits shown.
+\bpage{What a complete angular history determines}\label{clock}
+Write $T_\ell$ for the angular coefficients of \eqref{stream} in the same convention as the photons. For $\ell\ge3$ there is no metric source. With $D_z$ denoting differentiation in redshift,
+\begin{equation}
+ -(2\ell+1)H D_z T_\ell
+ = k\beta\{\ell T_{\ell-1}-(\ell+1)T_{\ell+1}\} .\label{clockeq}
+\end{equation}
+Thus three adjacent histories with a changing middle coefficient already determine $H$ wherever its derivative in the denominator, $D_zT_\ell$, is nonzero. Here the transfer must be compared at the same $p/m>0$, $k$ and redshift. A constant nonzero overall rescaling per history is harmless if common to the triple.
+
+\begin{theorem}[Angular history]\label{rigid}
+Suppose the entire tail $T_\ell$, $\ell\ge2$, agrees on an open time interval in the two models, up to one common nonzero normalisation. If one tail coefficient is nonzero somewhere there, the expansion histories coincide everywhere in the class \eqref{H}. The same implication holds for fractional distribution multipoles at a common momentum with a nonzero logarithmic slope of $f_0$ in each model.
+\end{theorem}
+\begin{proof}
+Absorb the normalisation. On any open interval where $H$ differs, subtraction in \eqref{clockeq} forces all $D_z T_\ell$ for $\ell\ge3$ to vanish. The streaming recurrence gives zero projections of $\xi T$ on every degree $\ell\ge3$. At each such time $\xi T$ is a polynomial of degree at most two in the angular $L^2$ sense. Since $T$ is square integrable, that polynomial vanishes at zero. Thus $T$ has degree at most one. This contradicts a nonzero tail on any overlapping neighbourhood. The fractional multipoles multiply $T_\ell$ by a fixed momentum-dependent number. The same reasoning applies.
+
+The expansion is real analytic at every $a>0$ by \eqref{H}, since $0\le x\le1$ and the square root is locally uniformly separated from zero. Equality on an open interval propagates to the connected domain.
+\end{proof}
+In particular $q_0$ agrees. Taking $a\to\infty$ in \eqref{H} gives common $V$. The derivatives at $u=0$ of the remaining gas integral recover every moment of $\mu$, and polynomial density recovers the measure. This identifies energy in speed space without assigning names to particle species. For finite Maxwell mixtures it also identifies the occupied scales. In $y$ divide the common density by $\sqrt{y(1+y)}$. The remaining exponentials have distinct decay rates. Multiplication by the inverse of the slowest exponential followed by passage to infinity identifies its coefficient. Repeat on the remainder.
+
+\bpage{When a density history suffices}
+The previous clock resolves momentum and angle. A galaxy count does neither. To see what is missing, let $D=\delta_c$ for one real marker mode and $A=\delta\rho+3\delta p$ for the \emph{total} active source in the same dust-comoving gauge. The trace equation \cite[eq.~(21c)]{mb} and \eqref{constraints} give
+\[
+ \ddot D+\HH\dot D=4\pi G a^2 A .
+\]
+In this section alone let a subscript $l$ denote $\dd/\dd l$, $l=\log a$. Multiplication by $2a^2\dot D/\HH$ gives
+\begin{equation}
+ \frac{\dd}{\dd l}\big[(a\HH D_l)^2\big]=8\pi G a^4 A D_l .\label{inverse}
+\end{equation}
+This identity is exact at linear order. The familiar inverse-growth calculation for a dust source has a long history \cite[eqs.~(13)--(16)]{star}. Replacing $A$ by $\rho_cD$ would discard the perturbations of the other components.
+
+\begin{proposition}[One length or two]
+Suppose $D,A$ agree on a redshift interval, after a common mode normalisation, and $D$ is nonconstant. One common comoving distance across this interval forces the same expansion in \eqref{H}. If $D$ still agrees but $A_i=\lambda_i A_*$ for unknown constants and $A_*D_l$ has one strict sign, two disjoint common distance increments in the interval suffice.
+\end{proposition}
+\begin{proof}
+Subtract \eqref{inverse}. In the first case the difference of the squares is constant. Equal length forces an interior point of equal positive $H$, by integration of $1/H$. The constant is zero. Since $D_l\ne0$ on some open subinterval, analyticity finishes the proof. In the second case the difference would be strictly monotone for unequal $\lambda_i$. Two distinct interior zeros forbid this.
+\end{proof}
+A matched independent ruler converts a ratio into the length used here. Equal total density alone does not imply equal $A$. Equal density \emph{power} also loses information about signs and relative phases. Neither this proposition nor the angular theorem decides the unrestricted inverse problem for a single density spectrum as a continuous function of wavenumber today.
+
+
+\bpage{Why the early integral is a different measurement}\label{coldr}
+The ruler is not just an additional distance to a large, fixed redshift. In the cold limit the integration reaches epochs at which even a cold population was fast. To quantify the difference let $\tau=s v$ with $v\in[0,1]$. Write $\lambda_i$ now for the measure of energy over $v$ and use $\Delta=P-Q$. Set $J(b)=\mathbb E\sqrt{1+bW}$, with $W$ as in \S2. At scale factor $a$,
+\begin{equation}
+ A_i(a)=a^4 H_i^2=R+Ba+V_i a^4+
+ \int\frac{aJ(sv/a^2)}{J(sv)}\,\dd\lambda_i(v) .\label{early}
+\end{equation}
+Then $r_i=\int_0^{1/(1+d_i)} [3(1+La)A_i(a)]^{-1/2}\dd a$.
+
+\begin{theorem}[A logarithmic moment]\label{log}
+For fixed $R>0$, suppose the masses differ by $O(s^2)$ and the first $v$ moments by $O(s)$ as $s\downarrow0$. Assume the drag roots stay in a common compact interval where the depth derivatives are bounded below by a positive constant. Then, with $0\log0=0$,
+\begin{equation}
+ \boxed{\displaystyle
+ r_P-r_Q=\frac{3s}{8\sqrt{3}\,R^{3/2}}\int v\log v\,\dd(\lambda_P-\lambda_Q)+o(s).}
+ \label{logmoment}
+\end{equation}
+\end{theorem}
+The assumptions on the moments follow already from two fixed equal calibrated distances. Indeed on a bounded interval, with $g=1-t^{-3}$,
+\[
+ \Delta(a^3H^2)=-g\Delta V+\tfrac32su\int v\,\dd\Delta\lambda+O(s^2).
+\]
+Rationalising the difference of the inverse Hubble factors gives two bin integrals of this expression against a common strictly positive weight bounded above and below. The columns $g,u$ are uniformly independent there. The ratio $g/u$ is strictly decreasing by concavity of $g$ in $u$, so the two-row determinant is bounded away from zero by integration over interior subintervals. Thus both displayed coefficients are $O(s^2)$, and the vacuum difference is the negative mass difference.
+
+\bpage{Proof of the logarithmic term}
+On a compact redshift interval the previous expansion gives $H_P-H_Q=O(s^2)$ under the moment assumptions. The root shift and its effect on the integral are $O(s^2)$. Use a common upper limit $a_d=1/(1+d_P)$ bounded away from zero.
+
+Put $\dd\sigma=(1/J(sv))\dd\Delta\lambda$. Since $1/J(sv)=1-3sv/2+O(s^2)$ uniformly, $\int\dd\sigma=O(s^2)$ and $\int v\,\dd\sigma=O(s)$. In $\Delta A$ the term $\Delta V a^4$, the constant term $a\int\dd\sigma$ and
+\[
+ \frac{3s}{2a}\mathbf 1_{\{a>\sqrt{s}\}}\int v\,\dd\sigma
+\]
+each have integral of absolute value $o(s)$. In the remaining term put $a=\sqrt{s}\,b$. After division by $s$ its density in $b$ is the signed average of
+\[
+ L_v(b)=b[J(v/b^2)-1]-\frac{3v}{2b}\mathbf 1_{\{b>1\}} .
+\]
+Uniformly in $v$, this is bounded for $0<b\le1$ by the square-root inequality and is $O(b^{-3})$ above one by the second-order remainder. In rationalising $1/\sqrt{A_P}-1/\sqrt{A_Q}$ the remaining multiplier including sound speed is
+\[
+ -\frac{[3(1+La)]^{-1/2}}{\sqrt{A_P A_Q}(\sqrt{A_P}+\sqrt{A_Q})}.
+\]
+It is bounded and tends to $-1/(2\sqrt3 R^{3/2})$ uniformly on compact $b$ intervals. Indeed $aJ(sv/a^2)\le a+\sqrt{3s}$. The integrable envelope permits this replacement with $o(1)$ error after division by $s$, even for varying measures of bounded mass.
+
+Putting $b=\sqrt v\,y$ for $v>0$ yields
+\[
+ \int_0^\infty L_v(b)\dd b
+ =v\int_0^\infty L_1(y)\dd y-\tfrac34 v\log v .
+\]
+The logarithm is the integral of $1/y$ between the two subtraction thresholds. The first term vanishes in the limit after integration against $\sigma$. Replacing $\sigma$ by $\Delta\lambda$ in the bounded logarithmic moment costs $O(s)$. Combining the signs proves \eqref{logmoment}. \hfill$\square$
+
+\bpage{Putting the old pair on the stand}\label{old}
+\chap{EXPERIMENT A \quad / \quad THE SIX SCALES OF VERSION 6.0}
+Take the energy fractions printed by the earlier calculation \cite[\S14]{six}, at $\tau_j=(2j+1)10^{-14}/12$ for $0\le j\le5$. Call the higher-vacuum model $P$, reversing the labels of version 6.0. Use the fixed opacity of \S\ref{ruler}. For comparison with the old experiment, keep the five redshifts $0.1,0.3,0.6,1,1.5$.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Numerical evaluation\\\midrule
+Both drag redshifts, rounded & 1058.50432490831\\
+$d_P-d_Q$ & $+1.61026\,10^{-40}$\\
+$r_P$ & $0.0268726960253347312$\\
+$r_Q$ & $0.0268726960275894102$\\
+$r_P-r_Q$ & $-2.25468\,10^{-12}$\\
+Leading term of \eqref{logmoment} & $-2.25765\,10^{-12}$\\
+Relative difference $(r_P-r_Q)/r_Q$ & $-8.39022\,10^{-11}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{ruler.pdf}{The sound integrand difference for the earlier pair. The horizontal axis resolves the early interval where the ordinary fixed-redshift expansion fails. The independent moving-boundary correction in this example is far smaller.}
+
+The calculation in \textsf{ruler.py} checks the two roots at two quadrature orders and compares a direct momentum integral with a scaled modified Bessel function. The leading estimate misses the computed difference by about $0.13$ per cent. All entries describe the numerical representatives, not certified enclosures for the abstract fixed points of the earlier proof. In particular the last displayed digits are reproducibility checks. Neither their observational detectability nor a realistic ionisation error of this size is asserted.
+
+\bpage{A relative motion that counts twice}\label{relative}
+There is an intermediate question between a finite list of arbitrary size and an entire history. How much can an extra matter observable buy when the number of populations is bounded in advance?
+
+Split a fixed part of the geodesic dust into two distinguishable positive components. In a separate scalar mode set $D=\delta_1-\delta_2$ and $\Theta=\theta_1-\theta_2$. Common gravitational terms cancel from the dust equations \cite[eqs.~(42), (43)]{mb}. Thus $\dot D=-\Theta$ and $\dot\Theta=-\HH\Theta$. The same decaying relative mode occurs in the ideal pressureless treatment of \cite[eqs.~(2)--(5)]{sch}. With $C=a\Theta$ one obtains
+\begin{equation}
+ D_z=C\,\frac{1+z}{H},\qquad
+ q(z)=-\frac{(1+z)D_{zz}}{D_z},\qquad C\ne0 .\label{two}
+\end{equation}
+Relative density and velocity cancel common linear gauge shifts for two pressureless tracers. A zero $C$ supplies no clock. A pressure gradient or differential drag adds a forcing term. The two tracers here are \emph{not} identified with the photon-coupled baryons.
+
+For a self-consistent isolated relative mode impose zero background-mass-weighted density and velocity sums at finite release. With all other perturbations zero the sums remain zero and the metric can be unperturbed. This is a compensated mode. It may be superposed with other linear modes. Extending the nonzero decaying solution to a regular primordial limit is not assumed.
+
+\lead{The measured quantities}
+Fix $0=z_0<z_1<\dots<z_n$ below all drag roots. Measure the same nonzero $C$ in each model, the relative increments and the \emph{transverse} ratios $\chi(z_j)/r$, with equal independently calculated $r$. No radial-rate reading is imposed here. If $f=1/H_P-1/H_Q$, equality gives
+\begin{equation}
+ \int_{z_{j-1}}^{z_j} f\,\dd z=0,\qquad
+ \int_{z_{j-1}}^{z_j} (1+z) f\,\dd z=0 .\label{paired}
+\end{equation}
+The first equality uses the common ruler. The second uses the common $C$. A matched initial $D$ at $z_n$ also matches all individual node values for this compensated mode. This restricted experiment has no demand for matching every other growing mode.
+
+\bpage{The moving boundary gives one more zero}\label{zeros}
+Assume $w$ is convex on $[0,z_n]$ and nonnegative everywhere. The example in \S\ref{ruler} satisfies this below redshift seven. Write $g_Q=1/H_Q$ and set
+\[
+ A_*=\frac{\int_{d_P}^{d_Q}c_s g_Q\,\dd z}{\int_{d_P}^{d_Q}w g_Q\,\dd z},
+\]
+taking $c_s(d_P)/w(d_P)$ at coincident roots. Assume a common interval of all roots on which $w$ is continuous and positive. This ratio is positive and continuous. Subtraction of the two depth equations gives $\int_0^{d_P}wf\,\dd z=\int_{d_P}^{d_Q}w g_Q\,\dd z$. Hence
+\begin{equation}
+ r_P-r_Q=\int_{d_P}^\infty c_s f\,\dd z+A_*\int_0^{d_P}w f\,\dd z .\label{moving}
+\end{equation}
+The plus sign is important. A fixed drag boundary would simply omit the second term.
+
+\begin{lemma}\label{changes}
+Unless the expansions coincide, \eqref{paired} and equal rulers force at least $2n+1$ distinct sign changes of $f$ at positive finite redshifts.
+\end{lemma}
+\begin{proof}
+Each bin requires two interior changes. Otherwise a constant or an affine function vanishing at the sole change gives a nonzero signed integral, contrary to \eqref{paired}. Analyticity excludes a zero interval. Suppose there are exactly $2n$ changes. Every bin has precisely two, with the same exterior sign throughout all bins and beyond them. Orient $f$ to have positive exterior sign. Subtract from $w$ on each bin the line joining its two values at the changes. Convexity puts the remainder below zero between the changes and above zero outside, allowing equality. Its product with $f$ is nonnegative, and the subtracted integral is zero. The remainder of the depth integral is nonnegative and the sound integral strictly positive. This contradicts \eqref{moving}.
+\end{proof}
+
+\fig{zeros.pdf}{Two independent averages per bin. The illustrative quadratic residual annihilates both affine weights. Subtracting a secant from a convex weight leaves a product of one sign.}
+
+\bpage{The precise count for the tracer experiment}\label{count}
+\begin{theorem}[Population threshold]\label{population}
+Assume \eqref{margin}, \eqref{paired}, a common measured $C\ne0$, equal transverse ratios and rulers, and the opacity and root hypotheses of \S\ref{zeros} on the entire trial domain including its closed mass simplices. If one model uses at most $n$ Maxwell scales, the readings identify it against any positive Maxwell mixture. With $n+1$ scales allowed on both sides, there exist opposite signs of equal nonzero magnitude, with all occupied scales positive and arbitrarily cold. Both conclusions also hold with single-speed shells in place of Maxwell components.
+\end{theorem}
+Here are the determinant facts needed from \cite[\S\S5--8]{six}, with their justification. Put $v_0=(1+u)^{-3/2}$ and $G_\tau=\int E\,\dd\nu_\tau-v_0$. For shells use $E-v_0$. At $m$ ordered positive times the evaluation determinant of $m$ ordered labels has one strict sign, also for column pairs consisting of a value and its label derivative. A first time derivative at zero can replace the first positive evaluation.
+
+Indeed, first adjoin the vacuum column and time zero. In the shell Wronskian divide each column by its value and each derivative row $j$ by $(1/2)^{\underline j}$. The gas entries are $y_i^j$ with $y_i=x_i/(1+ux_i)$, the vacuum entries $(1-4j^2)Y^j$ with $Y=1/(1+u)>y_i$. The Vandermonde reduction leaves
+\[
+ P(Y)-4YP'(Y)-4Y^2P''(Y)<0,\qquad P(y)=\prod_i(y-y_i),
+\]
+since $YP'(Y)/P(Y)\ge m$ for $m\ge1$. This works for every prefix and for coalescing labels after division by the within-group Vandermondes. Consecutive division by the first nonvanishing column and differentiation reduces the zero count by Rolle's theorem. Equivalently each reduced initial Wronskian is the corresponding extended one divided by a power of the first column. Thus a nonzero combination of these $m+1$ functions has at most $m$ zeros with multiplicity.
+
+To pass to Maxwell columns, order the radial variables $y=p^2/m_{\rm particle}^2$ in the determinant integral. The extra factor after antisymmetrising is a positive row and column scaling of $\det[\exp(-y_i/(2\tau_j))]$. Ordered positive scales give a positive determinant by the exponential Vandermonde Wronskian. Confluence and the final steps follow on the next page.
+
+\bpage{A separating determinant and a fixed point}
+Derivative columns at positive repeated scales give the confluent exponential determinant by taking the Vandermonde limit. Its Wronskian has strictly positive factors from distinct exponent gaps and the derivatives of $-1/(2\tau)$. A zero label gives the rest column. Its first derivative is three times the corresponding shell derivative at zero by the finite second moment of $W$. Subtract the vacuum from value columns and expand on the row at zero. This proves the asserted determinant facts without differentiating an improper sound integral in temperature.
+
+\lead{Identification}
+At the $2n+1$ zeros from Lemma~\ref{changes} the difference of gas measures on labels annihilates the corresponding $G$ rows by \eqref{H}. If expansions coincide take any such times. For $l\le n$ occupied labels on one side take $2l+1$ rows and form a determinant of their paired value and derivative columns there, with one variable last column. It vanishes at the $l$ labels and has one strict sign elsewhere, since interchanges with pairs preserve parity. Integrating this function forces the positive competitor onto the same support. The square evaluation matrix recovers its weights. For an empty reference $G>0$ suffices. This is the familiar positive separation principle \cite{tanner} applied to the present observations.
+
+\lead{Necessity}
+Choose $2n+2$ distinct labels in $(0,s)$ and trial gas masses on two closed simplices of total at most $\alpha$, completing each with vacuum. Since
+\[
+ f=-b(z)\int G_\tau\,\dd\Delta\lambda,\qquad
+ b(z)=\frac{t^3}{H_PH_Q(H_P+H_Q)}>0 ,
+\]
+form $2n+1$ rows by applying \eqref{paired} and the right side of \eqref{moving} to $bG_\tau$. They depend continuously on the trials. For the tail $b|G_\tau|\le C t^{-2}$ by $R>0$. Every ordered maximal minor is nonzero. Otherwise a nontrivial combination of $2n+1$ columns would annihilate those functionals and require at least $2n+1$ positive zeros by the same sign argument with frozen $b,d_P,A_*$. The determinant bound permits at most $2n$. All minors have one sign by connectedness of the ordered label domain at frozen weights.
+
+\bpage{Two skies with a shared sound horizon}
+Take the alternating signed maximal minors, normalised to $\sum|w_j^*|=1$. Both signs occur $n+1$ times. Map the trial masses to the positive and negative parts multiplied by
+\begin{equation}
+ L_*=\frac{2(3\alpha-1-R)}{\sum_j (3+M_j)|w_j^*|},\qquad
+ M_j=\int x\,\dd\nu_{\tau_j}.
+ \label{map}
+\end{equation}
+Here $M_j$ denotes a first moment at label $j$. The first distance row is a positive common value plus $O(s)$ uniformly in the trials, since $G_\tau=1-v_0+O(s)$ on a bounded bin and the weight has uniform bounds there. Therefore $\sum w_j^*=O(s)$. Each output mass total is $\alpha-(1+R)/3+O(s)$, strictly inside the permitted interval for small $s$. The continuous map has a fixed point by Brouwer. All readings of this restricted experiment agree there by construction, and \eqref{map} forces the sum of the two $q_0$ values to vanish. If they were equal, their difference would add a derivative zero at $u=0$ to the automatic zero there and the $2n+1$ positive zeros. This contradicts the augmented determinant for $2n+2$ labels. This proves Theorem~\ref{population}. \hfill$\square$
+
+\lead{Experiment B. Six speed shells}
+For two bins ending at $0.5,1.5$, take $x_j=(2j+1)10^{-8}/12$, $0\le j\le5$, and the example opacity. Direct iteration of the map in \textsf{paired.py} at 97 decimal digits gives
+\[
+ q_P\simeq-7.160\,10^{-37},\quad q_Q\simeq+7.160\,10^{-37},
+ \qquad d_P-d_Q\simeq-2.601\,10^{-12}.
+\]
+The common ruler is about $0.02615587623$. Independent quadrature gives an absolute ruler residual below $2\,10^{-47}$. The drag redshifts in this experiment may differ. Theorem~\ref{finite} instead can match each of them exactly, with no promise of a small support. A radial measurement adds a zero at its node, which is absent from these requirements. Neither convergence of iteration in general nor certified floating-point equality is used in either existence proof.
+
+\fig{shells.pdf}{Present gas energy fractions from direct iteration. Each universe has three occupied shells. Rounding the displayed fractions would overwhelm the sign difference.}
+
+
+\bpage{One instant can contain a history}\label{oneinstant}
+Here is another way of strengthening the observer. Keep only one nonzero wavenumber and one observation time $z_o<Z$, but resolve the full angular response at each of a set of momenta. In this case the earliest signal has a mathematical signature.
+
+\begin{theorem}[A single angular snapshot]\label{snapshot}
+Use the curvature initialisation of \S\ref{growth}. Suppose that at $z_o\ge0$ the angular tails of degree at least two agree for every $p/m$ in a set with an accumulation point in $(0,\infty)$. Allow a different nonzero scalar normalisation at each momentum. Then $H$ agrees on $[z_o,Z]$, and $q_0$ is the same in \eqref{H}.
+\end{theorem}
+\begin{proof}
+At fixed positive momentum use the travel distance $r'=\int_{z_o}^z\beta/H\,\dd z$ as coordinate and denote its upper limit by $b$. From \eqref{stream}, with zero initial response,
+\begin{equation}
+ T(\xi)=\int_0^b [A(r')-\xi^2 C(r')]e^{-ik\xi r'}\,\dd r',
+ \quad A=\dot\eta/\beta,\quad C=(\dot h+6\dot\eta)/(2\beta).
+ \label{entire}
+\end{equation}
+This is entire in complex $\xi$. At release $\dot\eta=0$ and $\dot h=-2k^2/\HH(Z)$, so $C(b)\ne0$. Substituting $\xi=i y$ and changing variable to $y(b-r')$ gives by bounded convergence against the exponential weight
+\[
+ \lim_{y\to\infty}e^{-kyb}T(iy)/y=C(b)/k .
+\]
+Matching the tails on the physical angular interval leaves at most a polynomial of degree one after rescaling. Analytic continuation and the last limit force equal $b$.
+
+As a function of $v=m^2/p^2$, $b(v)=\int_{z_o}^Z(1+v a^2)^{-1/2}\dd z/H$ is analytic for $v>-1$. Equality on the stated set implies equality of all derivatives at zero. Thus the pushforwards of $\dd z/H$ by $a^2$ have all polynomial moments equal on a compact interval. The coordinate is one-to-one. Continuity gives equal $H$ there and analyticity extends it.
+\end{proof}
+One may use fractional phase-space perturbations instead of $T$ since the slope factor is nonzero at every positive momentum. This proof does not decide whether one finite angular order known over a continuum of momenta could replace the angular function in \eqref{entire}.
+
+\bpage{How badly can the snapshot inversion behave?}
+Theorem~\ref{snapshot} proves uniqueness by examining an entire function far outside its measured angular interval. Even exact knowledge of the functional form of the transport equation does not make this a stable procedure for arbitrary sources.
+
+Let $0<b_0<b_1$, $0<\epsilon<\min(1,b_1-b_0)$ and take a travel signal with $A=0$, $C=1$ on $[0,b_0]$. Extend it by a constant $\epsilon>0$ on $(b_0,b_1]$ with the same zero $A$. On the physical interval $|\xi|\le1$ the responses differ by at most $\epsilon(b_1-b_0)$. Yet the exponential length read by \eqref{entire} changes from $b_0$ to $b_1$. A continuous interpolation just after $b_0$ can be made on an interval of length $\epsilon$ at an additional error at most $\epsilon$. This example concerns the integral transform. The freely chosen functions are not asserted to be self-consistent Einstein sources.
+
+\fig{continuation.pdf}{A small tail in travel distance is inconspicuous at real angles. Along the imaginary axis its contribution eventually dominates. The figure uses the piecewise constant transform example with $k=1$, $b_0=1$, $b_1=2$, $\epsilon=10^{-6}$.}
+
+\lead{A finite upper bound where one is available}
+Suppose instead that both worlds share $V$ and their variances are at most $s$. Equation \eqref{q} immediately gives $|\Delta q_0|\le 3s(\alpha-V)/2$. With symmetric signs each magnitude is at most half this value. With $n$ exact calibrated distances the stronger $O(s^n)$ bound of \cite[\S\S9--16]{six} applies in this fixed-background experiment. Theorem~\ref{finite} deliberately supplies no lower bound of that order after additional perturbation data. A proof that the remaining interval is nonempty says very little about its width.
+
+\feature{\textbf{Quantifiers.} In a universe whose present acceleration is known to be bounded away from zero, a sufficiently cold exact pair of the kind constructed here cannot place that universe on either side of the comparison.}
+
+
+\bpage{A finite test for every fixed separation}\label{compact}
+Can one ever be assured of detecting a difference of specified size? For the last snapshot experiment the answer is yes, in a qualitative sense. The compactness of the physical model matters here.
+
+\begin{theorem}[Finite resolution]
+Fix $B,R,I,k,Z,z_o$ and the curvature initialisation of Theorem~\ref{snapshot}. Use any set of momenta with a positive finite accumulation point. For each $\delta>0$ there is a finite set of momentum and angular coordinates of the response $T$ and a tolerance $\epsilon>0$ such that agreement to within $\epsilon$ on those coordinates implies $|\Delta q_0|<\delta$. The statement holds for arbitrary positive mixtures on $I$ of mass at most $\alpha$.
+\end{theorem}
+\begin{proof}
+This space of measures is weakly compact. The map $\tau\mapsto\nu_\tau$ is continuous in total variation by the radial density and $\tau_->0$. It can be uniformly approximated in that norm by finite sums of fixed measures times continuous functions of $\tau$, using a partition of unity. Thus weak convergence of $\lambda$ gives total variation convergence of $\mu$. Equations \eqref{H} and \eqref{q} are continuous and the evolution operators converge in integrated norm. Every fixed angular coefficient of $T$ is continuous. At zero gas mass define $T$ as the test-particle response, with no inference that a missing population is observable.
+
+The set of pairs with $|\Delta q_0|\ge\delta$ is compact. By Theorem~\ref{snapshot} every pair there differs on some coordinate. The open sets where the absolute difference exceeds half that pair's positive difference cover it. A finite subcover and the smallest of the corresponding tolerances suffice. An empty pair set is immediate.
+\end{proof}
+The theorem also applies with continuous projective comparisons. At a given momentum the tail cannot vanish by \eqref{entire}. Use the minors $T_i(P)T_j(Q)-T_j(P)T_i(Q)$, $i,j\ge2$, to test proportionality and repeat the open-cover argument. This formulation bounds the minors in the fixed response normalisation, without dividing by a possibly tiny component.
+
+\feature{\textbf{The two orders of choice.} Fix finitely many coordinates first and the sign can still differ arbitrarily close to zero. Fix a positive gap first and some finite family resolves it. No practical size of this family or instrumental precision follows from compactness.}
+
+\bpage{An exact check on the first experiment}\label{exact}
+We return to the six Maxwell labels of \S\ref{old}. Can rounding alone explain the discrepancy? Here is a proof using the exact distance equalities, independent of the printed weights.
+
+\begin{proposition}\label{sign}
+For the prescribed example opacity and the six labels of \S\ref{old}, any distinct pair with the five exact calibrated distances equal has different drag redshifts and different sound horizons. The larger vacuum fraction gives the larger drag redshift and the smaller ruler.
+\end{proposition}
+\begin{proof}
+Divide the differences in masses and vacuum by the total variation of the signed difference of gas label measures, obtaining $p_i$ and $D$, so $\sum|p_i|=1$, $D=-\sum p_i$. Write $s=10^{-14},\ v_i=(2i+1)/12$, $0\le i\le5$. The normalised difference of $H^2/t^3$ is
+\[
+ F(u)=-Dg(u)+K(u),\qquad
+ K=\sum_i p_i\int (\sqrt{1+ux}-1)\,\dd\nu_{s v_i},\quad
+ g=1-(1+u)^{-3/2}.
+\]
+In addition to $r_0=0$ it has five zeros $r_j$ interior to the five bins, by rationalisation. These exhaust its zeros by \S\ref{count}. At these five positive zeros the evaluation matrix has all ordered five-column minors of the same strict sign. Consequently the $p_i$ alternate.
+
+Set $U=5.25$, $d_j=(2j+1)!!,\ c_j=|\binom{1/2}{j}|,\ h_j=|\binom{-3/2}{j}|$. I claim $|D|>.01s^5$. If not, use a Rolle zero of $F^{(j)}$ in $[0,U]$ for each $1\le j\le5$. After removing the signed binomial factor, the gas derivative divided by $j!$ at $\xi$ has kernel
+\[
+ \frac{\mathbb E[(\tau W)^j(1+(1+\xi)\tau W)^{1/2-j}]}{J(\tau)} .
+\]
+Its difference from $d_j\tau^j$ is at most
+$d_j\tau^{j+1}[(j-1/2)(1+U)(2j+3)+3/2]$
+by the mean value theorem and $1\le J(\tau)\le1+3\tau/2$. Thus
+\[
+ \Big|\sum_i p_i v_i^j\Big|
+ \le .01\,\frac{h_j}{c_jd_j}s^{5-j}+400s .
+\]
+The five ratios are $1,1,1/3,1/15,1/105$. The degree-zero sum is bounded by $.01s^5$.
+\clearpage
+\noindent{\large\bfseries The sign cannot be lost at the moving boundary}\par\medskip
+The monic $P(v)=\prod_{j=1}^{5}(v-j/6)$ has absolute coefficient sum below eight. Its values at $v_i$ alternate with magnitude at least $45/12^5>.00018$. The moment bounds instead give $|\sum_i p_iP(v_i)|\le .01/105+8\cdot401s<.000096$. This proves the claim on $|D|$.
+
+Use divided differences, with repeated nodes understood by continuity. Since $F$ vanishes at the six nodes,
+\[
+ F(u)=\prod_{j=0}^5(u-r_j)\,F[r_0,\ldots,r_5,u] .
+\]
+The gas part of the last factor has magnitude at most $c_6d_6s^6<2.78\,10^{-9}|D|$ by the sixth derivative bound. Below $U$ the vacuum part is at most $h_6|D|$, so $|F|<65000|D|$ there.
+
+On $101\le t\le140$ one has $10200\le u\le19599$. The divided difference product rule for $(1+u)^{-1}(1+u)^{-1/2}$ gives
+\[
+ g[r_0,\ldots,r_5]\ge
+ \frac{1}{2.5\prod_{j=1}^5(1+z_j)^2}>.003 .
+\]
+Indeed all fifth-order product terms before negation are negative, and the term with all five differences on the reciprocal already gives the bound. By the recurrence,
+$|g[r_1,\ldots,r_5,u]|\le2h_4/(u-U)<.0005$.
+Thus $g[r_0,\ldots,r_5,u]<-1.25\,10^{-7}$. Here $F$ has sign $D$ and magnitude exceeding $10^{17}|D|$ by the product formula. That sign persists beyond the last bin because no further zero is possible.
+
+Up to the common positive normalisation the inverse expansion difference is $-bF$ with $b$ from \S\ref{count} and the following page. Since $1\le H\le t^2$, $1/(2t^3)\le b\le t^3/2$. The absolute depth contribution up to $z=1.5$ is below $40|D|$. On $101\le t\le140$ alone it exceeds $10^8|D|$ since $w>.0006$. Both roots exceed 1050. The signed depth difference to $d_P$ and the sound tail thus both have sign $-D$. The depth equation and \eqref{moving} prove the two assertions.
+\end{proof}
+
+
+\bpage{Recovery from angular magnitudes alone}\label{magnitudes}
+There is a stronger form of Theorem~\ref{snapshot}. We can stay on the real angular interval, discard the phases and lose arbitrarily many angular orders. The price lies in the size of those that remain.
+
+\begin{corollary}\label{mag}
+For the initial column of Theorem~\ref{snapshot}, at each one of its required momenta it suffices to match $|T_\ell|$ along any unbounded sequence of orders, up to a fixed positive multiplier for that momentum. The sequence may depend on momentum.
+\end{corollary}
+\begin{proof}
+Project \eqref{entire} onto the Legendre basis. With $j_\ell$ the spherical Bessel function, the plane-wave projection gives
+\[
+ T_\ell=\int_0^b [A(r')j_\ell(kr')+C(r')j_\ell''(kr')]\,\dd r' .
+\]
+Indeed $i^\ell\av{P_\ell(\xi)e^{-iy\xi}}=j_\ell(y)$ by Rodrigues' formula, integration by parts and the Bessel integral \cite[\S10.54]{dlmf}. Two differentiations account for the positive sign. Uniformly for $0\le y\le kb$, the power series \cite[\S10.53]{dlmf} yields
+\begin{align*}
+ (2\ell+1)!!\,j_\ell(y)&=y^\ell[1+O(\ell^{-1})],\\
+ (2\ell+1)!!\,j_\ell''(y)&=\ell(\ell-1)y^{\ell-2}[1+O(\ell^{-1})].
+\end{align*}
+After extracting the leading powers the absolute term of index $j\ge1$ in either remainder is bounded, for $\ell\ge2$, by
+$(1+2j)^2[(kb)^2/(2(2\ell+3))]^j/j!$.
+The sum is $O(1/\ell)$. By continuity at release,
+$\int_0^b C(r') (r')^{\ell-2}\dd r'\sim C(b)b^{\ell-1}/(\ell-1)$.
+This follows by normalising the power to a probability density, which puts vanishing mass on every interval bounded away from $b$. Since $C(b)\ne0$, the second term dominates and
+\[
+ T_\ell\sim\frac{\ell\, C(b)b(kb)^{\ell-2}}{(2\ell+1)!!},
+ \qquad
+ \boxed{\displaystyle b=\frac1k\lim_{\ell\to\infty}
+       [(2\ell+1)!!\,|T_\ell|]^{1/\ell}} .
+\]
+The limit is unaffected by a fixed nonzero normalisation or restriction to a subsequence. The moment argument of Theorem~\ref{snapshot} finishes the proof.
+\end{proof}
+These are fixed-wavenumber transfer coefficients, not the angular power spectrum after integration over wavenumber. The double factorial explains why a high-order uniqueness theorem can be a poor prescription for an instrument.
+
+\lead{Numerical check}
+For prescribed sources $A=0$, $C=1$ on $[0,1.7]$ with $k=1$, one has $T_\ell=j_\ell'(1.7)$ for $\ell\ge2$. At order 64 the raw length estimate is about $1.799$ and $|T_\ell|$ is below $10^{-93}$. By order 2048 the estimate is $1.706$, with $|T_\ell|<10^{-6037}$. The script \textsf{clocks.py} also checks direct Legendre projection at low orders.
+\bpage{An error bound for a moving angular mode}\label{stability}
+The entire snapshot requires extraordinary resolution. A different estimate applies if the observer can follow just three neighbouring multipoles in time. Let a fixed positive $p/m$ and a fixed $k$ be understood. In \eqref{clockeq} take $U_i=1/H_i$ and define
+\[
+ F_i=\frac{k\beta}{2\ell+1}
+ \{\ell T_{\ell-1,i}-(\ell+1)T_{\ell+1,i}\},\qquad \ell\ge3.
+\]
+Suppose the three normalised histories differ by at most $\epsilon$ in uniform norm on $[0,L_0]$, with $|F_P|\ge m_*>0$ there. Assume $F_P$ continuously differentiable. Write $J(z)=\int_0^z(U_P-U_Q)\dd y$. Subtraction and integration by parts in the term $\Delta T_\ell'/F_P$ give
+\[
+ \norm{J}\le\epsilon
+ \left(\frac2{m_*}+\frac{L_0\norm{F_P'}}{m_*^2}+\frac{kL_0}{m_*}\right)=:\epsilon_* .
+\]
+Indeed $\Delta T_\ell'=-F_P\Delta U-U_Q\Delta F$, $U_Q\le1$ and $|\Delta F|\le k\epsilon$. No differentiation of the measurement error is required.
+
+Since $J(0)=J'(0)=0$ and $J''(0)=-\Delta q_0$, Taylor's formula gives, for $0<h\le L_0$,
+\[
+ |\Delta q_0|\le2\epsilon_*/h^2+h\norm{J'''}/3.
+\]
+Uniform derivative bounds follow from \eqref{H} on this compact interval. One can do better. The kernels and inverse expansions are analytic and uniformly bounded in a common complex neighbourhood of $[0,L_0]$. Indeed the radicands are at least one on the interval, with uniformly bounded derivatives in a small surrounding set. Shrink it to avoid zeros, first for $E^2$ and then for $H^2$.
+
+After affine rescaling take a closed Bernstein ellipse of parameter $\rho>1$ inside this set. The Chebyshev coefficients of $J$ are $O(\rho^{-j})$ by the Laurent formula on $x=(w+w^{-1})/2$. The second derivative of the tail beyond degree $n$ is $O(n^4\rho^{-n})$ by applying Markov's polynomial inequality twice to each term. The partial sum has second derivative $O(n^4(\epsilon_*+\rho^{-n}))$ by the same inequality. Taking $n$ just above $\log(1/\epsilon_*)/\log\rho$ gives $|\Delta q_0|=O(\epsilon_*\log^4(1/\epsilon_*))$. This conditional upper bound degenerates when the measured mode stalls. No claim of optimality is made.
+
+The needed polynomial estimate at an endpoint also follows by interpolation at $\cos(j\pi/n)$. The second derivatives at $1$ of the cardinal polynomials have signs $(-1)^j$, since their numerators have roots at most one and their denominators alternate. Thus the sum of their absolute values is $T_n''(1)=n^2(n^2-1)/3$ by the Chebyshev cosine formula. Here $T_n$ denotes the Chebyshev polynomial. Reflection gives the other endpoint.
+
+
+\bpage{What was known and what remains at issue}
+\lead{Growth and kinetic transport}
+Starobinsky \cite{star} inverted the usual growth equation for the expansion, and L'Huillier and colleagues \cite{def} developed a reconstruction from growth data. The synchronous equations and their angular sources are classical \cite{mb}. The present inverse identities preserve the distinction between knowing the dust contrast and knowing its total active source. The relative tracer is a decaying mode familiar from the work of Schmidt \cite{sch}. No claim of discovery is attached to those equations.
+
+The particle distribution has long been a source of degeneracy. Cuoco and colleagues \cite{cuoco} and Alvey, Escudero and Sabti \cite{alv} examined the observational sensitivity to the neutrino distribution. A constraint on a distribution from a likelihood and an equality between two exact solutions of a finite observation map answer different questions. In a different inverse problem Bera, Bonnet-Ben Dhia and Chesnel \cite[Theorem 2.2]{bera} construct changes preserving finitely many scattering readings under a surjectivity condition. The implicit function step is standard. The step for scrutiny here is the transfer of maximal rank onto the coasting slice by testing each derivative against the continued velocity kernel.
+
+\lead{What the angular calculation borrows}
+Dodelson and Vesterinen \cite[eq.~(3)]{dv} used the momentum-dependent travel distance of massive neutrinos. Tully and Zhang \cite[eqs.~(2.15)--(2.16)]{tz} give a line-of-sight projection. The recovery from the resulting length function is a compact moment argument, also expressible through a generalised Stieltjes transform \cite[eq.~(8)]{schwarz}. The proposed result links an endpoint at finite release to the high angular orders of a self-gravitating solution and uses those lengths to distinguish expansion histories. The double-factorial formula does not apply to an assumed last-scattering surface without checking the boundary term.
+
+\lead{What to test first}
+The logarithmic moment, the sign certificate at the specified cold scale and the tracer count with a moving drag boundary are further candidates for independent comparison. Known sparse positivity results and the distance determinants of the previous edition are essential antecedents. This is a targeted comparison. Priority remains unsettled. No general inverse theorem for a fully specified primordial theory is claimed.
+
+\bpage{The assumptions that could decide the matter}
+\lead{Could one insist on a single relic?}
+Yes. In the constant-vacuum family with known $B,R,H_0$, the earlier sparse theorem \cite[\S5]{six} already identifies a one-scale model against unrestricted Maxwell mixtures from three calibrated distances. Equal independent rulers and three matched transverse ratios provide those distances here. A particle theory may impose still stronger relations between temperatures, weights and initial conditions. The ability to add a minute new population is indispensable to the rank proof.
+
+\lead{Does the observed sky sit on one of these curves?}
+That question has a separate answer for the restricted six-ratio experiment of \cite[\S\S18--23]{six}. Its simultaneous region excludes nonacceleration within the stipulated class. Adding predictions as requirements while retaining that same region cannot restore an excluded solution. The pairs here generate their own common readings. They have not been fitted to that survey.
+
+\lead{Where might more information enter?}
+An independently evolved ionisation history may be treated only after checking the response of that additional evolution. The derivation of \eqref{moving} uses the same opacity weight on both sides. A self-consistent plasma calculation can change it. Likewise a measured clustering peak need not be the integral ruler \cite{bao}. A catalogue contains window functions, biases, stochastic initial conditions and nonlinear evolution. Its entries are not directly the variables of \eqref{constraints}.
+
+\lead{A question for the next calculation}
+Start with a specified production mechanism and require the regular adiabatic solution as the initial redshift tends to infinity. Select a finite list of measured growth and lensing windows. Is the one-label response of every weight derivative still sublinear under analytic continuation? The bound \eqref{bad} was used at finite release. Neither the passage to a singular initial epoch nor the integration over an unbounded spectrum is licensed by the present proof.
+
+\feature{A finite record may leave the sign undecided because the alternatives are extremely close. A sufficiently rich record resolves every gap fixed in advance. Which conclusion an observer needs depends on the size of the difference the observer is trying to detect.}
+
+\smallskip\noindent{\small\textbf{Research record.} The \href{\git}{source archive} contains the equations, numerical inputs, checks and figures. OpenAI Codex assisted with the investigation, proofs, adversarial reviews, writing, software and illustrations. These internal checks do not constitute external peer review.}
+
+\clearpage
+\renewcommand{\refname}{Sources and prior work}
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength\itemsep{5pt}
+\bibitem{six} Albert Tan Sin Hon. \emph{How Cold Is the Ambiguity?} Five Spheres VI, working paper 6.0, 2026. \href{https://doi.org/10.5281/zenodo.25703000}{doi:10.5281/zenodo.25703000}.
+\bibitem{gas} F. Astorga, O. Sarbach and T. Zannias. The evolution of a spatially homogeneous and isotropic universe filled with a collisionless gas. \arx{1405.2173}.
+\bibitem{ap} C. Armendariz-Picon and J. T. Neelakanta. How cold is cold dark matter? \arx{1309.6971}.
+\bibitem{bao} F. Asensio-Rivera, N. Sch\"oneberg, H. Gil-Mar\'in and L. Verde. The BAO scale. How standard is the standard ruler? \href{https://arxiv.org/html/2603.03443v2}{arXiv:2603.03443v2}.
+\bibitem{mb} C.-P. Ma and E. Bertschinger. Cosmological perturbation theory in the synchronous and conformal Newtonian gauges. \arx{astro-ph/9506072}.
+\bibitem{star} A. A. Starobinsky. How to determine an effective potential for a variable cosmological term. \arx{astro-ph/9810431}.
+\bibitem{sch} F. Schmidt. The effect of relative velocity and density perturbations between baryons and dark matter on the clustering of galaxies. \arx{1602.09059}.
+\bibitem{tanner} A. Eftekhari, J. Tanner, A. Thompson, B. Toader and H. Tyagi. Sparse non-negative super-resolution, simplified and stabilised. \arx{1804.01490}.
+\bibitem{dlmf} National Institute of Standards and Technology. \emph{Digital Library of Mathematical Functions}. Spherical Bessel functions, \href{https://dlmf.nist.gov/10.53}{10.53.1} and \href{https://dlmf.nist.gov/10.54}{10.54.1}.
+\bibitem{def} B. L'Huillier, A. Shafieloo, D. Polarski and A. A. Starobinsky. Defying the laws of Gravity I. Model-independent reconstruction of the Universe expansion from growth data. \arx{1906.05991}.
+\bibitem{cuoco} A. Cuoco, J. Lesgourgues, G. Mangano and S. Pastor. Do observations prove that cosmological neutrinos are thermally distributed? \arx{astro-ph/0502465}.
+\bibitem{alv} J. Alvey, M. Escudero and N. Sabti. What can CMB observations tell us about the neutrino distribution function? \arx{2111.12726}.
+\bibitem{bera} A. Bera, A.-S. Bonnet-Ben Dhia and L. Chesnel. A continuation method for building invisible obstacles in waveguides. \arx{2005.06939}.
+\bibitem{dv} S. Dodelson and M. Vesterinen. Cosmic neutrino last scattering surface. \arx{0907.2887}.
+\bibitem{tz} C. G. Tully and G. Zhang. Multi-messenger astrophysics with the cosmic neutrino background. \arx{2103.01274}.
+\bibitem{schwarz} J. H. Schwarz. The generalized Stieltjes transform and its inverse. \arx{math-ph/0405050}.
+\end{thebibliography}
+\endgroup
+\end{document}

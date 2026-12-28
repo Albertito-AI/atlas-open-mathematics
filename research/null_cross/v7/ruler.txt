@@ -1,0 +1,17 @@
+VI Maxwell pair. P high vacuum, Q low vacuum. Units c=H0=1.
+Fixed ionisation profile. Opacity changes at z=7 and 1050.
+Drag order, degree 56 10 d_P - d_Q 1.61026092643e-40
+Drag order, degree 72 14 d_P - d_Q 1.61026092643e-40
+d_P 1058.504324908313733594367820570688674530281401083184715
+d_Q 1058.504324908313733594367820570688674530281240057092072
+Maximum root change 3.431e-62
+Radial and outer orders 16 r_P - r_Q -2.2546789878772e-12
+Radial and outer orders 24 r_P - r_Q -2.2546789878772e-12
+r_P 0.0268726960253347312
+r_Q 0.0268726960275894102
+Scaled Bessel check agrees in both radii to absolute error below 1e-15.
+Signed t log t moment -0.00089032818674091
+Leading estimate -2.2576519975031e-12
+Gap / leading estimate 0.99868314087857
+Gap / r_Q -8.39022249782e-11
+PASS. Numerical diagnostics only.

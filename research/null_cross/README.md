@@ -1,5 +1,9 @@
 # Five Spheres and the Weight of Light
 
+**[Version 7.0 · How Much of a Universe Can We Hear?](v7/) · [34-page paper](v7/Five_Spheres_VII.pdf) · [Four offline experiments](v7/Five_Spheres_VII_Lab.html) · [Series archive](https://doi.org/10.5281/zenodo.25683498)**
+
+An independently calculated sound horizon distinguishes the earlier pair under the stated opacity. Yet any finite selection of the specified growth, perturbation and distance readings can admit a new pair that shares the drag redshift, ruler, vacuum and abundance while disagreeing about present acceleration. The number of cold populations is unrestricted. A sufficiently resolved angular history or an ideal single snapshot can determine expansion. The paper assumes a finite starting epoch and a prescribed ionisation history. [Checks and limits](v7/record.md) · [Sources](v7/sources.md)
+
 **[Version 6.0 · How Cold Is the Ambiguity?](v6/) · [30-page paper](v6/Five_Spheres_VI.pdf) · [Four offline experiments](v6/Five_Spheres_VI_Lab.html) · [Zenodo 6.0](https://doi.org/10.5281/zenodo.25703000)**
 
 How many cold particle populations can five distances distinguish? Three Maxwell scales in each model can conceal opposite signs of present acceleration. The paper derives the sharp cold limit with errors and tests six transverse acoustic measurements. Those data exclude nonacceleration under the stated matter and statistical assumptions. Changing the late pressure law reverses the answer. [Checks and limits](v6/record.md) · [Sources](v6/sources.md). Independent assessment remains open.

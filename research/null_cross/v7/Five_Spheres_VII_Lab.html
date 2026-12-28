@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much of a Universe Can We Hear? · Five Spheres VII</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#142e46;font:16px/1.54 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px clamp(14px,4vw,50px)}header{border-top:3px solid #086965;padding:20px 0 12px}small{color:#076867;font-weight:700;font-size:12px;letter-spacing:.11em;text-transform:uppercase}h1,h2,h3,big{font-family:Georgia,serif;font-weight:normal;line-height:1.08;margin:.4em 0}h1{font-size:clamp(36px,5.5vw,60px);letter-spacing:-.04em}h2{font-size:clamp(26px,3.5vw,38px);margin-top:0}h3{font-size:22px}nav{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0 21px}button,input{accent-color:#006d6a;font:inherit}button{border:1px solid #adc2bd;border-radius:4px;background:none;color:#142e46;cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px}button:hover{background:#e0e8e4}button[aria-pressed=true]{background:#086965;border-color:#086965;color:white}input{width:100%;display:block;margin:10px 0 20px}button:focus-visible,input:focus-visible{outline:3px solid #b44620;outline-offset:2px}label{font-weight:650;display:block;font-size:14px}output{float:right;color:#006863;font-variant-numeric:tabular-nums}article{background:#fff;border:1px solid #d4ded9;padding:clamp(14px,3vw,29px)}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(235px,1fr);gap:clamp(17px,3vw,35px)}canvas{display:block;width:100%;height:300px}aside{background:#f1f7f5;padding:22px 17px}.sub,figcaption,footer{font-size:14px;color:#465e6a}figcaption{margin-top:8px}.answer{border-top:1px solid #aacbc4;padding-top:14px;line-height:1.45;font-size:15px}.answer strong{font:normal 29px/1.3 Georgia;color:#006965;display:block}p{margin:0 0 16px}details{border-top:1px solid #ddd;margin-top:25px;padding:12px 0 0}summary{font-weight:600;cursor:pointer}details p{margin:10px 0 0}footer{margin:1em 0}a{color:#006965}.hint{color:#a6411c}#reset{margin-left:auto}#note{font-family:Georgia;font-size:19px;margin:7px 0} @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}main{padding-top:12px}canvas{height:235px}#reset{margin-left:0}button{font-size:13px;padding:9px}}
+</style>
+<main><header><small>Atlas open mathematics &nbsp; / &nbsp; Five Spheres VII &nbsp; / &nbsp; 7.0</small>
+<h1>How Much of a Universe Can We Hear?</h1><div id="note">Four experiments on the limits of knowing the expansion.</div></header>
+<nav aria-label="Experiments"><button data-i="0">01 &nbsp; Travel</button><button data-i="1">02 &nbsp; Angular orders</button><button data-i="2">03 &nbsp; Two readings</button><button data-i="3">04 &nbsp; The ruler</button><button id="reset">Reset</button></nav>
+<article><h2 id="title"></h2><p id="intro"></p><div class="grid"><div><canvas id="plot" role="img" aria-label="Scientific chart"></canvas><figcaption id="cap"></figcaption></div><aside><div id="sliders"></div><div class="answer" id="out" aria-live="polite"></div></aside></div><details><summary>How this experiment works</summary><p id="method"></p></details></article>
+<footer>Albert Tan Sin Hon · Working paper 7.0 · 28 December 2026 · <a href="https://doi.org/10.5281/zenodo.25683498">Series archive</a> · <a href="https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v7">Reproduce the calculations</a><br>Original text and figures CC BY 4.0. Code MIT. The experiments are synthetic. No connection or tracking is required.</footer></main>
+<script>
+const el=id=>document.getElementById(id),canvas=el('plot'),c=canvas.getContext('2d'),ink='#142e46',green='#006c6b',red='#b04724';
+const tabs=[
+['One mode, many journeys','Slow particles and fast ones carry different records of the same expansion. Change the wavelength and the release redshift. The colour bands follow the direction of travel.',[['Wavenumber k',1,32,1,14],['Release redshift',1,12,.5,4]],'Each vertical slice shows one momentum. Teal is +1, white is zero and orange is −1.','The cover illustration transports a unit monopole without gravitational forcing in a dust background with H = (1 + z)³ᐟ². The plotted real part is cos(k ξ b). The distance b is the integral of speed divided by H. This schematic isolates the phase in section 24.'],
+['When the signal disappears','An angular coefficient can reveal a travel length in the limit of high order. How small is the coefficient by then?',[['Order ℓ',3,120,1,32],['True length b',.4,2.5,.1,1.7]],'The vertical axis is the base-ten logarithm of the absolute coefficient. Each unit down means a tenfold reduction.','For a prescribed constant source C = 1 and A = 0 with k = 1, the multipole of order ℓ is the derivative of the spherical Bessel function at b. The calculation sums its power series in scaled form. The estimate raises (2ℓ + 1)!! times its magnitude to the power 1/ℓ. Section 28 proves the limit.'],
+['What a second tracer rules out','A distance tests the average difference of inverse expansion rates. A relative-density reading also tests a weighted average. Try tilting the curve while keeping the first reading fixed.',[['Tilt',-1,1,.02,0],['Curvature',.2,2,.02,1]],'Green lies above zero. Orange lies below. At zero tilt both averages vanish, forcing two interior changes of sign.','The coordinate y ranges from −1 to 1. The curve is curvature × (3y² − 1)/2 + tilt × y. The bin means are the averages of f and yf. In the paper the weight 1 + z is an affine function of y. This is a test of the two moment conditions, not a new cosmological solution.'],
+['The early part of the ruler','The sixth paper matched five calibrated distances. Its two numerical models still have different sound horizons. Change the variance ceiling to see the leading effect of the logarithmic moment.',[['Log₁₀ variance ceiling',-18,-12,.1,-14]],'The line shows the leading small-variance estimate. The orange dot marks the direct calculation at 10⁻¹⁴. Only that dot is an independently integrated pair.','Section 16 gives the leading difference as 3s times the signed logarithmic moment divided by 8√3 R³ᐟ². This display holds the moment at −0.00089032818674091 and R at 0.00009. Away from the test point this is a scaling exercise. No new pair is fitted. The ionisation history is prescribed.']
+];
+let tab=0,W,H;
+const log=Math.log10;
+function openTab(i){tab=i;let [a,b,d,e,f]=tabs[i];el('title').textContent=a;el('intro').textContent=b;el('cap').textContent=e;el('method').textContent=f;canvas.setAttribute('aria-label',a+'. '+e);document.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===i));el('sliders').innerHTML=d.map(([t,lo,hi,h,v],j)=>'<label for="s'+j+'"><output id="v'+j+'"></output>'+t+'</label><input type="range" id="s'+j+'" min="'+lo+'" max="'+hi+'" step="'+h+'" value="'+v+'">').join('');document.querySelectorAll('input').forEach(x=>x.oninput=draw);draw()}
+function draw(){
+ let [a,b]=tabs[tab][2].map((_,i)=>{let x=+el('s'+i).value;el('v'+i).textContent=x;return x});
+ let d=Math.min(2,devicePixelRatio||1);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*d;canvas.height=H*d;c.scale(d,d);c.font='12px system-ui';
+ let X=x=>45+x*(W-62),Y=y=>H-44-y*(H-73);
+ function label(t,x,y,align='center',color=ink){c.fillStyle=color;c.textAlign=align;c.fillText(t,x,y)}
+ function dot(x,y){c.fillStyle=red;c.beginPath();c.arc(X(x),Y(y),4,0,7);c.fill()}
+ function line(ar,col=green,w=2){c.beginPath();ar.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ function axes(xt,yt,name,units){label(name,X(.5),H-3);label(units,X(0),14,'left');for(let [p,t] of xt)label(t,X(p),H-24);for(let [p,t] of yt){line([[0,p],[1,p]],'#d4dfdc',1);label(t,X(0)-7,Y(p)+4,'right')}}
+ function out(a,b){el('out').innerHTML='<strong>'+a+'</strong>'+b}
+ if(tab===0){
+ const travel=p=>{let sum=0;for(let j=0;j<320;j++){let t=1+b*(j+.5)/320;sum+=1/Math.sqrt(1+(p*t)**(-2))/t**1.5}return sum*b/320}
+ axes([.02,.1,.5,3].map(v=>[log(v/.02)/log(150),v]),[[0,'−1'],[.5,'0'],[1,'1']],'Momentum / mass','Direction cosine');
+ let n=Math.ceil(X(1)-X(0)),h=Math.ceil(Y(0)-Y(1)),field=c.createImageData(n,h);
+ for(let i=0;i<n;i++){let p=.02*150**(i/n),r=travel(p);for(let j=0;j<h;j++){let v=Math.cos(a*(1-2*j/h)*r),m=Math.abs(v),col=v>=0?[0,110,108]:[176,69,32],pos=4*(j*n+i);for(let u=0;u<3;u++)field.data[pos+u]=255*(1-m)+m*col[u];field.data[pos+3]=255}}
+ let off=document.createElement('canvas');off.width=n;off.height=h;off.getContext('2d').putImageData(field,0,0);c.drawImage(off,X(0),Y(1));out(travel(.1).toFixed(4),'Travel length for p/m = 0.1, in units of c/H₀. At p/m = 1 the length is '+travel(1).toFixed(4)+'.')
+ }else if(tab===1){
+ function angular(l){let f=1,r=1,g=0;for(let i=1;i<=l;i++)g+=log(2*i+1);for(let j=1;j<28;j++){r*=-b*b/(2*j*(2*l+2*j+1));f+=r*(l+2*j)/l}let v=log(Math.abs(l*f))+(l-1)*log(b);return [v-g,10**(v/l)]}
+ let ar=Array.from({length:118},(_,j)=>angular(j+3)),min=Math.floor(ar.at(-1)[0]/20)*20,sc=v=>1-v/min;
+ axes([3,40,80,120].map(t=>[(t-3)/117,t]),[0,.5,1].map(y=>[y,Math.round(min*(1-y))]),'Angular order ℓ','Log₁₀ amplitude');line(ar.map(([v],i)=>[i/117,sc(v)]));let [v,r]=angular(a);dot((a-3)/117,sc(v));out(r.toFixed(4),'Length estimate for a true length of '+b.toFixed(1)+'.<br>Amplitude ≈ 10<sup>'+v.toFixed(2)+'</sup>.')
+ }else if(tab===2){
+ let f=x=>b*(3*x*x-1)/2+a*x,u=1.05*(b+Math.abs(a)),pos=y=>.5+y/(2*u);
+ axes([[0,'−1'],[.5,'0'],[1,'1']],[[0,(-u).toFixed(1)],[.5,'0'],[1,u.toFixed(1)]],'Bin coordinate y','Residual f');
+ for(let i=0;i<240;i++){let p=i/240,q=(i+1)/240,y=f(2*p-1);line([[p,pos(y)],[q,pos(f(2*q-1))]],y>0?green:red,2.6)}
+ out((a/3).toFixed(4),'Average of y f. The unweighted average stays zero. '+(a===0?'Both tests pass.':'The second tracer detects the tilt.'))
+ }else{
+ let m=3*.00089032818674091/(8*Math.sqrt(3)*.00009**1.5),f=x=>(log(m)+x+16)/7;
+ axes([-18,-16,-14,-12].map(v=>[(v+18)/6,v]),[-16,-13,-10].map(v=>[(v+16)/7,v]),'Log₁₀ variance ceiling','Log₁₀ absolute ruler gap');
+ line([[0,f(-18)],[1,f(-12)]]);line([[(a+18)/6,0],[(a+18)/6,f(a)]],ink,1);dot(4/6,(log(2.25467898788e-12)+16)/7);
+ out('−'+(m*10**a).toExponential(4),'Leading signed difference, in units of c/H₀. The direct test gives −2.25468 × 10⁻¹² at the marked scale.')
+ }}
+document.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>openTab(+x.dataset.i));el('reset').onclick=()=>openTab(tab);window.onresize=draw;openTab(0);
+</script></html>
