@@ -1,5 +1,12 @@
 # Five Spheres and the Weight of Light
 
+## Two independent series
+
+- [Five Spheres IX · How Far Can a Signal Come Home?](https://github.com/Albertito-AI/five-spheres) · [Zenodo 9.0](https://doi.org/10.5281/zenodo.25704376)
+- [Observational Identity II · What No Observer Can Decide](https://github.com/Albertito-AI/observational-identity) · [Zenodo 2.0](https://doi.org/10.5281/zenodo.25704492)
+
+## Earlier work
+
 **[Version 8.0 · What the First Light Leaves Undecided](v8/) · [33-page paper](v8/Five_Spheres_VIII.pdf) · [Four offline experiments](v8/Five_Spheres_VIII_Lab.html) · [Zenodo 8.0](https://doi.org/10.5281/zenodo.25704007)**
 
 A regular primordial perturbation and separately evolved hydrogen histories still allow exact finite agreement on the specified growth and projected lensing records with opposite present acceleration. The homogeneous momentum profile may vary. Complete calibrated growth and certain complete lensing experiments instead force the same expansion. [Proof checks and limits](v8/record.md) · [Sources](v8/sources.md)
