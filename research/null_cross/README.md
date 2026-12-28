@@ -1,6 +1,6 @@
 # Five Spheres and the Weight of Light
 
-**[Version 8.0 · What the First Light Leaves Undecided](v8/) · [33-page paper](v8/Five_Spheres_VIII.pdf) · [Four offline experiments](v8/Five_Spheres_VIII_Lab.html) · [Series archive](https://doi.org/10.5281/zenodo.25683498)**
+**[Version 8.0 · What the First Light Leaves Undecided](v8/) · [33-page paper](v8/Five_Spheres_VIII.pdf) · [Four offline experiments](v8/Five_Spheres_VIII_Lab.html) · [Zenodo 8.0](https://doi.org/10.5281/zenodo.25704007)**
 
 A regular primordial perturbation and separately evolved hydrogen histories still allow exact finite agreement on the specified growth and projected lensing records with opposite present acceleration. The homogeneous momentum profile may vary. Complete calibrated growth and certain complete lensing experiments instead force the same expansion. [Proof checks and limits](v8/record.md) · [Sources](v8/sources.md)
 
