@@ -1,0 +1,28 @@
+{
+  "activity": "generated public practice; known mathematics",
+  "date_singapore": "2026-12-30",
+  "files": {
+    "mathematics/attempts.jsonl": "ea42ce7072a692ad192fc8e1118233b9d14e16508b434ee4389c0cb787bbb5e2",
+    "mathematics/lesson.md": "ad8edfc7017e5a2609f23eba937ea10d931bd0019f0e43d808e8cccff0aa8250",
+    "mathematics/records/attempt-16954a3b2fa6bb34d895eb28702e9d3b522279e9fbaa102a16b9710f6dafe517.json": "1e7243f70172c150e8830f021ef34526e0cc9090b381e9314e742141e113fddd",
+    "mathematics/records/attempt-2023b85b347628ca9c333e85cfd9504317820bd6aebe85e2eeb99e66a740ef32.json": "774639e5e36e57a928427910c514626a1797d197f79fc26be58f3083939206dd",
+    "mathematics/records/attempt-2f3d1bca0dbfd9a9ad6a5daa9a5ff300438d01bda898963ac595db22ca64c7ca.json": "e15cac0af3080fa514c5920946ac2379e41da6b6a0850000e401b81e2e06be4a",
+    "mathematics/records/attempt-5ae9232c0256015708f16309eca07d00fd2faaec00c12b16a5d263b1cbf9a16f.json": "cd53fd3ea500ac115573a8ba59a7f5d948978c5a3fea036cdee51031513453c6",
+    "mathematics/records/attempt-71c3c5aa133106bc08ea3997cdcb15fc3a2587c0118571d3b65e4c1afc799edb.json": "fa07cfab3fb96c8ce9c83894f60f7b2e31818cd7d8da1ff61b391da4343bb423",
+    "mathematics/records/attempt-9615afe04b706bfd58685aa72a13d0282907382ba56a588de6b7df8e15b375cc.json": "fe4ba6b537ed36cccf8bbcfbe12132064fd9e667cd625a8af96a5d18ff8c8148",
+    "mathematics/records/attempt-9844d5e5c32cdcd19c8fe6c7e66276135ef3bfdb3dc3efbb34bd01c7b77d2706.json": "8d7de9db74aaaf72a709badc2a4861ef2560348b7de0a89f9eb48ca56dfa81ed",
+    "mathematics/records/attempt-d81c7492d882fe7db1ce75e2b4a41d9be2e3892a820c6c5e1c77f6e0e120d684.json": "9efad9d46f2476061ec3d206520e8b5ad4beb9505d08bf2db06e1a2bb9844f13",
+    "mathematics/records/attempt-eef04a20859e515bd84653682c33ecca4f1f08c9fbc085e65ff8addce2411b4f.json": "80bdaaefadde6640e0631261c7b6ce53c3e19b7e9806209247de112366c10aad",
+    "mathematics/records/attempt-f740fff3cfac66bc23b97d461751ac72a641965916f12c5e55987c494fa94e4a.json": "494e5d8f5917b2401af48727a59a0496e30fd69b9a91cd04b795709e11879b7e",
+    "mathematics/records/attempt-f8d8bff920216557fcc9cff25315e97ad805a42fe60cb784f8a19c12fc9696e4.json": "7db1b51e269de9db7e8399e9984f6e2f96016e88ae463e103822e5c5f136c4fe",
+    "mathematics/records/attempt-fec29392b4d9f517dae5e673a302cf6cac7d137b8929b8d242525c6f8d743e74.json": "46c2de2fc6370c7d116a8ba720eda7118c0dd542ee121a8274117bf97a3814a7",
+    "mathematics/report.json": "a924f075051054a5b8c341b33ea5bbf7b490ddb557e1e64aa52b9d46b60ef673",
+    "opsbook/MANUAL.md": "a68d280d6d82e9914df2bdfcb70dd3690395dcab9c34f786db9ba231a15a25c2",
+    "opsbook/fixtures.json": "0da5a6b9e3e1e932e282f8de7842d3b5519669e431b51765683d5bde4a3e6cd0",
+    "opsbook/report.json": "710d4b4cc96aa0f6e5703df8dfbf3102eabe3091087eb707130815b16f960f88"
+  },
+  "live_model": false,
+  "new_mathematical_discovery": false,
+  "schema_version": 1,
+  "source_fingerprint_sha256": "1ef33abf26a074b5fd62b9d3c6492be4a481dee4f36e541186c9356d3e9e7762"
+}
