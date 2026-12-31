@@ -1,0 +1,11 @@
+# 1 January 2027, Singapore | Daily puzzle rollover
+
+Desktop Chrome maintainer playthrough. The [31 December record](ARCADE_PLAYTEST_2026-12-31.md) supplied yesterday’s copied link. A search for issues and pull requests updated since 30 December in the maths and Pages repositories returned no items. Recent commits separately identified the [Target Forge work in PR 135](https://github.com/Albertito-AI/Albertito-AI/pull/135) and [public link changes in PR 137](https://github.com/Albertito-AI/Albertito-AI/pull/137). These supplied the lead.
+
+From the [public homepage](https://alberttansinhon.com/) I used Enter on “Play the Maths Arcade”. The lobby share button replaced a known clipboard value with the [1 January daily URL](https://alberttansinhon.com/math-arcade/#daily/2027-01-01). “Play today’s challenge” opened Expert Parity Lights, labelled 1 January 2027, Singapore. The seven lit cells were A1, A2, A3, B2, C1, C2 and D4.
+
+I checked the displayed par independently by trying all 32 first-row press patterns. Each later row must press directly below every light still on in the preceding row. Retaining only patterns that also cleared the bottom row gave four solutions with lengths 10, 10, 14 and 14. Pressing a tile twice cancels, so this covers the minimum over all move sequences. Using Enter on A1, B3, C1, C3, C4, D2, D3, D5, E3 and E5 cleared the public board in ten moves. The final feedback showed zero lights and confirmed the shortest length.
+
+In a fresh tab the [31 December link](https://alberttansinhon.com/math-arcade/#daily/2026-12-31) still opened Tricky Target Forge with the December date. Yesterday’s record identified the game but did not capture its tiles. Today the opening was 7, 7, 6, 9 with target 40. The subtraction clue suggested making a number larger than 40. Using the visible controls I multiplied 6 by 9, added the sevens, then subtracted 14 from 54. The calculation history showed all three steps and the game confirmed completion. This verifies the old date and game, and records the exact opening for a later comparison.
+
+No repair or new release was required by these checks. The [offline classroom ZIP browser check](ARCADE_PLAYTEST_2026-12-27.md) remains open.
