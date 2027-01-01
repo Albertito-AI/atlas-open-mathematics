@@ -1,0 +1,45 @@
+{
+  "candidate": {
+    "certificate": {
+      "null_vector": [
+        "9",
+        "7"
+      ]
+    },
+    "solution": [
+      "81/7",
+      "0"
+    ],
+    "status": "underdetermined"
+  },
+  "case": {
+    "A": [
+      [
+        7,
+        -9
+      ],
+      [
+        -14,
+        18
+      ]
+    ],
+    "b": [
+      81,
+      -162
+    ],
+    "id": "case-2bf4c99ee2bd215a454d364cbe0b1144239f8a8629425e62b1826f616122bd90",
+    "kind": "underdetermined"
+  },
+  "epistemic_status": "exact_certificate_verified",
+  "id": "attempt-bea15852fc5ab810ee9ee0c6c418a5000665b860492dbc2faf2c7187c6c6fb21",
+  "live_model": false,
+  "method": "predetermined_exact_solver",
+  "novelty": "known_mathematics",
+  "phase": "public_practice",
+  "schema_version": 1,
+  "synthetic": true,
+  "verification": {
+    "accepted": true,
+    "reason": "exact particular solution and nonzero null vector prove nonuniqueness"
+  }
+}
