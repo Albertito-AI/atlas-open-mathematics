@@ -30,6 +30,21 @@ class ResearchReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differs"):
             replay("script.py", "evidence.json", self.root)
 
+    def test_duplicate_fields_in_script_output_are_rejected(self):
+        output = '{"checked": 6, "checked": 7}'
+        (self.root / "script.py").write_text(f"print({output!r})")
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            replay("script.py", "evidence.json", self.root)
+
+    def test_duplicate_fields_in_nested_evidence_are_rejected(self):
+        output = '{"case": {"checked": 7}}'
+        (self.root / "script.py").write_text(f"print({output!r})")
+        (self.root / "evidence.json").write_text(
+            '{"case": {"checked": 6, "checked": 7}}'
+        )
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            replay("script.py", "evidence.json", self.root)
+
     def test_missing_evidence_is_not_a_successful_replay(self):
         (self.root / "script.py").write_text('print(\'{"checked": 7}\')\n')
         with self.assertRaises(OSError):
