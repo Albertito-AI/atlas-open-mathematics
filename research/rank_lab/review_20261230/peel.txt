@@ -1,0 +1,5 @@
+groups, total, min-isolates, max-isolates, failure-count, nonempty-cores, max-core
+565 8082 5 31 0 5210 66
+574 1358 5 30 0 518 42
+664 931 5 33 0 423 45
+673 2 23 23 0 0 0

@@ -1,0 +1,2 @@
+Verified original deficiencies of at least two 10373
+Through six rows (0 denotes miss) [(0, 583), (4, 91), (5, 3134), (6, 6565)]
