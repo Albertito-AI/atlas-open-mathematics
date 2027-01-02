@@ -1,0 +1,7 @@
+k partitions separating classes labelled
+2 2 4 4 3240
+3 5 57 20 85320
+4 14 2009 144 1663740
+split664.txt orbits exactly once 144 weights checked 0
+5 41 114175 1245 25621596
+sixteen655.txt orbits exactly once 1245 weights checked 1245

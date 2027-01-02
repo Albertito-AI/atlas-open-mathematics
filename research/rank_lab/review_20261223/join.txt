@@ -1,0 +1,3 @@
+2 joined 580914 retained 0
+3 joined 5246493 retained 2
+4 joined 25336064 retained 1358
