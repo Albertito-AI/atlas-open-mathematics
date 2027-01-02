@@ -1,0 +1,5 @@
+Spans 3 through 17, endpoints fixed, at least four marks
+Rulers examined 130918
+Rulers meeting the separation target 14424
+Nonempty groups checked across all tested widths 280308
+Reflection cap, slot ranges, weighted capacity and overlap bounds passed

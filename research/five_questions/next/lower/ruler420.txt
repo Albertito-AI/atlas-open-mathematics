@@ -1,0 +1,4 @@
+Certified coefficient 65/27
+Certified coefficient 472313933/195130697
+All valid through span 14 {'valid': 2656, 'groups': 17655, 'both classes, multiple centres': 0}
+Valid among 20 random controls of 50 marks in span 251 {'valid': 19, 'groups': 1516, 'both classes, multiple centres': 38}

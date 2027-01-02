@@ -1,0 +1,7 @@
+Sets represented 4698161138
+Winners measured again 106
+n to span minimum_moves trials both_fail old_only new_only neither
+7 8 11 1 30 30 0 0 0
+13 14 24 2 48 48 0 0 0
+15 16 29 3 30 30 0 0 0
+17 18 34 3 504 478 22 4 0

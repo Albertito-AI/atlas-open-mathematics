@@ -1,0 +1,14 @@
+Earlier sum of capacities
+a=1  divisors=[(2, 'filter'), (3, 'filter'), (5, 'filter'), (7, 'filter'), (11, 'filter'), (13, 'filter'), (17, 'filter'), (19, 'filter'), (23, 'filter'), (29, 'filter')]  product=6469693230
+a=109  divisors=[(113, 'filter'), (127, 'filter'), (131, 'filter'), (137, 'filter'), (139, 'filter'), (149, 'top 30%')]  product=5334271249267
+a=29452  divisors=[(29453, 'top 4%'), (29473, 'top 4%'), (29483, 'top 4%'), (29501, 'top 4%')]  product=755026668117121427
+Divisor tests {'filter': 858, 'top 30%': 80174, 'top 4%': 37986}
+Verified consecutive quotient bands 1 to 29452
+B(1000000000) >= 29453000000000
+Consecutive terms test
+a=1  divisors=[(2, 'filter'), (3, 'filter'), (5, 'filter'), (7, 'filter'), (11, 'filter'), (13, 'filter'), (17, 'filter'), (19, 'filter'), (23, 'filter'), (29, 'filter')]  product=6469693230
+a=109  divisors=[(113, 'filter'), (127, 'filter'), (131, 'filter'), (137, 'filter'), (139, 'filter'), (149, 'top 30%')]  product=5334271249267
+a=30318  divisors=[(30319, 'top 4%'), (30323, 'top 4%'), (30341, 'top 4%'), (30347, 'top 4%')]  product=846511171853759099
+Divisor tests {'filter': 858, 'top 30%': 106026, 'top 4%': 15598}
+Verified consecutive quotient bands 1 to 30318
+B(1000000000) >= 30319000000000

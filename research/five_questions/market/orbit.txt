@@ -1,0 +1,8 @@
+q=3 multisets passing=36 valid paired subsets with 0=24 optimum=2 witness: 0,1 2,4 
+histogram 2:8 4:16
+q=5 multisets passing=960 valid paired subsets with 0=240 optimum=6 witness: 1,2 9,12 0,6 
+histogram 6:12 7:12 8:48 9:24 10:36 11:48 12:60
+q=7 multisets passing=336 valid paired subsets with 0=0 optimum=impossible witness: 
+histogram
+All 336 sets in the seven-case are images of 0 1 2 5 24 33 36 44.
+All seven distances incident with 24 occur only once.
