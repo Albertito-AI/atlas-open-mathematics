@@ -1,0 +1,5 @@
+Three axes. Checked 80730 full 54 missing one 648
+Four axes. Fixed 3,3,2 324 labelled 972 orbit 972
+Example. Rows 0101 0110 1201 1210 all force column 2022
+Four forced rows verified for every labelled case.
+Two-block witness. Unit pivots 79
