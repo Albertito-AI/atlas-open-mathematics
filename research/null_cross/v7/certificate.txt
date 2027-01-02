@@ -1,0 +1,5 @@
+Separating polynomial, minimum and putative upper bound 5/27648 25000008421/262500000000000
+Gas sixth divided difference bound 567567/204800000000000
+Low-redshift and tail bounds 61406.05487975838 1.3722479538398968e+17
+Depth contributions, upper and lower 35.26475694444444 426384839.65014577
+PASS exact inequalities and symbolic energy, momentum, stress, label and phase identities

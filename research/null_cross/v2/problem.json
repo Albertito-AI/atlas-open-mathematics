@@ -1,0 +1,21 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 2,
+  "base_commit": "64259547680028bc8b3527703bfd093e59367b59",
+  "prior_revision": "../problem.json",
+  "statement": "Retain the exact five-cut problem. For an exact centre and calibrated point queries, determine the minimum number of samples achieving the full-profile worst-case energy error. Test whether the result extends to global L^p focusing bounds and identify any singular limit at p=1.",
+  "reason": "Version 1.0 proved sufficiency of four noisy samples under a uniform bound. The question of necessity and the endpoint p=1 call for different lower bounds.",
+  "assumptions": [
+    "All geometric assumptions of revision 1. Positive radii on both full arms.",
+    "Per-axis non-negative focusing with a separate L^p budget over the entire interval. Known exact central radius, symmetric arms, deterministic absolute error, no stochastic averaging.",
+    "One point query supplies one radius at one nonzero parameter on one axis. Deterministic rules only, with a uniform cap on queries."
+  ],
+  "acceptance": "Supply a matching upper estimate and physically realisable limiting pairs or exhibit a counterexample. Distinguish exact from noisy readings, fixed from adaptive queries and infima from attained designs. Reinspect references and document boundaries of any novelty claim.",
+  "resource_limit": {
+    "new_external_spend": 0,
+    "time_minutes": 50,
+    "local_cpu_seconds_for_numerics": 240,
+    "parallel_assistants": 3
+  },
+  "novelty_status": "uncertain"
+}

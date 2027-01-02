@@ -1,0 +1,18 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 1,
+  "title": "How much spherical energy can five spheres determine?",
+  "statement": "Bound the Misner-Sharp energy of a central round sphere from its areal radius and those of one earlier and one later sphere on each of its two radial null directions, given the four calibrated affine time intervals. Determine whether the bounds are best possible and what remains if the central radius is uncertain.",
+  "domain": "Smooth four-dimensional spherical spacetimes in Einstein gravity, positive areal radii on both segments",
+  "assumptions": [
+    "The two future affine tangents have inner product -2 at the crossing in length units. Affine length is c times the calibrated affine time.",
+    "The radial null energy condition holds along both segments.",
+    "No equation of state or global completion is supplied."
+  ],
+  "sources": ["Misner and Sharp (1964), spherical mass", "Raychaudhuri focusing, radial null case", "See sources.md for locations and search record."],
+  "prior_work": "Atlas holography C08 studies order in a causal diamond. This is a distinct inverse problem with spherical metric data.",
+  "novelty_status": "literature-check-pending",
+  "acceptance": "Give a derivation with stated endpoint and realisability conditions or a counterexample. Recover flat space, test a non-vacuum case, test calibration dependence and exhibit a failure of uniqueness if possible. Separate sharp statements from outer bounds.",
+  "resource_limit": {"new_external_spend": 0, "time_minutes": 55, "local_cpu_seconds_for_numerics": 180, "parallel_assistants": 3},
+  "base_commit": "303974b3f2532178cfe5adac5d8e45e199a29104"
+}

@@ -1,0 +1,94 @@
+\input{style}
+\newcommand{\git}{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v8}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\dif}{\mathrm d}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+\noindent{\color{sea}\atlas\hfill\smallcap{Five Spheres VIII\quad / \quad 8.0}}\par
+\vspace{7mm}
+\noindent{\fontsize{22}{27}\selectfont\bfseries What the First Light Leaves Undecided}\par
+\medskip\noindent{\large Primordial growth, recombination and gravitational lensing}\par
+\bigskip\noindent\textbf{Albert Tan Sin Hon}\hfill 28 December 2026\\
+\href{https://orcid.org/0009-0001-8996-7933}{\color{slate}\small ORCID 0009-0001-8996-7933}\hfill{\small Mathematical working paper}
+\par\medskip
+\noindent\includegraphics[width=\linewidth]{first.pdf}
+\par\smallskip{\footnotesize\color{slate}The loss of free electrons in two separate hydrogen calculations. The models shown here are controls with different expansion rates. The indistinguishable pairs are obtained by an existence proof.}
+\lead{Abstract}
+How much of the beginning of a universe must one prescribe to decide whether its expansion accelerates today? I impose a common regular adiabatic perturbation at zero scale factor and evolve the hydrogen fraction and matter temperature separately. In a spatially flat kinetic model a single cold species with a strictly log-concave momentum density of class $C^2$ still allows opposite answers. The models can share the vacuum density, abundance, any finite order of early expansion agreement, the acoustic ruler and the joint probability law of any prescribed finite collection of the specified Gaussian growth and lensing signals. The observation bands are bounded. The unperturbed relic distribution retains freedom on a small momentum interval. I prove converse results for complete growth data, angular powers under a spectral endpoint condition and the ionisation history. Two derivatives of the electron fraction at the present endpoint have a different force from arbitrarily many ordinary samples. The analysis concerns an idealised linear universe. It neither supplies a particle production theory nor fits the observed sky.
+\vfill
+\noindent{\small\color{sea}\href{\git}{Source and experiments}\quad / \quad
+\href{https://github.com/Albertito-AI/atlas-open-mathematics/blob/research/null-cross-energy/research/null_cross/v8/When_Are_Two_Universes_the_Same.pdf}{Companion on identity}\quad / \quad
+\href{https://doi.org/10.5281/zenodo.25703442}{Previous paper}}\hfill{\small\color{slate}CC BY 4.0}
+
+\bpage{A question about the word same}
+Let two observers follow the growth of structure. Each records ten thousand numbers. Their books agree to the last place. We let them repeat the experiment without error, and still they agree. One now says that the growth histories are identical. What has this last sentence added?
+
+It has interchanged two quantifiers. A pair that will withstand \emph{any experiment already proposed} need not be a pair that withstands \emph{every experiment yet to be proposed}. There is a second difficulty. The sky is random in the customary theory. Agreement on the law of a map need not entail agreement on its value for the same initial phases.
+
+An objection to the preceding paper \cite{seven} sharpens both distinctions. The perturbations began at a finite redshift. Ionisation was given as a function of time. The observer could justly ask whether the freedom found there was an artefact of these two choices. I remove the finite starting date for the perturbation and calculate recombination in each universe separately. A different freedom remains. A law of collisionless motion does not specify how many particles were put on each orbit.
+
+\lead{Three answers to the question}
+\textbf{Common equations.} With a variable homogeneous relic profile, the small difference needed to reverse the sign can escape a finite experiment, even one that adapts its questions. The example uses a single broad maximum of the distribution. There is no need to count distinct cold species.
+
+\textbf{Common complete data.} A calibrated dust growth experiment resolving a continuum of wavenumbers and epochs is already decisive. Lensing has its own conditions for uniqueness. Below I give both a full angular calculation and a separate geometric argument that even allows unknown spatial curvature.
+
+\textbf{Common production.} If a specified production theory fixes the entire homogeneous distribution, its normalisation and the other background inputs, the expansion follows immediately. The first answer then has no application. Between a frozen distribution and a free distribution there is a genuine problem for each proposed production law.
+
+\feature{The companion paper \emph{When Are Two Universes the Same?} gives the general inference theorem used here. It asks what remains indistinguishable when the next question depends on the last answer. It can be read independently of cosmology.}
+
+\bpage{One species and a small freedom}\label{model}
+Use $c=H_0=1$ except in the atomic calculation. Set $t=1+z=1/a$, $H=H_{\rm phys}/H_0$, $J=a^2H$. Let $R$ be the present radiation fraction, $B$ the total rest dust fraction including baryons and a positive geodesic marker. Assume $0<\Omega_\gamma\le R$, $0<\Omega_b<B$ and $A_0=1-B-R>(1+R)/3$. A moving species of fixed mass $m$ has comoving momentum magnitude $p$, label $x=p^2/(p^2+m^2)$ and present energy measure $\mu$ in critical units. Friedmann evolution and redshifting give
+\begin{align}
+ w&=\sqrt{x+(1-x)a^2},\quad V=A_0-\int\dd\mu>0,\notag\\
+ J^2&=R+Ba+Va^4+\int w\,\dd\mu,\label{fried}\\
+ q_0&=H_z(0)-1=\tfrac12(1+R+\int x\,\dd\mu-3V),\qquad
+ N=\int\sqrt{1-x}\,\dd\mu .\label{q}
+\end{align}
+$N$ fixes the number at fixed mass. The factor $w$ follows by multiplying the particle energy by $a$ and dividing by its present value. Thus $q_0<0$ means acceleration. The vacuum has no perturbation.
+
+Take a centred isotropic Gaussian $f_0$ in the three components of momentum, of arbitrarily small positive dispersion. Normalise its energy law $\nu$ to mass one. For
+\[
+ \mu_0=\frac{3A_0-1-R}{3+\int x\,\dd\nu}\,\nu
+\]
+the sign is exactly at issue, $q_0=0$. Fix any closed nondegenerate interval $I\subset(0,1)$. On a small ball about zero in the real Banach space $E$ of $C^2(I)$ functions vanishing with their first two derivatives at both ends, put
+\[
+ \dd\mu=\dd\mu_0+g(x)\dd x,\qquad g\in E ,
+\]
+extending $g$ by zero. On this annulus $4\pi p^2\sqrt{m^2+p^2}\dd p/\dd x$ is smooth and strictly positive. Thus the change in the number density in momentum space is small in $C^2$. Positivity and the uniformly negative Hessian of its logarithm persist. The tails are exactly unchanged. Coldness here concerns concentration, not a hard speed cutoff. The ball can be made arbitrarily small.
+
+\bpage{How much of the beginning agrees?}
+Write $\Delta$ for the difference of two models. In each experiment require $V$ and $N$ to agree, and optionally any finite list
+\begin{equation}
+ M_j=\int_I x^{1/2-j}(1-x)^j g(x)\dd x,\qquad 0\le j\le m_* .
+ \label{jets}
+\end{equation}
+Indeed when $\Delta V=0$,
+\[
+ \Delta J^2=\sum_{j\ge0}\binom{1/2}{j}a^{2j}\Delta M_j
+\]
+for $a$ sufficiently small, since $I$ stays away from zero. The series concerns the \emph{difference}. A Maxwell background extending to zero momentum need not itself have the indicated Taylor expansion. The order of early agreement can be fixed as high as desired before the pair is constructed. In particular $J_*^2$ and the free radiation fraction in Theorem~\ref{regular} agree when $M_0$ does.
+
+\begin{proposition}[An infinite order test]\label{all}
+If all the $M_j$ agree, then $g$ agrees. If the vacuum agrees and $\Delta J^2$ vanishes faster than every power at the origin, the same conclusion holds.
+\end{proposition}
+\begin{proof}
+Push the signed measure $\sqrt{x}\Delta g(x)\dd x$ forward by $(1-x)/x$. This is a one-to-one change to a compact interval. The moments all vanish, and polynomials approximate every continuous function there. Thus the measure is zero. For the second assertion use the convergent expansion and the nonzero binomial coefficients.
+\end{proof}
+
+One may instead require identical conserved phase volumes of $f_0$. In our decreasing radial class the volume on which $f_0$ exceeds a level $u$ is $4\pi p(u)^3/3$. All such volumes give the inverse profile directly. These examples identify the freedom that the finite result spends. An adiabatic condition on a perturbation does not fix the radial function on which it acts.
+
+\lead{The common statistical law at the beginning}
+Both models use the same normalised growing curvature column and, in the statistical experiment, the same centred Gaussian primordial curvature with the same spectral measure. This is a law for the \emph{spatial perturbations}. The homogeneous $g$ is a deterministic input. No assertion is made that a fixed microphysical preparation produces both profiles.
+
+\input{Chemistry}
+\input{Primordial}
+\input{Finite}
+\input{Rigidity}
+\input{Geometry}
+\input{OldPair}
+\input{Checks}
+\input{References}
+\end{document}

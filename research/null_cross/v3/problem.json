@@ -1,0 +1,18 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 3,
+  "base_commit": "868f341907a692188865f1f87bd8fe9a4c69467a",
+  "prior_revision": "../v2/problem.json",
+  "statement": "Do the locally indistinguishable configurations survive a regular centre, physically realistic matter and asymptotic flatness?",
+  "domain": "Smooth spherical solutions of Einstein's equations in four dimensions with zero cosmological constant.",
+  "assumptions": [
+    "Keep the original symmetric experiment with calibrated unit affine arms, central area radius 10 and four radii 9. Also examine R > 2 with all four cuts of radius R minus one.",
+    "Require a globally hyperbolic spacetime with a complete invariant Cauchy slice of topology R^3, a regular centre and one asymptotically flat end.",
+    "Separate a general dominant energy condition from two explicit models, radial null dust and a canonical real massless scalar. State the role of null convergence separately."
+  ],
+  "reason": "The local existence argument in the first two versions supplies no global Cauchy data. Interpret physical realism by declaring a matter model and separately testing temporal completeness.",
+  "acceptance": "Prove an obstruction or give an actual development with the observations. Test both examples and the separate common-profile question. Distinguish smooth initial data from causal completeness, verify identities, examine literature and seek counterexamples.",
+  "sources": ["../v2/Five_Spheres_v2.tex", "sources.md"],
+  "resource_limit": {"new_external_spend": 0, "time_minutes": 50, "local_cpu_seconds_for_numerics": 240, "simultaneous_assistants": 3},
+  "novelty_status": "uncertain"
+}

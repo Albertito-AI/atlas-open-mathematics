@@ -1,0 +1,62 @@
+% Compile twice with pdfLaTeX after building figures. See README.md.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=0.89]{helvet}
+\usepackage{microtype}
+\usepackage[margin=30mm,top=25mm,bottom=26mm,headheight=16pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{booktabs,graphicx,fancyhdr,titlesec,caption,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{CBD8DC}
+\definecolor{slate}{HTML}{445B6C}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered=true,
+ pdftitle={What the First Light Leaves Undecided},
+ pdfsubject={Five Spheres VIII. Primordial growth, recombination and gravitational lensing},
+ pdfauthor={Albert Tan Sin Hon}]{hyperref}
+\newcommand{\atlas}{\textsf{\textbf{ATLAS}}\enspace\textsf{OPEN MATHEMATICS}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\footnotesize\color{sea}\MakeUppercase{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\footnotesize\atlas}
+\fancyhead[R]{\color{slate}\footnotesize\itshape What the First Light Leaves Undecided}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\enspace /\enspace Working paper 8.0}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\S\thinspace\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt minus 2pt}{4pt}
+\captionsetup{hypcap=false,font={small},labelfont={sf,bf,color=sea},labelsep=period,justification=raggedright,singlelinecheck=false}
+\newtheoremstyle{atlas}{9pt}{8pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{atlas}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{E_{\mathrm{MS}}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\uv}{u,v}
+\newcommand{\half}{\tfrac12}
+\newcommand{\arclink}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.16}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+
+\newcommand{\lead}[1]{\par\medskip\noindent\smallcap{#1}\par\nobreak\smallskip}
+\newcommand{\feature}[1]{\par\medskip\noindent\begingroup\setlength\fboxsep{10pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\bpage}[1]{\clearpage\section{#1}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\norm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\fig}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\includegraphics[width=\linewidth]{#1}\par\nobreak\captionof{figure}{#2}\end{minipage}\par\smallskip}
+\newcommand{\chap}[1]{\noindent{\color{clay}\sffamily\bfseries\small #1}\par\smallskip}

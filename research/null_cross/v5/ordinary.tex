@@ -1,0 +1,29 @@
+\clearpage
+\subsection{A counterexample with known dust}\label{known}
+Version 5.0 left the rescaling rule in the preceding paragraph unqualified. Its application to a finite list of distances is false. Even one distance suffices to disprove it.
+
+Fix $z_*=1/10$, $s=3/4$, $u=1+z$, and write
+\[
+ A=u^3,\qquad B=u^3\sqrt{1+s(u^2-1)},\qquad
+ \mathcal D[f]=\int_0^{z_*} f(z)^{-1/2}\,\dd z
+\]
+where $f=h^2$. At vacuum fractions $p\leq q$, the largest distance at $p$ and the smallest at $q$ are realised by gas at rest and at the speed cap, respectively. Their squared rates are
+\[
+ L_p=1+(1-p)(A-1),\qquad U_q=1+(1-q)(B-1).
+\]
+For $p<1$ there is a unique $q=q(p)\in(p,1)$ with $\mathcal D[U_q]=\mathcal D[L_p]$. This follows by strict monotonicity and the two endpoint values at $q=p,1$. Any larger $q$ is impossible, since even its smallest distance is too large. Differentiation gives
+\[
+ q'(p)=\frac{\int_0^{z_*}(A-1)L_p^{-3/2}\,\dd z}
+               {\int_0^{z_*}(B-1)U_{q(p)}^{-3/2}\,\dd z}<1.
+\]
+Indeed $y/(1+cy)^{3/2}$ increases in $y$ on $0\leq y<2$ for each $0\leq c\leq1$ and decreases in $c$ for $y>0$. Here $0<A-1<B-1<0.432$ for $z>0$ in the interval. Thus the unrestricted diameter is $d=q(0)$.
+
+Now prescribe a common known dust fraction of one half. The remaining half may still be gas or vacuum. The pure cold model has squared rate $A$. Giving the other world absolute vacuum fraction $d/2$ and putting the residual gas at the cap gives squared rate $(A+U_d)/2$. By strict convexity,
+\[
+ \mathcal D[(A+U_d)/2]<\tfrac12(\mathcal D[A]+\mathcal D[U_d])=\mathcal D[A].
+\]
+Strictness holds because the two analytic rates are not identical. Increasing the absolute vacuum fraction to $1/2$ gives $(A+1)/2$ and a distance strictly greater than $\mathcal D[A]$. An intermediate fraction therefore gives an exact match with gap \emph{larger} than $d/2$.
+
+\feature{\textbf{Numerical check.} The unrestricted width is about $0.222011087390$. Halving it gives $0.111005543695$, whereas a feasible gap with known dust is $0.111007737442$. This last number is a lower bound up to rounding, without a claim of optimality. The strict inequality above is analytic.}
+
+For distance data retain the known density in both full rates when forming \eqref{weight}. A difference cancels the additive term in the numerator, but the denominator still depends on it.

@@ -1,0 +1,186 @@
+% Compile twice with pdfLaTeX. Figures and the QR code are self-contained.
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{microtype}
+\usepackage[left=20mm,right=20mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{clay}{HTML}{A44225}
+\definecolor{slate}{HTML}{445B6C}
+\definecolor{mist}{HTML}{B8CACE}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,allcolors=sea,
+  pdfauthor={Albert Tan Sin Hon},
+  pdftitle={Five Spheres. The 9, 10, 9 Challenge},
+  pdfsubject={Atlas Open Mathematics. Olympiad-style practice round 1.0. 27 December 2026},
+  pdflang={en-GB}]{hyperref}
+\usepackage{qrcode}
+\newcommand{\puzzle}{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/puzzle/}
+\newcommand{\forum}{https://github.com/Albertito-AI/atlas-open-mathematics/issues/40}
+\newcommand{\licence}{https://creativecommons.org/licenses/by/4.0/}
+\newcommand{\masthead}{%
+  {\sffamily\fontsize{10.5}{12}\selectfont
+  {\color{sea}\textls[76]{\textbf{ATLAS} OPEN MATHEMATICS}}\hfill
+  Olympiad-style practice round 1.0\par}
+  \vspace{2.7mm}{\color{sea}\hrule height .8pt}\vspace{5.5mm}}
+\newcommand{\pagefoot}[2]{%
+  \vspace{3.8mm}{\color{sea}\hrule height .7pt}\vspace{2.4mm}
+  {\color{slate}\sffamily\fontsize{10}{12}\selectfont
+  \href{\licence}{CC BY 4.0}\enspace$\cdot$\enspace Albert Tan Sin Hon\hfill
+  #2\enspace$\cdot$\enspace\textbf{#1 of 2}\par}}
+\newcommand{\problem}[2]{\par
+  {\fontsize{18}{21}\selectfont\bfseries
+   \makebox[12mm][l]{\color{clay}#1}#2}\hfill
+  {\sffamily\bfseries\fontsize{10.5}{12}\selectfont\color{sea}7 marks}\par
+  \vspace{3mm}}
+\newcommand{\itempart}[2]{%
+  \par\hangindent=9mm\hangafter=1\makebox[9mm][l]{\textbf{\color{sea}(#1)}}#2\par}
+\newcommand{\polyproblem}[1]{%
+  Let $P$ be a polynomial with real coefficients and degree at most \textbf{#1}. Suppose
+  \[
+     P(-1)=P(1)=9,\qquad P(0)=10.
+  \]
+  The polynomial satisfies the midpoint concavity condition
+  \[
+     2P(t)\geq P(t-h)+P(t+h)
+     \qquad\text{whenever}\quad -1\leq t-h<t+h\leq 1.
+  \]
+  Find the greatest possible coefficient of $t$ in $P(t)$ and all polynomials attaining it.\par}
+\newcommand{\thinrule}{{\color{mist}\hrule height .55pt}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.055}
+\begin{document}
+\raggedright
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+
+\masthead
+{\fontsize{33}{37}\selectfont\bfseries Five Spheres}\hfill
+{\fontsize{21}{24}\selectfont\itshape\color{sea}The 9, 10, 9 Challenge}\par
+\vspace{3mm}
+{\sffamily\small Albert Tan Sin Hon\hfill 27 December 2026\par}
+\vspace{5.5mm}
+We suggest allowing \textbf{90 minutes}. Work individually or in teams. Each problem is worth 7~marks, for a total of 28. Justify every answer. No calculus is needed.\par
+\vspace{5.5mm}
+\thinrule
+\vfill
+\problem{1}{The missing readings}
+Five readings are taken at equal time intervals. Each is a multiple of $\tfrac{1}{10}$.\par
+\vspace{4mm}
+\makebox[\textwidth][c]{%
+\begin{tikzpicture}[x=3.15cm,font=\large]
+  \draw[slate,line width=.7pt] (0,0)--(4,0);
+  \foreach \i/\r in {0/9,2/10,4/9}
+    \node[draw=sea,fill=pale,circle,minimum size=12mm,line width=.8pt,inner sep=0pt] at (\i,0) {$\r$};
+  \foreach \i/\r in {1/A,3/B}
+    \node[draw=clay,text=clay,fill=white,circle,minimum size=12mm,line width=.8pt,inner sep=0pt] at (\i,0) {$\r$};
+\end{tikzpicture}}\par
+\vspace{4mm}
+The four successive increments from one reading to the next are non-increasing.\par
+\vspace{3mm}
+\itempart{a}{How many ordered pairs $(A,B)$ are possible?}
+\vspace{1.5mm}
+\itempart{b}{In how many of these pairs is at least one of $A$ and $B$ strictly greater than $10$?}
+\vfill
+\thinrule
+\vfill
+\problem{2}{The leaning cubic}
+\polyproblem{three}
+\vspace{4mm}
+% Plot the fixed values only. Both axes use a cropped frame for sketching.
+\makebox[\textwidth][c]{%
+\begin{tikzpicture}[x=6.55cm,y=1.89cm,font=\small,>=Stealth]
+  \foreach \t in {-1,-.875,...,1}
+     \draw[mist!60,line width=.32pt] (\t,8.75)--(\t,11);
+  \foreach \r in {8.75,9,...,11}
+     \draw[mist!60,line width=.32pt] (-1,\r)--(1,\r);
+  \foreach \r in {9,10,11}{
+    \draw[mist,line width=.42pt] (-1.085,\r)--(1,\r);
+    \draw[slate] (-1.105,\r)--(-1.085,\r);
+    \node[ink,left=1.6pt] at (-1.105,\r) {$\r$};
+  }
+  \draw[slate,->,line width=.62pt](-1.085,8.75)--(1.085,8.75)node[right=1pt]{$t$};
+  \draw[slate,->,line width=.62pt](-1.085,8.75)--(-1.085,11.24)node[above=0pt]{$P(t)$};
+  \foreach \t in {-1,0,1}{
+    \draw[slate] (\t,8.75)--(\t,8.665);
+    \node[ink,below=1pt] at (\t,8.665) {$\t$};
+  }
+  \foreach \t/\r in {-1/9,0/10,1/9}
+    \filldraw[fill=clay,draw=white,line width=.8pt] (\t,\r)circle(3.45pt);
+\end{tikzpicture}}\par
+\vfill
+\pagefoot{1}{Turn over for problems 3 and 4}
+
+\newpage
+\masthead
+{\fontsize{16}{18}\selectfont\bfseries Five Spheres\quad
+ \normalfont\fontsize{15}{18}\selectfont\itshape\color{sea}The 9, 10, 9 Challenge}\hfill
+{\sffamily\small 27 December 2026}\par
+\vfill
+\problem{3}{The shared budget}
+Consider two non-increasing rows of real numbers $v_1,\ldots,v_{10}$ and $w_1,\ldots,w_{10}$.
+In each row the first five terms have mean $+1$ and the last five have mean $-1$.
+In addition, the two middle terms of each row satisfy
+\[
+    v_5=v_6=x,\qquad  w_5=w_6=y.
+\]
+At each transition the total drop across both rows must satisfy
+\[
+   (v_i-v_{i+1})+(w_i-w_{i+1})\leq \frac54
+   \qquad\text{for }i=1,\ldots,9.
+\]
+\itempart{a}{Determine all possible ordered pairs $(x,y)$.}
+\vspace{1.4mm}
+\itempart{b}{Determine all possible values of $1+xy$.}
+\vspace{3.4mm}
+{\small\textbf{\color{sea}The five radii.}\enspace
+For each row start at radius $9$. At step $i$, add one fifth of the rate $v_i$ or $w_i$ from that row.
+The two paths share the sphere of radius $10$ at step $5$ and each ends at radius $9$.\par}
+\vspace{2.5mm}
+% Step order only. The two paths share exactly the middle marked sphere.
+\makebox[\textwidth][c]{%
+\begin{tikzpicture}[x=1.14cm,y=1cm,font=\small]
+ \draw[sea,line width=.85pt](-5,.66)--(5,-.66);
+ \draw[clay,line width=.85pt](-5,-.66)--(5,.66);
+ \foreach \i in {-4,-3,-2,-1,1,2,3,4}{
+    \draw[sea,line width=.85pt] (\i,{-0.132*\i-.078})--(\i,{-0.132*\i+.078});
+    \draw[clay,line width=.85pt] (\i,{0.132*\i-.078})--(\i,{0.132*\i+.078});
+ }
+ \foreach \i/\j/\r in {-5/.66/9,-5/-.66/9,0/0/10,5/-.66/9,5/.66/9}
+   \node[draw=ink,fill=white,circle,minimum size=8.1mm,inner sep=0pt,line width=.7pt] at (\i,\j){$\r$};
+ \node[sea,left=7pt] at (-5.38,.66){$v$};
+ \node[clay,left=7pt] at (-5.38,-.66){$w$};
+ \foreach \i/\n in {-5/0,0/5,5/10}
+   \node[slate,font=\sffamily\footnotesize] at (\i,-1.36){Step \n};
+\end{tikzpicture}}\par
+\vfill
+\thinrule
+\vfill
+\problem{4}{The fourth degree}
+\polyproblem{four}
+\vfill
+\thinrule
+\vspace{3.5mm}
+\begin{minipage}[c]{.833\textwidth}
+{\fontsize{10.75}{13.5}\selectfont
+\textit{Five Spheres and the Weight of Light} inspired these problems. The models are teaching exercises and propose no new physical law. This educational round is independent and has no official affiliation.\par}
+\vspace{2.7mm}
+{\sffamily\fontsize{10.5}{13}\selectfont
+\textbf{Explore the interactive challenge}\enspace$\cdot$\enspace\href{\forum}{Join the discussion}\\
+\href{\puzzle}{\puzzle}\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{22mm}
+\centering\color{black}
+\qrcode[height=21mm,level=M]{https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/puzzle/}
+\end{minipage}\par
+\pagefoot{2}{End of the round}
+\end{document}
+

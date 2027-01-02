@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Albert Tan Sin Hon">
+<meta name="description" content="Explore the ambiguity in five cosmic distances. Change the speed limit, test the number of cold components and compare two expanding universes with noisy measurements.">
+<title>How Cold Is the Ambiguity? · Five Spheres VI</title>
+<style>
+:root{--ink:#102f40;--deep:#09293b;--teal:#006b67;--mint:#87e4cb;--copper:#a14115;--gold:#ffc093;--paper:#faf8f0;--rule:#b7c6c4;--muted:#475e64;--f:Georgia,"Times New Roman",serif;--m:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 Arial,Helvetica,sans-serif}h1,h2,h3,p,figure{margin:0}p+p{margin-top:.75rem}h1,h2,h3{font-family:var(--f);font-weight:400;line-height:1.05;text-wrap:balance}h1{font-size:clamp(2.7rem,6.6vw,5.7rem);letter-spacing:-.043em}h1 i{color:var(--mint)}h2{font-size:clamp(1.94rem,4vw,3.15rem);letter-spacing:-.036em}h3{font-size:clamp(1.35rem,2.7vw,1.7rem);letter-spacing:-.018em}a{color:inherit;text-underline-offset:4px}sub,sup{line-height:0;font-size:.72em}svg{display:block;width:100%}svg text{font-family:Arial,sans-serif;fill:var(--muted);font-size:12.5px}svg .num{font-family:var(--m);font-size:12px}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--rule);padding:9px 13px;min-height:42px;background:transparent;border-radius:24px;color:var(--ink);line-height:1.15;font-size:.86rem;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}button:hover{border-color:currentColor}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}input[type=range]{margin:0;display:block;min-height:36px;accent-color:var(--teal);width:100%;cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e96c29;outline-offset:4px}.wrap{width:min(1120px,91%);margin:0 auto}.tag{font-size:.7rem;font-weight:bold;letter-spacing:.135em;text-transform:uppercase;line-height:1.5}.row{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}header{background:var(--deep);color:var(--paper)}.mast{padding:18px 0;border-bottom:1px solid #45606c}.mast svg{width:52px}.mark{display:flex;gap:14px;align-items:center}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;padding:44px 0 41px}.hero p{max-width:550px;color:#d9e6e5;font-size:1.07rem;margin-top:20px}.hero .by{font-size:.84rem;color:var(--gold);margin-top:22px}.hero svg{max-height:290px}.hero svg text{fill:#b5d0d3;font-family:var(--m);font-size:13px}nav{padding:15px 0;display:flex;flex-wrap:wrap;gap:12px 25px;border-top:1px solid #45606c}nav a,.skip{font-size:.9rem;text-decoration:none}nav a:hover{text-decoration:underline}nav b{color:var(--mint);font-family:var(--m);padding-right:7px}main section{padding:46px 0;border-bottom:1px solid var(--rule)}.label{color:var(--copper);margin-bottom:8px}.deck{max-width:800px;margin-top:17px;font-size:1.02rem;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(270px,35fr) minmax(0,65fr);gap:clamp(24px,4vw,50px);margin-top:30px}.side{align-self:start;background:#e9f2ed;border-top:3px solid var(--teal);padding:20px 22px 22px}.control{font-size:.9rem;font-weight:bold}.control output{color:var(--teal);font-family:var(--m);font-weight:600}.ends{font:.74rem/1.4 var(--m);color:var(--muted)}.readout{border-top:1px solid #b8cbc4;margin:19px 0 0;padding:16px 0 0}.readout output,.value{display:block;font:1.77rem/1.2 var(--f);font-variant-numeric:tabular-nums;color:var(--teal);margin:4px 0}.readout .alt,.alt{color:var(--copper)}.note,figcaption,small,details,footer{font-size:.88rem;color:var(--muted)}.note,figcaption{margin-top:12px}figcaption{max-width:720px}figure{min-width:0}.key,.pills{display:flex;align-items:center;gap:11px 21px;flex-wrap:wrap}.key{font-size:.83rem;margin:12px 0;color:var(--muted)}.key span{display:flex;gap:7px;align-items:center}.dash,.solid,.error{display:inline-block;width:22px;border-top:3px solid var(--teal)}.dash{border-top:3px dashed var(--copper)}.error{border-top:8px solid #c9deda}.circle,.diamond{display:inline-block;background:var(--teal);width:10px;height:10px;border-radius:10px}.diamond{border-radius:0;transform:rotate(45deg);background:var(--copper)}.buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}details{margin-top:21px;max-width:900px}summary{color:var(--teal);cursor:pointer;font-weight:600;padding:7px 0}details p{margin-top:9px}.math{font:1.11rem/1.65 var(--f);color:var(--ink)}.interlude{display:grid;grid-template-columns:1fr 1.25fr;gap:34px;background:#f2ecdf;padding:28px 30px;margin-top:31px;border-left:4px solid var(--copper)}.interlude p{font-size:.95rem;margin-top:13px}.verdict{font:1.37rem/1.13 var(--f);display:block;color:var(--teal);margin-top:4px}.second{margin-top:22px}.status{font:1.43rem/1.24 var(--f);margin-top:20px;padding-top:17px;border-top:1px solid #b8cbc4}.fit{color:var(--teal)}.fail{color:var(--copper)}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem;margin:12px 0}td,th{padding:8px 4px;border-bottom:1px solid #c1cecb}td{font-family:var(--m)}th{color:var(--muted);font-size:.82rem;font-weight:600}th:first-child,td:first-child{text-align:left}caption{text-align:left;color:var(--ink)}.skip{position:absolute;top:-100px;left:12px}.skip:focus{top:12px;padding:12px;color:white;background:var(--ink)}footer{padding:26px 0 34px}footer p{max-width:730px}noscript{display:block;padding:1rem;background:#ffe5bf}.plot{margin:5px auto 0;max-width:750px}
+@media(max-width:815px){.hero{padding:32px 0}.grid,.interlude{grid-template-columns:minmax(0,1fr);gap:22px}.interlude{padding:22px}.grid{margin-top:23px}.side{width:100%}.hero p{font-size:1rem}main section{padding:32px 0}}
+@media(max-width:560px){.hero{display:block}.hero svg{height:130px;margin-top:20px}.mast{gap:8px}.tag{font-size:.64rem}.mast svg{width:39px}.mark{gap:8px}.hero .by{margin-top:14px}nav{gap:12px}nav a{font-size:.83rem}.side,.interlude{padding:15px}th,td{font-size:.73rem;padding:8px 2px}.deck{font-size:.96rem}.readout output,.value{font-size:1.58rem}.grid{gap:24px}.row{gap:6px}.key{gap:8px 14px}.hero{padding:25px 0 15px}}
+@media print{header{background:white;color:var(--ink)}.mast,.hero .by,h1 i,.hero p{color:var(--ink)}.hero svg,nav,input[type=range],button,.ends,.mast svg{display:none}.hero,.grid{display:block}.side,figure,.interlude{break-inside:avoid;margin-bottom:15px}.wrap{width:100%}.hero{padding:15px 0}.status{margin-bottom:12px}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to the experiments</a>
+<header id="top"><div class="wrap">
+<div class="row mast tag"><div class="mark"><svg viewBox="0 0 52 26" aria-hidden="true" fill="none" stroke="#87e4cb" stroke-width="1.3"><circle cx="5" cy="13" r="3"/><circle cx="11" cy="13" r="5"/><circle cx="19" cy="13" r="7"/><circle cx="29" cy="13" r="9"/><circle cx="41" cy="13" r="10"/></svg>Atlas Open Mathematics</div><span>Five Spheres VI &nbsp; / &nbsp; Lab 6.0</span></div>
+<div class="hero"><div><h1>How Cold Is the <i>Ambiguity?</i></h1>
+<p>Can five distances tell us whether cosmic expansion is speeding up? Try the question with perfect measurements. Then allow a little error.</p>
+<p class="by">Albert Tan Sin Hon &nbsp; · &nbsp; Interactive companion to the working paper</p></div>
+<svg viewBox="0 0 430 270" role="img" aria-label="Schematic light path from an observer through five redshifts. Rings are spaced for legibility.">
+<g fill="none" stroke="#45737c" stroke-width="1" transform="rotate(-13 216 134)"><ellipse cx="216" cy="134" rx="205" ry="120"/><ellipse cx="216" cy="134" rx="164" ry="96"/><ellipse cx="216" cy="134" rx="123" ry="72"/><ellipse cx="216" cy="134" rx="82" ry="48"/><ellipse cx="216" cy="134" rx="41" ry="24"/></g>
+<path d="M16 180.2 L416 87.8" stroke="#84ddca" stroke-width="1.3" fill="none"/>
+<g transform="rotate(-13 216 134)" fill="#87e4cb"><circle cx="216" cy="134" r="5.3" fill="#ffc093"/><circle cx="257" cy="134" r="3.4"/><circle cx="298" cy="134" r="3.4"/><circle cx="339" cy="134" r="3.4"/><circle cx="380" cy="134" r="3.4"/><circle cx="421" cy="134" r="3.4"/></g>
+<g><text x="142" y="122">Observer</text><text x="243" y="110">0.1</text><text x="283" y="101">0.3</text><text x="323" y="92">0.6</text><text x="363" y="83">1.0</text><text x="404" y="74">1.5</text><text x="238" y="240">Redshift z</text></g>
+</svg></div>
+<nav aria-label="Experiments"><a href="#cold"><b>01</b>Speed ceiling</a><a href="#scales"><b>02</b>Temperature scales</a><a href="#noise"><b>03</b>Measurement error</a><a href="#sky"><b>04</b>DESI observations</a></nav>
+</div></header>
+<noscript>Enable JavaScript to calculate the distances and draw the graphs. The experiments run entirely offline.</noscript>
+<main class="wrap" id="main">
+<section id="cold" aria-labelledby="coldhead"><p class="tag label">01 &nbsp; / &nbsp; Five exact distances</p><h2 id="coldhead">How much acceleration can hide?</h2>
+<p class="deck">Compare two flat universes with the same present expansion rate. They agree on the distances to redshifts 0.1, 0.3, 0.6, 1 and 1.5. One accelerates today with deceleration parameter −a. The other decelerates with +a. Ask how large <i>a</i> can be when every gas particle is slow.</p>
+<div class="grid"><div class="side">
+<div class="row control"><label for="cap">Maximum speed ÷ c</label><output for="cap" id="capvalue"></output></div>
+<input id="cap" type="range" min="-9" max="-2" step=".1" value="-3" aria-describedby="capnote">
+<div class="row ends"><span>10⁻⁹</span><span>10⁻²</span></div>
+<p class="note" id="capnote"><span id="speed"></span> today. This is an assumed ceiling on every particle. A root mean square speed allows a faster tail.</p>
+<div class="buttons"><button id="slower">Ten times slower</button><button id="capreset">Restore 10⁻³</button></div>
+<div class="readout" aria-live="polite"><span class="tag">Largest magnitude, leading term</span><output id="asym" for="cap"></output>
+<span class="tag">Upper bound, rounded</span><output class="alt" id="ceiling" for="cap"></output>
+<p class="note">The full separation in the two values of <i>q</i>₀ is twice their common magnitude.</p></div>
+</div>
+<figure><h3>A tenth power in the cold limit</h3><div class="key"><span><i class="solid"></i>Leading term</span><span><i class="dash"></i>Upper bound</span></div>
+<svg id="coldplot" class="plot" role="img" aria-label="Logarithmic graph of the largest symmetric acceleration magnitude against the speed ceiling."></svg>
+<figcaption>Both axes use powers of ten. Reduce the speed ceiling by a factor of ten and the leading estimate shrinks by a factor of ten billion. The gap between the curves shows how much the simpler bound leaves open.</figcaption>
+</figure></div>
+<details><summary>Check the equations and the numerical example</summary>
+<p>Write β = v<sub>max</sub>/c, s = β² and u<sub>i</sub> = (1 + z<sub>i</sub>)² − 1. For the five redshifts above, the leading term for the largest symmetric magnitude is approximately 3.458945809 × 10⁻⁵ β¹⁰ as β tends to zero. It is an asymptotic estimate, with no error bar supplied here.</p>
+<p>For a separate upper bound put B = 2.5¹³ s⁵ / 99. This bounds the absolute difference in vacuum fraction. The derivative argument bounds the symmetric magnitude by</p>
+<p class="math">a ≤ (∏ u<sub>i</sub>) (3003 B + 21 s⁶) / 2048.</p>
+<p>At β = 10⁻³ a high precision calculation for one pair gives a ≈ 3.4589260 × 10⁻³⁵. The leading estimate and upper bound apply to the flat gas and vacuum model with freely chosen speed distributions. None of these numbers is a measured acceleration.</p></details>
+<div id="scales" class="interlude" role="region" aria-labelledby="scaleshead"><div><p class="tag label">02 &nbsp; / &nbsp; Change the matter law</p><h3 id="scaleshead">How many cold components?</h3>
+<p>Replace the strict speed ceiling with a mixture of Maxwellian momentum distributions. Each has a scale and an abundance. Choose the maximum number of distinct scales per universe.</p>
+<div role="group" aria-label="Maximum number of Maxwellian scales in each world" class="buttons" id="mixselect"><button data-k="1" aria-pressed="false">One</button><button data-k="2" aria-pressed="true">Two</button><button data-k="3" aria-pressed="false">Three</button><button data-k="4" aria-pressed="false">Four</button></div>
+</div><div><div class="tag">Exact readings needed for uniqueness</div><svg class="plot" id="mixplot" role="img" aria-label="Number of exact distances needed and five available distances."></svg>
+<div aria-live="polite"><strong id="mixout" class="verdict"></strong><p id="mixnote"></p></div></div></div>
+<p class="note">Two unknowns per component motivate the count. The proof uses a determinant argument for the distance integrals. If either world uses at most two scales, five readings even identify it among unrestricted Maxwellian mixtures. Each scale may be arbitrarily cold. These mixtures allow independent abundances and leave the production history unspecified.</p>
+</section>
+<section id="noise" aria-labelledby="noisehead"><p class="tag label">03 &nbsp; / &nbsp; Five imperfect distances</p><h2 id="noisehead">Where do the error intervals meet?</h2>
+<p class="deck">Now let all matter be cold dust. Give the two universes opposite values of the deceleration parameter today. A measurement lying midway between their predicted distances gives each model the same absolute error. Can a single set of five measurements fit them both?</p>
+<div class="grid"><div class="side">
+<div class="row control"><label for="qsize">Magnitude of q₀</label><output id="qshow" for="qsize"></output></div>
+<input id="qsize" type="range" min="-4" max="-0.4" step=".05" value="-2">
+<div class="row ends"><span>0.0001</span><span>0.3981</span></div>
+<div class="row control second"><label for="err">Absolute tolerance ε</label><output id="eshow" for="err"></output></div>
+<input id="err" type="range" min="-6" max="-0.6" step=".05" value="-3">
+<div class="row ends"><span>10⁻⁶</span><span>0.2512</span></div>
+<div class="buttons"><button id="just">Just enough error</button><button id="reset">Reset pair</button></div>
+<div aria-live="polite"><div id="fit" class="status"></div><p id="fitnote" class="note"></p></div>
+</div><figure><h3>Distance away from the midpoint</h3>
+<div class="key"><span><i class="circle"></i>Accelerating</span><span><i class="diamond"></i>Decelerating</span><span><i class="error"></i>Allowed error</span></div>
+<svg class="plot" id="noiseplot" role="img" aria-label="Signed distance offsets from the common midpoint for five redshifts, with the allowable tolerance shaded."></svg>
+<figcaption>Dots and diamonds both need to fall within the shaded interval at every redshift. The horizontal scale adjusts to the largest offset or tolerance. All distances are in units of c/H₀.</figcaption></figure></div>
+<details><summary>Inspect the five midpoints and reproduce the test</summary><p>For each value of q₀ take vacuum fraction V = (1 − 2q₀)/3. At redshift z the dimensionless distance D is the integral from 0 to z of [V + (1 − V)(1 + t)³]<sup>−½</sup> dt. The numerical integration uses Simpson’s rule with 1,024 subintervals.</p>
+<p id="vfrac"></p>
+<table><caption>Model distances and minimum tolerances by redshift</caption><thead><tr><th>z</th><th>Acceler.</th><th>Deceler.</th><th>Midpoint</th><th>Min. ε</th></tr></thead><tbody id="distances"></tbody></table>
+<p>Test each half difference against ε using the unrounded values. Independent bounded errors may have either sign. The midpoint choice proves possibility for this pair. It makes no prediction about how often a particular survey would confuse the two models.</p></details></section>
+<section id="sky" aria-labelledby="skyhead"><p class="tag label">04 &nbsp; / &nbsp; Six published distance estimates</p><h2 id="skyhead">What does the sky allow?</h2>
+<p class="deck">The second data release from the Dark Energy Spectroscopic Instrument (DESI) supplies a different experiment. Six transverse distances share an unknown scale. Choose a floor for q₀ and ask whether any universe with q₀ at or above it can fit this set of measurements in the paper’s flat gas and vacuum model.</p>
+<div class="grid"><div class="side">
+<div class="row control"><label for="floor">Test floor for q₀</label><output for="floor" id="floorval"></output></div>
+<input type="range" id="floor" min="-.8" max=".3" step=".001" value="0">
+<div class="row ends"><span>−0.8</span><span>+0.3</span></div>
+<div class="row control second"><label for="inflate">Standard error multiplier</label><output for="inflate" id="inflateval"></output></div>
+<input type="range" id="inflate" min="1" max="2.5" step=".01" value="1">
+<div class="row ends"><span>Published errors</span><span>2.5×</span></div>
+<div class="buttons"><button id="zero">Test q₀ ≥ 0</button><button id="accel">Try −0.52</button><button id="widen">Widen errors</button></div>
+<div aria-live="polite"><div class="status" id="skystatus"></div><p class="note" id="skyinfo"></p></div></div>
+<figure><h3>Which scale would each reading need?</h3>
+<div class="key"><span><i class="circle"></i>Scale ± one standard error</span><span><i class="dash"></i>Best common scale for dust</span></div>
+<svg id="skyplot" class="plot" role="img" aria-label="Inferred scale for each of six transverse distance measurements, with standard error bars and a best fitting scale for dust."></svg>
+<figcaption>Divide each observed distance ratio by the dust distance at the selected floor. A rising sequence is difficult to reconcile with the required non-increasing model ratios. Decisions use a simultaneous six-dimensional test. The bars illustrate individual errors only.</figcaption>
+</figure></div>
+<details><summary>Inspect the data, assumptions and decision rule</summary>
+<table><caption>DESI DR2 transverse distance ratios and original standard errors</caption><thead><tr><th>z</th><th>D<sub>M</sub> / r<sub>d</sub></th><th>Error</th><th>Dust D</th><th>Ratio / D</th></tr></thead><tbody id="observations"></tbody></table>
+<p>For dust at the chosen floor write dᵢ = D(zᵢ). Fit the common scale K by minimising the sum of (Mᵢ − Kdᵢ)²/σᵢ². Here Mᵢ is the measured transverse comoving distance in units of the acoustic ruler and σᵢ includes the slider multiplier. If the resulting score is at most 12.59159, the dust example fits the joint 95% Gaussian region for six means.</p>
+<p>This inference depends on the matter law. The paper gives a counterexample when that restriction is relaxed. Within the law, every admitted model at or above the floor must give a non-increasing sequence of predicted ratios to dᵢ. If all five proper partial sums of dᵢ(Mᵢ − Kdᵢ)/σᵢ² are negative, even this broader class cannot improve the dust score. When the certificate fails and dust misses the region, this lab leaves the question open.</p>
+<p>Calculations use rounded display values only for presentation. See the companion sky.py for interval checks at key settings. This conditional test uses the six transverse entries of a published Gaussian approximation. The radial and volume measurements are omitted. No claim is made about models outside the stated assumptions or about the collaboration’s own cosmological fits.</p>
+<p>Sources include the <a href="https://arxiv.org/abs/2503.14738v3">DESI DR2 paper</a> and <a href="https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/">pinned likelihood inputs</a>. The selected rows are 2, 4, 6, 8, 10 and 13 in the combined galaxy and forest files. Their marginal covariance is diagonal.</p></details>
+</section></main>
+<footer class="wrap row"><p>Five Spheres VI &nbsp; · &nbsp; Albert Tan Sin Hon &nbsp; · &nbsp; Atlas Open Mathematics<br>Experiments 1 to 3 are synthetic. The final experiment uses published data. All calculations run locally and require no network connection. <a href="https://doi.org/10.5281/zenodo.25683498">Series archive</a> · <a href="https://orcid.org/0009-0001-8996-7933">Author</a></p><a href="#top">Back to top ↑</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,v)=>{$(id).textContent=v};
+const teal='#006b67',copper='#a14115',ink='#102f40',rule='#c4d0cc',Z=[.1,.3,.6,1,1.5];
+const sup=n=>Array.from(String(n)).map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+const sci=(x,d=3)=>{if(!x)return '0';const [m,e]=x.toExponential(d).split('e');return (+m===1?'':m+' × ')+'10'+sup(+e)};
+const fmt=(x,d=4)=>Number(x.toPrecision(d)).toString().replace('-','−');
+function dims(id,h){let el=$(id),w=Math.max(224,Math.round(el.getBoundingClientRect().width));el.setAttribute('viewBox',[0,0,w,h].join(' '));return w}
+const line=(x,y,x2,y2,c=rule,s=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+s+'" stroke-dasharray="'+d+'"/>';
+const label=(x,y,t,a='middle',num=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" class="'+(num?'num':'lab')+'">'+t+'</text>';
+const dot=(x,y,c=teal,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#faf8f0" stroke-width="1.1"/>';
+const diamond=(x,y)=>'<rect transform="translate('+x+' '+y+') rotate(45)" x="-4" y="-4" width="8" height="8" fill="'+copper+'" stroke="#faf8f0" stroke-width="1"/>';
+function complete(id,svg,alt){$(id).innerHTML=svg;$(id).setAttribute('aria-label',alt)}
+function val(id,text,spoken){put(id+'val',text);$(id).setAttribute('aria-valuetext',spoken||text)}
+const leading=b=>3.458945808980279e-5*b**10;
+function bound(b){let s=b*b,B=2.5**13*s**5/99;return 3.560193*(3003*B+21*s**6)/2048}
+function cold(){
+const j=+$('cap').value,b=10**j,m=b*299792458;
+put('capvalue',sci(b,2));$('cap').setAttribute('aria-valuetext',sci(b,2)+' times the speed of light');
+put('speed',m>=1000?fmt(m/1000)+' km/s':fmt(m)+' m/s');
+$('slower').disabled=j< -8;put('asym',sci(leading(b),4));put('ceiling',sci(bound(b),4));
+const w=dims('coldplot',296),l=47,r=w-18,X=e=>l+(e+9)*(r-l)/7,Y=e=>244-(e+100)*2.46;
+let p=label(l,14,'Symmetric magnitude a','start');
+for(let y=-100;y<=-10;y+=10){p+=line(l,Y(y),r,Y(y))+label(l-7,Y(y)+4,'10'+sup(y),'end')}
+for(let x=-9;x<=-2;x++){p+=line(X(x),Y(-10),X(x),Y(-100))+label(X(x),264,'10'+sup(x))}
+p+=label((r+l)/2,290,'Maximum particle speed ÷ c')+line(X(j),Y(-10),X(j),Y(-100),ink,1.2,'3 4');
+for(let f of [leading,bound]){
+let pts=Array.from({length:71},(_,i)=>{let t=i/10-9;return X(t)+','+Y(Math.log10(f(10**t)))}).join(' ');
+p+='<polyline points="'+pts+'" stroke="'+(f===bound?copper:teal)+'" fill="none" stroke-width="2.4" stroke-dasharray="'+(f===bound?'7 4':'none')+'"/>';
+p+=f===bound?diamond(X(j),Y(Math.log10(f(b)))):dot(X(j),Y(Math.log10(f(b))));
+}
+complete('coldplot',p,'Logarithmic scales. Leading magnitude '+sci(leading(b))+' and upper bound '+sci(bound(b))+' for a ceiling of '+sci(b)+' times the speed of light.');
+}
+let scales=2;
+function mixture(k=scales){
+scales=k;const n=2*k,w=dims('mixplot',93),x=i=>13+(w-26)*i/7;
+document.querySelectorAll('[data-k]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.k===k)));
+let p='';for(let i=0;i<8;i++){
+p+=label(x(i),19,i+1)+dot(x(i),39,i<5?teal:'#c4cecb',7);
+if(i<n)p+=line(x(i)-8,60,x(i)+8,60,copper,5)}
+p+=label(w/2,85,'Five available  •  '+n+' needed');
+complete('mixplot',p,'Five measurements available. '+n+' required to guarantee uniqueness.');
+put('mixout',n<=5?'Five readings suffice.':'Five readings can conceal opposite signs.');
+put('mixnote',n<=5?'If both worlds use at most '+k+(k===1?' scale, ':' scales, ')+n+' exact distances already determine the occupied scales and their energy fractions.':'To guarantee uniqueness for up to '+k+' scales, use '+n+' exact distances. Only some possible sets of five readings admit opposite signs.');
+}
+function distance(z,q){
+ const h=z/1024,b=2*(1+q)/3;
+ let a=0;
+ for(let i=0;i<=1024;i++)a+=(i===0||i===1024?1:i%2?4:2)/Math.sqrt(1+b*((1+h*i)**3-1));
+ return a*h/3
+}
+let exactTol=false;
+function noise(){
+ const a=10**Number($('qsize').value),am=Z.map(z=>distance(z,-a)),de=Z.map(z=>distance(z,a)),d=am.map((v,i)=>(v-de[i])/2),min=Math.max(...d);
+ if(exactTol){$('err').step='any';$('err').value=Math.log10(min)}
+ const e=exactTol?min:10**Number($('err').value),ok=min<=e;
+ put('qshow',fmt(a,5));put('eshow',fmt(e,5));$('qsize').setAttribute('aria-valuetext',fmt(a,5));$('err').setAttribute('aria-valuetext',fmt(e,5));
+ $('fit').className='status '+(ok?'fit':'fail');
+ put('fit',ok?(exactTol?'The last intervals just touch.':'Both signs fit the same readings.'):'This pair can be distinguished.');
+ put('fitnote','The smallest common tolerance is '+fmt(min,6)+' at z = '+Z[d.indexOf(min)]+'. '+d.filter(v=>v<=e).length+' of the five midpoint tests pass.');
+ put('vfrac','The accelerating model has vacuum fraction '+((1+2*a)/3).toFixed(7)+'. The decelerating model has '+((1-2*a)/3).toFixed(7)+'.');
+ $('distances').innerHTML=Z.map((z,i)=>'<tr><th scope="row">'+z.toFixed(1)+'</th><td>'+am[i].toFixed(6)+'</td><td>'+de[i].toFixed(6)+'</td><td>'+((am[i]+de[i])/2).toFixed(6)+'</td><td>'+fmt(d[i],3)+'</td></tr>').join('');
+ const w=dims('noiseplot',306),left=45,right=w-36,middle=(left+right)/2,b=Math.max(min,e),X=v=>middle+v/b*(right-left)/2;
+ let p=label(5,15,'z','start')+'<rect x="'+X(-e)+'" y="24" width="'+(X(e)-X(-e))+'" height="231" fill="#c9deda"/>'+line(middle,24,middle,255,ink,1);
+ for(let j=0;j<5;j++){
+ let y=44+j*47;p+=label(5,y+4,Z[j].toFixed(1),'start',true)+line(left,y,right,y,rule)+line(X(-d[j]),y,X(d[j]),y,ink,1.5);
+ let shift=X(d[j])-X(-d[j])<11?5:0;p+=dot(X(d[j]),y-shift)+diamond(X(-d[j]),y+shift)}
+ p+=label(left,274,'−'+fmt(b,3),'middle',true)+label(right,274,'+'+fmt(b,3),'middle',true)+label(middle,274,'0','middle',true)+label(middle,299,'Distance minus midpoint');
+ complete('noiseplot',p,$('fit').textContent+' '+$('fitnote').textContent+' Exact distances by model are listed below.');
+}
+const zSky=[.510,.706,.934,1.321,1.484,2.33],M=[13.58758434,17.35069094,21.57563956,27.60085612,30.51190063,38.988973961958784],V=[.0283473742,.0323752442,.0261732816,.105336516,.583020277,.282685779],cut=12.591587243745;
+function sky(){
+ const a=+$('floor').value,h=+$('inflate').value;
+ val('floor',(a>0?'+':'')+a.toFixed(3).replace('-','−'));val('inflate',h.toFixed(2)+'×');
+ let d=zSky.map(z=>distance(z,a)),rat=M.map((m,i)=>m/d[i]),sig=V.map((v,i)=>Math.sqrt(v)*h/d[i]);
+ let dotp=(x,y)=>x.reduce((s,j,i)=>s+j*y[i]/V[i],0);
+ const scale=dotp(d,M)/dotp(d,d),res=M.map((y,i)=>y-scale*d[i]),score=dotp(res,res)/(h*h);
+ let pfx=0,pass=true;for(let i=0;i<5;i++){pfx+=d[i]*res[i]/V[i];if(pfx>=-1e-6)pass=false}
+ const fit=score<=cut;
+ $('skystatus').className='status '+(fit?'fit':pass?'fail':'');
+ put('skystatus',fit?'A dust model at this floor fits.':pass?'The entire range from this floor upwards is excluded.':'The dust example misses. The wider question remains open here.');
+ put('skyinfo','The dust score is '+score.toFixed(4)+' against a threshold of 12.5916. The fitted scale is '+scale.toFixed(4)+'. '+(fit?'This is one feasible example.':pass?'All five partial sums are negative.':'The partial sums do not certify a lower bound.'));
+ $('observations').innerHTML=zSky.map((z,i)=>'<tr><th scope="row">'+z.toFixed(3)+'</th><td>'+M[i].toFixed(4)+'</td><td>'+Math.sqrt(V[i]).toFixed(4)+'</td><td>'+d[i].toFixed(4)+'</td><td>'+rat[i].toFixed(4)+'</td></tr>').join('');
+ const w=dims('skyplot',316),l=56,r=w-21,mn=Math.floor(Math.min(...rat.map((v,i)=>v-sig[i]))),mx=Math.ceil(Math.max(...rat.map((v,i)=>v+sig[i]))),X=s=>l+(s-mn)*(r-l)/(mx-mn);
+ let p=label(4,14,'z','start'),inc=Math.max(1,Math.ceil((mx-mn)/Math.floor((w-77)/32)));
+ for(let j=mn;j<=mx;j+=inc)p+=line(X(j),22,X(j),264)+label(X(j),283,j,'middle',true);
+ p+=line(X(scale),22,X(scale),264,copper,2,'7 4');
+ zSky.forEach((z,i)=>{let y=39+i*41,x0=X(rat[i]-sig[i]),x1=X(rat[i]+sig[i]);p+=label(4,y+4,z.toFixed(3),'start',true)+line(x0,y,x1,y,teal,2)+line(x0,y-5,x0,y+5,teal,1.5)+line(x1,y-5,x1,y+5,teal,1.5)+dot(X(rat[i]),y)});
+ p+=label((l+r)/2,308,'Implied scale K');
+ complete('skyplot',p,'Each observed ratio divided by its dust distance at q₀ = '+a+'. Common scale '+scale.toFixed(4)+'. '+$('skystatus').textContent);
+}
+function redraw(){cold();mixture();noise();sky()}
+$('cap').oninput=cold;
+$('slower').onclick=()=>{$('cap').value=+$('cap').value-1;cold()};
+$('capreset').onclick=()=>{$('cap').value=-3;cold()};
+document.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>mixture(+btn.dataset.k));
+function regular(){exactTol=false;$('err').step='.05';noise()}
+$('err').oninput=regular;$('qsize').oninput=regular;
+$('just').onclick=()=>{exactTol=true;noise()};
+$('reset').onclick=()=>{$('qsize').value=-2;$('err').value=-3;regular()};
+$('floor').oninput=sky;$('inflate').oninput=sky;
+function choose(q,h){$('floor').value=q;$('inflate').value=h;sky()}
+$('zero').onclick=()=>choose(0,1);$('accel').onclick=()=>choose(-.52,1);$('widen').onclick=()=>choose(0,2.11);
+window.addEventListener('resize',redraw);window.addEventListener('beforeprint',redraw);window.addEventListener('afterprint',redraw);
+redraw();
+</script></body></html>

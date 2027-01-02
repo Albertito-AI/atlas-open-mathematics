@@ -1,0 +1,77 @@
+\bpage{Changing the universe through a prescribed model}\label{sec:prescribed}
+\chap{MATHEMATICAL ADDENDUM \quad / \quad PROVISIONAL RESULTS}
+Return to the flat model of Part I. Here $V$ again denotes the present vacuum fraction. Theorem~\ref{accelerate} constructs a pair and with it a common set of readings. Suppose instead that the readings are already given by a particular model. Can one vary that model while keeping every distance fixed?
+
+Fix $0<s<1$, $H_0$ and $0=z_0<z_1<\cdots<z_n$, with $n\geq1$. Write $d_i^D=D(z_i)-D(z_{i-1})$ and let $\mathbf D$ be the vector of these $n$ increments. Retain $I_i$ from the proof of Theorem~\ref{sandwich}. In what follows $v(t)=(1-t)^{-3/2}$ and $q_t(x)=\sqrt{1-tx}$.
+
+\begin{lemma}[Local coordinates]\label{lem:coordinates}
+Let $m\in\{n+1,n+2\}$. Suppose $0<V<1$ and the support of $\mu$ contains at least $m$ distinct points. There is an $m$-parameter family of admissible perturbations through this model with local coordinates given by
+\[
+ \begin{array}{ll}
+ (\mathbf D,V) & \text{if }m=n+1,\\
+ (\mathbf D,V,q_{\rm now}) & \text{if }m=n+2 .
+ \end{array}
+\]
+If the initial gas has a smooth density, all perturbations may preserve smoothness.
+\end{lemma}
+\begin{proof}
+Choose $m$ disjoint, strictly ordered intervals of positive gas mass. Let $\nu_j$ be the unit normalisation of the restriction to interval $j$. For smooth data one may instead use unit smooth bumps supported where the density is bounded below by a positive constant. In either case $\nu_j\leq C_j\mu$ for finite $C_j$. Thus
+\[
+ \mu_a=\mu+\sum_j a_j\nu_j,\qquad V_a=V-\sum_j a_j
+\]
+are admissible for all $a$ in an open neighbourhood of zero. Write $Q_j(t)=\int q_t\,\dd\nu_j$. Differentiation under the integral is justified by the uniform positive lower bound for $F$ on the observed interval. At the reference model,
+\[
+ \partial_{a_j}d_i^D=-\int_{I_i}W(t)(Q_j(t)-v(t))\,\dd t,\qquad
+ W(t)=\frac{(1-t)^{-5/4}}{4F(t)^{3/2}}.
+\]
+The vacuum row is $-1$ in every column. Row operations therefore reduce the first $n+1$ rows to the bin integrals of $Q_j$ against $W$ and evaluation at zero. For $m=n+2$, \eqref{decel} gives the extra row $-Q_j'(0)+v'(0)$, equivalent to the first derivative at zero.
+
+Order the bins from earliest to latest. By multilinearity the resulting determinant integrates a gas determinant over one time per bin and one speed variable per interval. Its sign is strict and constant by Theorem~\ref{epochs}, including the confluent present row. The inverse function theorem applies.
+\end{proof}
+
+\bpage{An acceleration threshold and two independent freedoms}
+\begin{proposition}[Through the threshold]\label{prop:threshold}
+Suppose the prescribed model has $q_{\rm now}=0$ and at least $n+1$ gas support points. For any sufficiently small $\eta>0$, two nearby models reproduce its distances at the chosen redshifts and have $q_{\rm now}=\pm\eta$. The higher vacuum fraction belongs to the accelerating model. The two distances disagree at every other positive redshift.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{decel} implies $V=(1+\int x\,\dd\mu)/3$, which lies strictly between zero and one. Use the first family of Lemma~\ref{lem:coordinates}. Hold $\mathbf D$ fixed and vary $V$ on an open interval about its reference value.
+
+Choose any two members with $V_P<V_Q$. Their difference $f=F_Q-F_P$ consists of the $n+1$ columns $Q_j$ and the vacuum with coefficient $V_Q-V_P>0$. All the remaining gas cancels. The mixed determinant sign from Theorem~\ref{epochs} persists after integration over the ordered speed intervals, including repeated time rows. Hence $f$ has at most $n+1$ zeros counted with multiplicity.
+
+Equality of the increments gives $\int_{I_i}bf\,\dd t=0$ for the strictly positive weight \eqref{weight}. There is a zero in the interior of each bin. With $f(0)=0$ these exhaust the count, and each is simple. Since $f$ tends to $+\infty$ at $t=1$ from below, $f'(0)>0$. Consequently $q_{\rm now}(Q)<q_{\rm now}(P)$. An additional distance equality would produce another interior zero by Rolle's theorem.
+
+The deceleration parameter is thus continuous and strictly decreasing with $V$ along this curve. It takes both values $\pm\eta$ for small $\eta$, with the two models tending to the reference model in total variation.
+\end{proof}
+
+\begin{proposition}[Independent changes]\label{prop:independent}
+If $0<V<1$ and the prescribed gas has at least $n+2$ support points, the feasible pairs $(V,q_{\rm now})$ at those same distances contain an open neighbourhood of the prescribed pair.
+\end{proposition}
+\begin{proof}
+Fix the first $n$ coordinates in the second chart of Lemma~\ref{lem:coordinates} and vary the remaining two within its open image.
+\end{proof}
+
+\lead{Why the ordering can reverse}
+At a reference model with $q_{\rm now}=0$ and $n+2$ support points one may even choose the larger vacuum fraction for the \emph{decelerating} world. The extra adjustable component removes the ordering forced on the particular curve above. The two results concern exact distances and give no lower bound on the size of a resolvable effect.
+
+\lead{Checking the direction numerically}
+With $s=3/4$, $z=0.1,0.6,1.5$ and five equally spaced squared speeds including the endpoints, begin at equal gas weights with $V=(1+s/2)/(3+s/2)$ so $q_{\rm now}=0$. The separate calculation in \textsf{adversarial\_checks.py} increases both $V$ and $q_{\rm now}$ by $10^{-9}$ and matches the distances to more than fifty decimal places. The numerical Jacobian determinant has magnitude about $6.09\,10^{-14}$ in these coordinates. The proof needs only nonvanishing. Sensitivity depends on scale and singular values.
+\bpage{The lower vacuum fraction at small redshifts}\label{sec:short}
+\begin{proposition}[Provisional local answer]\label{prop:short}
+Fix $n\geq1$ and $0<s<1$. There exists $\epsilon(n,s)>0$ such that for every $0<z_1<\cdots<z_n<\epsilon(n,s)$, each pair maximising the vacuum gap at equal distances has lower vacuum fraction zero.
+\end{proposition}
+\begin{proof}
+Otherwise take a sequence of counterexamples with $z_n\to0$. Label the two worlds $P,Q$ in increasing order of vacuum fraction. By Theorem~\ref{extreme} there are exactly $n+1$ ordered occupied gas nodes $x_j$, each in only one world $A_j$. Pass to a subsequence along which all masses and nodes converge, with ownership fixed.
+
+The difference $F_Q-F_P$ vanishes at zero and at an interior point in every bin. Repeated Rolle and uniform convergence of the derivatives near zero imply equality of the limiting jets through order $n$. By Theorem~\ref{sandwich} the limiting gap equals $W_n(s)>0$. The limiting union must still have $n+1$ distinct occupied nodes. Indeed, if only $k\leq n$ remained, use $p(x)=\prod_{j=1}^k(x-x_j)$ on those nodes. Then $\int p\,\dd(\mu_P-\mu_Q)=0$ but $\calL p\ne0$, by the product argument of Theorem~\ref{jet} for $k\geq1$ and by $\calL1=1$ otherwise. This contradicts moment equality.
+
+At each finite stage vary the $n+1$ occupied masses freely near their positive values, keeping nodes fixed and compensating in each world's vacuum. Both vacuum masses are positive by hypothesis. The Jacobian of the $n$ increment differences and the vacuum gap must be singular, since local invertibility would permit a larger gap. Up to signs of columns and rows it has a row of ones and bin rows $\int_{I_i}t G_j(t)\,\dd t$, where
+\[
+ G_j(t)=\frac{(1-t)^{-5/4}}{4 F_{A_j}(t)^{3/2}}\,
+         \frac{q_t(x_j)-v(t)}{t}
+\]
+has a removable singularity at zero. These functions converge with derivatives through order $n-1$ near zero by the parameter convergence and positivity.
+
+Take ordered interior points $t_i$, one per bin. Divide the determinant of the row of ones and the rows $G_j(t_i)$ by $\prod_{i<k}(t_k-t_i)$. By successive divided differences the quotient converges uniformly to the determinant with lower rows $[t^k]G_j^{\rm lim}$ for $0\leq k<n$. Indeed a divided difference of order $k$ is a $k$th derivative at an intermediate point divided by $k!$. No minimum spacing is needed.
+
+In the limit the prefactor has a common jet and nonzero constant term. Triangular elimination reduces the lower rows, up to nonzero factors, to $x_j^k-(1-4k^2)$ for $1\leq k\leq n$, now at the limiting nodes. The Vandermonde determinant is nonzero. Eventually all point determinants therefore have one strict sign. Integrating against $\prod_i t_i$ over the bins preserves nonvanishing, a contradiction.
+\end{proof}

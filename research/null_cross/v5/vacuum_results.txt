@@ -1,0 +1,15 @@
+PASS  Symbolic kernel identity, coefficient ratios and speed limit to order 12.
+PASS  Both low-order width formulae.
+PASS  18 moment pairs, 18 finite epoch matrices and 63 single-epoch moves.
+Numerical estimates for s=3/4, five specified distances.
+Later schedule, with derivative at the present:
+  nodes: 0.0, 0.04923552369745244, 0.1979329872532996, 0.4261850717091031, 0.6524821051784546, 0.75
+  dual and primal norm: 8929.742955739245718756
+Earlier schedule, with all times distinct:
+  nodes: 0.0, 0.03843658906208456, 0.1640272091833717, 0.3834542904942863, 0.6326737314304178, 0.75
+  dual and primal norm: 3913.478648839485250862
+  W5: 0.0000485549507167250225241
+  left: 0.000223945533973152989798
+  example: 0.00026880577633734
+  right: 0.000510923721756135907085
+PASS  Primal and dual values agree. These decimals are not rigorous enclosures.

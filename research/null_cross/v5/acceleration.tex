@@ -1,0 +1,52 @@
+\bpage{Can the same sky give opposite signs of acceleration?}\label{accsec}
+An ambiguity in $V$ need not make a difference to the sign of a physical effect. Here it can. Define the present deceleration parameter
+\begin{equation}\label{decel}
+ q_{\rm now}=-\frac{\ddot a(T_0)}{H_0^2}
+   =h'(0)-1=\frac12-F'(0)
+   =\frac{1+\int x\,\dd\mu-3V}{2}.
+\end{equation}
+The two primes are taken in $z$ and $t$, respectively. The last expression is affine in the distribution of energy and lies in $[-1,1]$.
+
+\begin{theorem}[Opposite acceleration]\label{accelerate}
+For any $0<s<1$ and any $n\geq1$ distinct positive redshifts there are two models with identical distances at these redshifts and the same $H_0$. The higher-vacuum model accelerates today. The other decelerates today and has decelerated throughout its past. The magnitudes of their present deceleration parameters are equal and nonzero. Their distances differ at every other positive redshift.
+\end{theorem}
+\begin{proof}
+Use the map in Theorem~\ref{sandwich} on $n+1$ distinct gas nodes including zero. At each trial pair, denote the two \emph{outputs} of that map by $P_*,Q_*$ in increasing order of vacuum content. Let $\bar q$ be the mean of their two values of \eqref{decel}. Pick a common model $B$ of cold dust and vacuum with $q_{\rm now}(B)=-\bar q/3$. This is possible continuously, since cold dust and vacuum give every value from $-1$ to $1/2$ by mixing. Replace the outputs by
+\[
+ P=\tfrac14 P_*+\tfrac34 B,\qquad Q=\tfrac14 Q_*+\tfrac34 B .
+\]
+This is still a continuous self-map of the two simplices. At a fixed point, the difference of the outputs is a quarter of the original signed representation, and the common weight \eqref{weight} is computed on $P,Q$ themselves. All increments therefore agree. The two present deceleration parameters sum to zero.
+
+To prove strictness let $f=F_Q-F_P$. It is a combination of $n+1$ gas columns and the vacuum with a strictly positive vacuum coefficient. Its weighted integral vanishes in each bin, so it has at least one interior zero per bin. It vanishes at zero by normalisation. The mixed Wronskian argument permits at most $n+1$ zeros counted with multiplicities on $t<1$. Thus all these zeros are simple and there are no others. Since $f(t)\to+\infty$ as $t\uparrow1$, we have $f'(0)>0$. Equation~\eqref{decel} gives $q_{\rm now}(Q)<0<q_{\rm now}(P)$. Any further positive-redshift distance equality would give one more zero by Rolle's theorem.
+
+Finally, $\rho_{\rm gas}+3p_{\rm gas}$ increases strictly towards the past for nonzero gas. Each shell's energy density increases, and its squared speed $x a^{-2}/(1-x+x a^{-2})$ is nondecreasing. The vacuum contributes the constant $-2\rho_\Lambda$. The acceleration equation therefore preserves past deceleration in $P$.
+\end{proof}
+
+
+\lead{Removing the discrete shells}
+The same conclusion holds for smooth speed distributions. Replace the $n+1$ nodes by unit smooth densities in disjoint ordered subintervals of $(0,s)$. All gas and mixed determinant signs used here persist by integration in the columns, including derivative rows in $t$. Thus the signed interpolation, fixed point and zero count still apply. For $B$ mix vacuum with the first density, whose pure gas deceleration parameter is at least $1/2$. This covers the required interval. The construction does not require particles at rest or concentrated at a single speed.
+\clearpage
+\lead{How close to the boundary?}
+Take the same redshifts and speed grid as in \S\ref{sec:pair}. The modified fixed point has the following numerical values. The small size of the effect is part of the result.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Decelerating today & Accelerating today\\\midrule
+Vacuum fraction & $0.382940038647$ & $0.383008018736$\\
+$q_{\rm now}$ & $+1.08519\,10^{-7}$ & $-1.08519\,10^{-7}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\fig{acceleration.pdf}{The narrow region in which the acceleration signs differ. The horizontal coordinate is a million times redshift. Each curve comes from the shell energy and pressure. The change of sign occurs at $z\simeq8.20\,10^{-8}$, far closer to the observer than the nearest sampled redshift of $0.1$.}
+
+\lead{What a particular sky can still prove}
+A past with $q(z)\geq0$ has $h(z)\geq1+z$ by integrating $\dd\log h/\dd\log(1+z)=1+q(z)$. It therefore satisfies
+\[
+ D(z)\leq\log(1+z).
+\]
+This is the flat coasting comparison used by Seikel and Schwarz \cite[eqs.~(2), (5)]{seikel}. If even one calibrated distance violates this inequality, there was acceleration somewhere in that interval. In the gas and vacuum model it must then persist today by the monotonicity just proved. Our two worlds necessarily lie on the other side of this test at the chosen redshifts. One cannot infer that any given astronomical data set admits two answers.
+
+\lead{Far from the change of sign}
+A second experiment keeps both worlds accelerating. In the proof replace the weights $1/4,3/4$ by $0.3,0.7$ and use pure vacuum for $B$. The mean need no longer vanish. Both deceleration parameters are at most $0.3-0.7=-0.4$, and the proof of equality of distances is unchanged. On the same grid the vacuum fractions are approximately $0.70000000$ and $0.70008197$. The corresponding $q_{\rm now}$ values are $-0.46066803$ and $-0.46066830$.
+
+Both experiments used 68 decimal digits and quadrature orders 56 and 84. The largest absolute residual at the five targets in a separate double precision integration in redshift was below $2.3\,10^{-16}$. The construction mixes \emph{inside} the map. Simply adding the same vacuum to a completed pair generally destroys distance equality.

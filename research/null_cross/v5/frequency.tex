@@ -1,0 +1,96 @@
+\section{The third derivative of a frequency}
+\label{sec:frequency}
+
+Let the dust carry clocks. Along each ray let successive comoving observers
+measure the frequency of the same freely propagating light, in units of its
+frequency at the crossing. Which new datum first breaks the ambiguity of
+Theorem~\ref{thm:ltbinverse}?
+
+Use the dust normalisation \(g_s,\ell_s\) of that theorem, writing
+\(\ell\) for either affine parameter. The relative frequency is
+\(e_s=-g(\partial_t,k_s)=dt/d\ell\), where
+\(k_s\) is the affine tangent and \(e_s(0)=1\). Below, primes on ray data denote affine derivatives.
+Write \(Q_s=-g_s''\), \(L_s=\log(Q_s/q)\), and denote the mean and the
+odd part of any pair by
+\(\overline X=(X_++X_-)/2\) and \(X_{\rm o}=(X_+-X_-)/2\).
+Evaluate the following expressions at the crossing, where \(C=1+v_0^2-w^2\).
+
+\begin{theorem}[First additional frequency derivative]
+\label{thm:freq}
+In the single dust model of \eqref{eq:ltbgeometry}, define from the radii alone
+\[
+ h=-\tfrac13\bigl(\overline{L'}+v_0/r\bigr),\qquad
+ j=-\tfrac14\bigl((L'')_{\rm o}
+       +2(h-v_0/r)w/r+2h(L')_{\rm o}\bigr).
+\]
+The first two frequency derivatives are already fixed by the radius data,
+\[
+ e_s'=-h,\qquad e_s''=3h^2+q/r-C/r^2-sj .
+\]
+One additional scalar, the odd part of the third frequency derivative,
+determines the cosmological constant by
+\begin{equation}\label{eq:freqsolve}
+ \boxed{\displaystyle
+ \Lambda=\frac{3C}{r^2}-\frac{3q}{r}
+         +\frac{(Q')_{\rm o}}{w}
+         +\frac{r}{2w}\left(12hj-(e''')_{\rm o}\right).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(E=(W/R_x)\partial_x\), \(U=R_t\), \(\mathcal H=R_{tx}/R_x\)
+and \(D_s=\partial_t+sE\). Thus \([\partial_t,E]=-\mathcal H E\).
+The derivative along a ray acts on spacetime scalars as \(e_sD_s\).
+The mass equation in \eqref{eq:ltbgeometry} gives
+\(\partial_t\log\rho=-\mathcal H-2U/R\), and the geodesic equation
+gives \(e_s'=-e_s^2\mathcal H\). Since \(Q_s=4\pi\rho R e_s^2\),
+\[
+ L_s'=e_s(\alpha+s\beta),\qquad
+ \alpha=-3\mathcal H-U/R,\qquad \beta=E(\rho R)/(\rho R).
+\]
+Hence \(h=\mathcal H\) and \((L')_{\rm o}=\beta\) at the crossing.
+Commuting derivatives gives
+\(\partial_t\beta=-\mathcal H\beta-E\mathcal H-E(U/R)\).
+Since \(E(U/R)=(\mathcal H-U/R)W/R\), taking the odd part yields
+\[
+ (L'')_{\rm o}=E\alpha+\partial_t\beta-\mathcal H\beta
+             =-4E\mathcal H-2E(U/R)-2\mathcal H\beta .
+\]
+Thus \(j=E\mathcal H\). Differentiating the time equation for \(R\) in
+\(x\), and writing \(C=2m/R+\Lambda R^2/3\) as a field, gives
+\[
+ \partial_t\mathcal H=-4\pi\rho+C/R^2-\mathcal H^2 .
+\]
+At the crossing \(e_s''=2h^2-D_s\mathcal H\), which proves the first
+two derivative assertions. A further differentiation of
+\(e_s''=e_s^3(2\mathcal H^2-D_s\mathcal H)\) gives at that point
+\[
+ e_s'''=-6h^3+7h D_s\mathcal H-D_s^2\mathcal H,\qquad
+ (e''')_{\rm o}=8hj-2E(\partial_t\mathcal H).
+\]
+For the last identity we used the commutator. Direct differentiation gives
+\(E(C/R^2)=8\pi\rho W/R+\Lambda W/R-3CW/R^3\) and
+\((Q')_{\rm o}=4\pi(rE\rho+\rho w)\).
+Substitution gives
+\[
+ (e''')_{\rm o}=12hj+\frac{2(Q')_{\rm o}}r
+       -\frac{6qw}{r^2}+\frac{6Cw}{r^3}-\frac{2w}{r}\Lambda ,
+\]
+which proves \eqref{eq:freqsolve}.
+\end{proof}
+
+\begin{corollary}[Sharpness of the order]
+For fixed admissible records in Theorem~\ref{thm:ltbinverse},
+on each ray the frequency profile is identical through second order across
+all the constructed models. The odd third derivative varies with \(\Lambda\) at the
+nonzero rate \(-2w/r\). In the quadratic example with \(q=1/4\),
+\(e_s'=0\), \(e_s''=-1/2\) and \((e''')_{\rm o}=3/2-\Lambda\).
+\end{corollary}
+
+This conclusion compares derivatives of the two comoving frequency
+profiles at a point. It presumes a single velocity field and a calibrated
+affine scale. It requires neither a variation of the local speed of light
+nor an identification of affine distance with clock time. An error in
+\((e''')_{\rm o}\) alone is amplified in magnitude by \(r/(2w)\).
+The formula becomes ill-conditioned as \(w\) tends to zero, and taking
+four derivatives of the radius introduces a separate observational cost.

@@ -1,0 +1,186 @@
+\section{Two local radius records can leave the vacuum undetermined}
+\label{sec:ltbinverse}
+
+Could the missing mixed derivative be recovered by following each ray a little
+further? Even with a single freely falling dust and a constant vacuum density,
+the answer is negative. We prescribe the radius on both sides of the crossing
+on each ray. Throughout this section \(G=c=1\), and \(\Lambda=8\pi V\).
+
+\begin{theorem}[Local inversion with a free cosmological constant]
+\label{thm:ltbinverse}
+Let \(f_s\), \(s=\pm1\), be real analytic germs of affine radius with
+\(f_s(0)=r>0\) and \(q_s=-f_s''(0)>0\). Define
+\[
+ q=\sqrt{q_+q_-},\qquad d_s=\sqrt{q_s/q},\qquad
+ g_s(\ell)=f_s(\ell/d_s),\qquad g_s'(0)=v_0+s w.
+\]
+Suppose \(w>0\), interchanging the labels if necessary. For every fixed real
+\(\Lambda\) there is a local analytic spherical dust solution with positive
+density, cosmological constant \(\Lambda\), and precisely the two records
+\(f_s\) for future radial null tangents of mutual inner product \(-2\).
+The dust mass function at the crossing is positive if
+\(\Lambda<3(1+v_0^2-w^2)/r^2\). Solutions with different \(\Lambda\)
+are inequivalent as pointed geometries.
+\end{theorem}
+
+\begin{proof}
+First construct \(g_s\) in the dust frame. Both have second derivative
+\(-q\) at zero. We work near a sphere away from the centre and use the
+Lema\^itre--Tolman dust equations \cite[p.~3, equations (2.1)--(2.3)]{ltb},
+with the opposite signature and with \(\Lambda\) retained. In comoving
+coordinates take
+\begin{equation}\label{eq:ltbgeometry}
+ ds^2=-dt^2+\frac{R_x^2}{W^2}\,dx^2+R^2d\Omega^2,\quad
+ R_{tt}=-\frac{m}{R^2}+\frac{\Lambda R}{3},\quad
+ 4\pi\rho=\frac{m'}{R^2R_x}.
+\end{equation}
+The shell coordinate is fixed by \(R(0,x)=r+x\). The unknown functions are
+\(m(x)\) and \(v(x)=R_t(0,x)\). Choose the positive square root in
+\[
+ W^2=1+v^2-\frac{2m}{r+x}-\frac{\Lambda(r+x)^2}{3},\qquad
+ m(0)=\frac r2\left(1+v_0^2-w^2-\frac{\Lambda r^2}{3}\right),\qquad v(0)=v_0 .
+\]
+Thus \(W(0)=w\). Direct differentiation in time preserves
+\(W^2=1+R_t^2-2m/R-\Lambda R^2/3\), even at a turning shell.
+
+\paragraph{The equations along the rays.}
+Write \(t_s(x)\) and \(\ell_s(x)\) for dust time and signed affine parameter,
+both zero at the crossing. Let \(e_s=dt/d\ell_s\) with \(e_s(0)=1\).
+Here primes on shell functions denote \(d/dx\). The null and geodesic
+equations give, with the right sides evaluated on the corresponding ray,
+\[
+ t_s'=sR_x/W,\qquad \ell_s'=sR_x/(W e_s),\qquad
+ e_s'=-s e_s R_{tx}/W .
+\]
+Indeed \(\Gamma^t_{xx}=R_xR_{tx}/W^2\). Differentiating
+\(dR/d\ell_s=e_s(R_t+sW)\) and using the shell derivative of the first
+integral gives
+\[
+ \frac{d^2R}{d\ell_s^2}
+ =e_s^2\left(R_{tt}+\frac{WW'-R_tR_{tx}}{R_x}\right)
+ =-\frac{m'e_s^2}{R R_x}.
+\]
+Consequently it suffices to impose \(m'=Q_s(\ell_s)R R_x/e_s^2\) on both
+rays, where \(Q_s=-g_s''\). The initial radii and slopes already agree.
+
+\paragraph{Resolving the coincidence of the two equations.}
+Let \(\Phi(t,x,v,m)\) solve the time equation in \eqref{eq:ltbgeometry}
+with the initial radius \(r+x\) and velocity \(v\), holding \(x,v,m\)
+independent. This analytic flow gives \(R(t,x)=\Phi(t,x,v(x),m(x))\).
+Put
+\[
+ t_s=x\tau_s,\qquad \ell_s=x b_s,\qquad e_s=1+x a_s,\qquad
+ z=(m,v,\tau_+,\tau_-,b_+,b_-,a_+,a_-).
+\]
+Write \(K=\Phi_x,\ L=\Phi_v,\ J=\Phi_m\), with a subscript \(s\)
+denoting evaluation at \(t=x\tau_s\). For \(A=m'\), \(B=v'\) the
+two equations become
+\begin{equation}\label{eq:ltbtwo}
+ A=D_s(K_s+L_s B+J_s A),\qquad
+ D_s=\frac{Q_s(xb_s)\Phi_s}{(1+x a_s)^2}.
+\end{equation}
+Keep the plus equation and divide the difference by \(x\).
+This division is analytic for all nearby \(z\), since the two right
+sides agree at \(x=0\) identically in \(z,A,B\).
+In fact \(K=1+O(t^2), L=t+O(t^3), J=O(t^2)\). Writing
+\(\Delta u=u_+-u_-\), the limiting equations are
+\[
+ A=qr,\qquad
+ 0=q(v+rB)\Delta\tau-2qr\Delta a+
+ r\bigl(Q_+'(0)b_+-Q_-'(0)b_-\bigr).
+\]
+Since \(\Delta\tau=2/w\) at the initial point, the linear equations
+determine analytic functions \(A(x,z), B(x,z)\) nearby.
+
+\paragraph{Existence rather than a formal series.}
+Set \(P_s=K_s+L_s B+J_s A\) and
+\(N_s=(K_t)_s+(L_t)_sB+(J_t)_s A\). The remaining equations
+\(xz'=\mathcal F(x,z)\) are
+\begin{align*}
+ xm'&=xA,& xv'&=xB,\\
+ x\tau_s'&=sP_s/W-\tau_s,&
+ xb_s'&=sP_s/[(1+xa_s)W]-b_s,\\
+ xa_s'&=-s(1+xa_s)N_s/W-a_s .
+\end{align*}
+Complete the initial vector \(z_0\) by setting
+\[
+ \tau_s(0)=b_s(0)=s/w,\qquad
+ B_0=-\frac{v_0}{3r}-\frac{Q_+'(0)+Q_-'(0)}{6q},\qquad
+ a_s(0)=-sB_0/w .
+\]
+These values satisfy the limiting equations with \(B=B_0\) and
+\(\mathcal F(0,z_0)=0\). At \(x=0\), \(P_s=1\), \(N_s=B\), and
+\(\partial_{(a_+,a_-)}B=(w,-w)\) at the initial point. Thus the Jacobian
+\(\mathcal F_z(0,z_0)\) is block lower triangular with diagonal blocks
+\[
+ 0_{2\times2},\qquad -I_4,\qquad
+ \begin{pmatrix}-2&1\\1&-2\end{pmatrix}.
+\]
+Its eigenvalues belong to \(\{0,-1,-3\}\).
+After translation by \(z_0\), the Briot--Bouquet theorem
+\cite[p.~2, Proposition 2.1]{rong} gives a unique holomorphic germ.
+Conjugation and uniqueness give a real analytic solution on the real axis.
+
+After shrinking the neighbourhood, \(R,R_x,W,e_s,m'\) are positive.
+Each \(\ell_s\) is locally invertible. Equation \eqref{eq:ltbtwo} and the
+two initial conditions now give \(R=g_s(\ell_s)\) identically along
+each ray. Rescale the two initial tangents by \(d_s\), so
+\(\ell_s=d_s\lambda\) and \(R=f_s(\lambda)\). Since \(d_+d_-=1\),
+this is a single radial boost of the observer. Finally
+\(4\pi\rho(0,0)=q/r\), so the spacetime Ricci scalar at the crossing is
+\(2q/r+4\Lambda\). It distinguishes the resulting geometries.
+\end{proof}
+
+\paragraph{A quadratic example.}
+Take \(r=1\), \(v_0=0\), \(w=1/2\) and \(q>0\). Every
+\(0\leq\Lambda<9/4\) admits the same pair
+\[
+ f_s(\lambda)=1+\tfrac{s}{2}\lambda-\tfrac q2\lambda^2
+\]
+with positive mass function. In particular, any two choices agree
+on an actual common interval. Their mixed derivatives differ. Indeed
+\(4\pi\sqrt{F_+F_-}=q/r\) and \(C=1+v_0^2-w^2\), so the preceding identity
+\[
+ 8\pi V=\frac{H_{+-}}r+\frac C{r^2}-4\pi\sqrt{F_+F_-}
+\]
+gives \(\Delta H_{+-}=r\,\Delta\Lambda\) between the models.
+No redshift function, centre, exterior or global history has been prescribed.
+
+\subsection{Smooth records}
+The same local existence assertion holds for smooth data. Here is a direct
+argument to show that analyticity is dispensable. The divisions above
+remain smooth by integration of the first derivative. Put
+\(M=\mathcal F_z(0,z_0)\), \(z=z_0+xy\) and
+\[
+ h(x,y)=\mathcal F(x,z_0+xy)/x-My .
+\]
+Then \(h(0,y)=\mathcal F_x(0,z_0)\) and \(h_y=O(x)\) on bounded sets.
+On a short closed interval about zero consider
+\[
+ (Ty)(x)=\int_0^1 u^{-M}h(ux,y(ux))\,du .
+\]
+The kernel is integrable by Jordan form. At zero we obtain \(y_*=(I-M)^{-1}\mathcal F_x(0,z_0)\). On a sufficiently short
+interval \(T\) maps the closed unit ball about the constant \(y_*\) in
+the uniform norm into itself and is a contraction, since
+\(\int_0^1\|u^{-M}\|\,du\,\sup\|h_y\|<1\).
+
+Iterate from \(y_*\). At derivative order \(k\geq1\) the highest derivative
+enters the integrand only through
+\(u^{-M}u^k h_y(ux,y(ux))y^{(k)}(ux)\).
+Its operator norm after integration has the same contraction bound.
+If lower derivatives converge uniformly, these operators converge in
+norm and the remaining terms converge uniformly. The derivatives of
+order \(k\) therefore converge to the fixed point of the limiting affine
+contraction, by subtracting that fixed point at each iteration.
+Induction gives smoothness. Differentiating the fixed point equation
+and integrating by parts in \(u\) yields
+\(xy'=(M-I)y+h(x,y)\), as required.
+
+For fixed records the interval can be chosen uniformly on a compact
+range of \(\Lambda\). Indeed the entries of \(M\) vary continuously,
+while its characteristic polynomial is fixed. By polynomial interpolation
+at the eigenvalues with their multiplicities, \(u^{-M}\) is a polynomial
+in \(M\) with coefficients bounded by a constant times
+\(1+|\log u|^7\). This supplies a common integrable majorant.
+The remaining local bounds, including invertibility of the ray
+parameters, persist by compactness.

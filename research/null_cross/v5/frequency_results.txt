@@ -1,0 +1,15 @@
+OK affine focusing +1
+OK affine focusing -1
+OK longitudinal expansion from radius
+OK spatial derivative from radius
+OK time derivative of expansion
+OK first frequency derivative +1
+OK second frequency derivative +1
+OK first frequency derivative -1
+OK second frequency derivative -1
+OK compactness from slopes
+OK odd third frequency derivative
+OK cosmological constant reconstruction
+OK sensitivity at fixed radius records
+OK quadratic example second derivative
+OK quadratic example odd third derivative

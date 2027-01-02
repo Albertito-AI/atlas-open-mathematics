@@ -1,0 +1,24 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 7,
+  "version": "7.0",
+  "base_commit": "8f13238bb396d708774670605c4800aff3561431",
+  "prior_revision": "https://doi.org/10.5281/zenodo.25703000",
+  "series": "https://doi.org/10.5281/zenodo.25683498",
+  "title": "How Much of a Universe Can We Hear? Structure growth, matter perturbations and the acoustic ruler",
+  "author": "Albert Tan Sin Hon",
+  "orcid": "0009-0001-8996-7933",
+  "date": "2026-12-28",
+  "statement": "Can opposite signs of present acceleration survive equal structure growth, matter perturbations and independently calculated acoustic rulers?",
+  "assumptions": [
+    "Expanding spatially flat general relativity, common known backgrounds, nonnegative constant vacuum, positive collisionless Maxwell mixtures on a compact positive variance interval with no prescribed cap on population count for the finite theorem.",
+    "Common prescribed ionisation, separate drag roots and sound integrals. Finite initial redshift, specified independent perturbation data and regular readings as in sections 3 and 4.",
+    "Angular rigidity requires a nonzero tail or the stated curvature initialisation. The separate sharp population count uses transverse ratios and a calibrated relative velocity."
+  ],
+  "novelty_status": "Targeted comparison only. Priority unresolved.",
+  "verification": "Analytical proofs, rational comparisons and high-precision diagnostics. Internal adversarial checks completed. External review open.",
+  "resource_limit": {
+    "new_external_spend": 0
+  },
+  "interactive": "Five_Spheres_VII_Lab.html"
+}

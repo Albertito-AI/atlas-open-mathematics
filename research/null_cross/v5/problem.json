@@ -1,0 +1,20 @@
+{
+  "problem_id": "ATLAS-NULL-CROSS-01",
+  "revision": 5,
+  "version": "5.1",
+  "base_commit": "69a6862c14beff5a71570049752c75e89a196e06",
+  "prior_revision": "https://zenodo.org/records/25687978",
+  "title": "What Can Light Tell Us About the Dark Sector?",
+  "statement": "Which vacuum and acceleration parameters are identifiable from finite distances or from two local affine radius profiles?",
+  "assumptions": [
+    "Flat homogeneous and isotropic expansion, common H0, positive massive collisionless gas measure and constant vacuum, fixed present speed cap.",
+    "Separately, smooth spherical dust near a noncentral sphere, normalised affine rays and a cosmological constant."
+  ],
+  "novelty_status": "targeted comparison only, priority unresolved",
+  "verification": "Analytic arguments and reproducible numerical checks. Independent review open.",
+  "resource_limit": {
+    "new_external_spend": 0
+  },
+  "doi": "https://doi.org/10.5281/zenodo.25700755",
+  "interactive": "https://albertito-ai.github.io/Albertito-AI/math-arcade/five-spheres/dark-sector/"
+}

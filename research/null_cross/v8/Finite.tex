@@ -1,0 +1,119 @@
+\bpage{What the light and the matter record}\label{observations}
+Return to the flat model. Write $\chi(z)=\int_0^z\dd v/H(v)$. In the Newtonian convention of \cite[eqs.~(18), (23d)]{mb}, with $\alpha_g=\dot Y/(2k^2)$, the Weyl potential is
+\begin{equation}
+ \mathcal W=\tfrac12(\Phi+\Psi)
+ =\eta-\HH\alpha_g-\frac{9\Sigma}{4a^2k^2} .\label{weyl}
+\end{equation}
+Here $\Phi=\eta-\HH\alpha_g$ and the anisotropic stress is retained. For a source plane $s>0$ in redshift, put $D_s=\chi(s)$. Up to the conventional common factor $-2$, the Born lensing potential transfer is \cite[eqs.~(9)--(12)]{hanson}
+\begin{equation}
+ L_\ell(k,s)=\int_0^s
+ \left(\frac1{\chi(z)}-\frac1{D_s}\right)
+ j_\ell(k\chi(z))\mathcal W(k,z)\frac{\dd z}{H(z)},\quad\ell\ge2 .
+ \label{born}
+\end{equation}
+Here $j_\ell$ is a spherical Bessel function. We work to first order along the undeflected ray. Known nonzero angular factors convert this transfer into convergence or the electric part of shear. No approximation replacing radial Bessel functions by delta functions is made.
+
+\lead{The statistical experiment}
+Take a fixed finite positive spectral measure $\pi$ supported on $0<k_-\le k\le k_+<\infty$, absorbing common power conventions into it. For real response functions $T_i$ at one angular index, define
+\[
+ C_{ij}=\int T_i(k)T_j(k)\,\dd\pi(k).
+\]
+The corresponding real Gaussian signals are the integrals of $T_i$ against the same centred Gaussian random measure with control $\pi$. Their characteristic function is $\exp(-u^\top C u/2)$. This also covers singular covariance matrices. Independent angular components can be repeated and fixed linear combinations taken. One may use both growth and lensing responses in a common block, retaining the cross terms.
+
+A finite vector of these signals has an exactly specified probability law. Equality of its covariance can be enforced by finitely many scalar equalities. It does not entail response equality at each $k$ for a common realisation. A finite angular range on the sky does not supply the required compact Fourier band by itself.
+
+\bpage{The experiment decided in advance}\label{finite}
+\begin{theorem}[Finite agreement]\label{existence}
+Take any interval $I$ and sufficiently small profile ball of \S\ref{model}, and the hydrogen inputs of \S\ref{chem} and the next section. Fix any finite order $m_*$ of early agreement. Choose any finite collection of the following readings.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item $H,\chi$ and their finite derivatives at positive redshifts, transverse and radial acoustic ratios $\chi/r$ and $1/(Hr)$, and values of $X,M$ and their finite derivatives at interior chemical epochs. Today one may include $X,M$ and their first derivatives.
+\item Signed marker and baryon contrasts, velocities, integrated gas density and stress perturbations, radiation multipoles, metric fields and their finite redshift derivatives at regular positive redshifts. Include the marker and baryon contrasts today. Use fixed positive wavenumbers.
+\item The projections \eqref{born} and fixed finite weighted averages of them or of the preceding interior responses. Integration ranges in $k$ and source redshift are compact inside $(0,\infty)$. For differentiated local readings stay on compact regular subintervals. Weights are fixed finite measures. Allow products, regular ratios and the covariances of \S\ref{observations}.
+\end{enumerate}
+Then there are two profiles sharing all the readings, $V,N,M_0,\ldots,M_{m_*},d,r$, and having $q_0=\pm\epsilon$ for some $\epsilon>0$. Gas moments refer to the full energy-momentum tensor. Require denominators uniformly separated from zero locally in the profile over each compact integration support. Adaptive questions concern exact answers, including covariance entries, without conditioning on a noisy sky. The same obstruction holds for a deterministic adaptive experiment of bounded finite length using these readings.
+\end{theorem}
+The values are outputs of the construction. There is no assertion about fitting arbitrary data, nor any positive lower bound on $\epsilon$. The perturbations come from a fixed nonzero curvature column. The small-$k$ argument below supplies growing signals, and the early Weyl potential is nonzero.
+
+\feature{A finite list containing $H_z(0)$ would defeat the assertion at once. The last formula of \S\ref{inversechem} gives a less obvious prohibited reading. The theorem concerns the content of the list as well as its size.}
+
+\bpage{A test for hidden measurements of acceleration}\label{separate}
+For the proof let $\mathcal D$ be the vector space of functionals on $E$ of the form
+\begin{equation}
+ u\longmapsto\int_I [c\sqrt{1-x}+A(x)]u(x)\dd x ,
+ \label{slot}
+\end{equation}
+where $A$ is real analytic on $x>0$ and $A(x)=O(1+\sqrt x)$ at infinity. We require every positive-order derivative of a scalar reading, with one direction $u$ left free and all the others fixed arbitrarily, to belong to $\mathcal D$. All readings must also be real analytic in the profile on the ball.
+
+\begin{lemma}\label{notseen}
+The differential $b$ of $q_0$ does not belong to $\mathcal D$.
+\end{lemma}
+\begin{proof}
+Its kernel is $(3+x)/2$ by \eqref{q}. Test functions supported inside $I$ would force equality of the kernels there, and real analyticity would propagate it to $0<x<1$. A bounded first derivative at one forces $c=0$. Continuing the remaining equality to infinity contradicts linear growth.
+\end{proof}
+
+The companion's adaptive theorem now suffices. To see directly why a fixed list works, take a largest nonzero minor of the measurement differential, using fixed output rows and fixed directions. Its determinant is analytic. Each derivative of the determinant has property \eqref{slot} by the product rule. If it vanished throughout $q_0=0$, all tangential derivatives would vanish at zero. A functional in $\mathcal D$ vanishing on $\ker b$ is zero. Freeing one argument after another would therefore annihilate every derivative there. Analyticity contradicts the choice of the minor. The zero-rank case uses the empty determinant one.
+
+At a coasting point with that rank the selected rows and $b$ are independent. On a finite-dimensional affine slice the inverse function theorem now keeps the selected readings fixed while $q_0$ runs through an interval about zero. By maximal rank every other differential annihilates the tangent of that curve. Thus the entire record agrees, including the finitely many constraints added before the observer starts. The coasting point can be selected in any smaller ball meeting $q_0=0$. What remains to prove is precisely the derivative property for the physical experiment.
+
+\bpage{Differentiating through the beginning}
+To test \eqref{slot} insert an infinitesimal amount of present gas energy at one label $x$, displacing the same vacuum energy. Only the derivative kernel will be continued to $x>1$. Every particle remains physical. In $\Delta J^2$ the kernel is $w-a^4$. It is $O(1+\sqrt x)$ uniformly on $[0,1]$. At every fixed $a<1$ any finite number of local derivatives has the same bound. The functions in \eqref{jets} are analytic on $x>0$ and grow at most like $\sqrt x$. The number $N$ accounts for the exceptional square root in \eqref{slot}.
+
+\lead{A scaled insertion}
+For $a\le a_*<1/2$ extend the early integral equations by a formal shell of weight $\varepsilon/(1+\sqrt x)$. Compute its $T,Q$ at the common metric using the same transport equations and insert the integrated density and stress formulae. This is a device for differentiating the equations. No derivative of a delta distribution is needed. When $x\ge1$,
+\[
+ w\asymp\sqrt x,\quad |\beta|+|\Dop\beta|\le C,\qquad
+ |w\beta^{2j}-\sqrt x|\le C a^2\sqrt x\quad(0\le j\le2).
+\]
+Indeed $w/\sqrt x=(1-a^2+a^2/x)^{1/2}$. Also $|Dw|\le Ca^2\sqrt x$. The estimates in the early contraction are unchanged up to fixed constants, uniformly for small complex $\varepsilon$ and small complex profile changes in $E$. A change in the coefficient $f_*$ is included in the small perturbation of the left side. The positive real part in the damping estimate is retained.
+
+Taking a derivative at zero costs a uniformly bounded amount by the Cauchy estimate. Undoing the scaling gives $O(1+\sqrt x)$ for the inserted early state at $a_*$. This argument is local holomorphic continuation at every real $x>0$, since the square roots stay away from zero on the early interval locally in that label. The same constants work for all directions in a sufficiently small complex profile ball. The iterated integrals are locally bounded and holomorphic on complex lines, hence analytic in the Banach norm by the power series criterion. In particular every fixed further profile derivative satisfies the same growth estimate.
+
+\bpage{Why an inserted shell represents a derivative}
+There is a point of functional analysis in the argument. A sequence of atomic measures cannot approximate a diffuse measure in total variation. Our assertion is instead that the differentiated equations are linear in the inserted measure. At a fixed trial metric the direct variation of each integral is the integral of its kernel against $u(x)\dd x$. The terms from the change in $J$ have the same property. For a damped exponential its derivative introduces at most a constant times the integrated damping, say $v$, multiplied by $\exp(-cv)$. Absorb that factor into a slightly slower exponential. The estimates for the retarded integrals then justify changing the order of integrations. Applying the bounded inverse of the linear contraction to the resulting forcing commutes with this average. This proves the asserted representation on the physical interval. Differentiation in the other directions commutes by the uniform analytic estimates. The new shell's own angular response in a direct source term is evaluated at zero inserted mass.
+
+\lead{The chemical equations and the ruler}
+In \eqref{chemistry} all coefficient changes in a single insertion enter through the $O(1+\sqrt x)$ change in $\mathsf H$. On the finite interval the state remains in a compact subset of the analytic domain. The linear variational equation has bounded evolution by the exponential series, proving the same estimate for $X,M$ and their first derivatives. Analytic dependence on the profile follows by successive approximation on finitely many short intervals. These arguments hold in a small complex neighbourhood of each real base. Fixed higher redshift derivatives work away from the present and the switch.
+
+For a moving root of a depth equation $D_d(d)=1$, the first variation obeys
+\[
+ \delta d=-\delta D_d(d)/D_d'(d),\quad
+ \delta r=-\frac{c_s(d)}{H(d)}\delta d
+ -\int_d^\infty\frac{c_s}{H}\delta\log H\,\dd z ,
+\]
+where $\delta D_d$ fixes the upper limit and $c_s=[3(1+L_b/t)]^{-1/2}$. Since $J^2\ge R$ and $H\ge\sqrt R\,t^2$, the infinite tail costs only $O(1+\sqrt x)$. Further derivatives at the moving boundary concern regular positive redshifts. All order estimates follow also by differentiating in a common small neighbourhood of the complex profile, keeping the implicit root near its real interior value.
+
+\bpage{Why one must change equations near the observer}\label{endpoint}
+On $[a_*,1]$ evolve the energy and momentum constraints. With $k$ bounded above and bounded away from zero these, together with the matter equations, form a bounded linear equation on the same angular functions at every regular time. The vanishing temporal residual makes the spatial residual have zero trace and zero divergence by conservation, hence zero in the scalar sector. This validates the change of equations. The momentum insertion uses
+\[
+ a^4\mathcal J_g=ik\int\sqrt{x}\av{\xi(4T+Q)}\dd\mu,\qquad
+ \mathcal J_g=(\rho_g+p_g)\theta_g
+\]
+in critical units. Integration by parts gives the factor four. This constraint avoids evolving the direct shear insertion through the observer.
+
+For the continued label $x\ge1$ the phase along the late transport is controlled by
+\[
+ \int_{a_*}^1\beta\,\dd a\le\pi/2,\qquad
+ \int_{a_*}^a|\Dop\beta|\,\dd v
+ \le \frac{\sqrt{x}}{a_* w(a,x)} .
+\]
+The first follows from $\beta\le(1-a^2)^{-1/2}$. For the second use $\Dop\beta=\beta(1-\beta^2)$ and differentiate $1/w$ in $a$. Along the base solution the direct shell has $|T|\le C$ and $|Q|\le C\sqrt x/w$, including the bounded early data. These bounds persist for fixed additional weight derivatives by analytic dependence of the base histories and bounded complex phase length.
+
+The density and momentum insertions thus cost at most $C(1+\sqrt x+x/w)$ pointwise. Since $\int_{a_*}^1 x/w\,\dd a\le\pi\sqrt x/2$, variation of constants gives a uniform $O(1+\sqrt x)$ state change through today. On compact interior epochs every finite local derivative obeys the same bound by direct differentiation. The pressure or shear evaluated at the observer need not obey it. At a fixed interior epoch $w\asymp\sqrt x$ for large $x$, which explains the difference.
+
+\bpage{A zero supplied by the lensing kernel}
+At the observer it would be wrong to bound every insertion by its absolute maximum and then integrate. In \eqref{weyl} a direct shear term is bounded only by
+\[
+ C\left(\frac{x}{w}+\frac{x^2}{w^3}+\frac{x^{3/2}}{w^2}\right).
+\]
+The second term alone has a time integral of order $x$ for $x$ large. Such growth could imitate precisely the functional we wish to separate.
+
+But $j_\ell(k\chi)=O(\chi^\ell)$, so the geometric factor in \eqref{born} is $O(z)$ for every $\ell\ge2$. Since $zx\le Cw^2$ on a bounded redshift interval for $x\ge1$,
+\[
+ z\frac{x^2}{w^3}\le C\frac{x}{w},\qquad
+ z\frac{x^{3/2}}{w^2}\le C\sqrt x .
+\]
+The integral is now $O(1+\sqrt x)$. The other terms use the integrated bounds of \S\ref{endpoint}. If instead the geometry is varied, $\delta\chi(z)=O(z(1+\sqrt x))$. The function $j_\ell(k\chi)/\chi$ extends analytically through zero and vanishes there. The varying geometric factor retains its zero. A single distinguished variation never strikes both the stress and the geometry at once.
+
+The estimates are uniform on the compact bands of the theorem. They hold with the other directions in a small complex ball, since $\chi(z)/z$ is uniformly separated from zero there and the angular propagators have bounded phase length. Thus products, integration and the other profile derivatives preserve \eqref{slot}. In particular an entire covariance matrix for a finite tomographic experiment may be included. This finishes the proof of Theorem~\ref{existence}, subject for the adaptive extension to the companion's theorem. \hfill$\square$
+
+\feature{\textbf{What makes the argument work.} In the auxiliary variable the acceleration functional grows linearly. The selected records, after all propagation and projection, grow at most as a square root apart from the explicitly separated rest-number term. It is the zero at the observer that permits the actual integrated shear experiment to join the list.}

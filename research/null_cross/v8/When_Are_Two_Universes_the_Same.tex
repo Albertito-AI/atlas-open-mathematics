@@ -1,0 +1,301 @@
+\input{style}
+\hypersetup{pdftitle={When Are Two Universes the Same?},pdfsubject={Identity, experiments and adaptive inference},pdfauthor={Albert Tan Sin Hon}}
+\fancyhead[R]{\color{slate}\footnotesize\itshape When Are Two Universes the Same?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Albert Tan Sin Hon\enspace /\enspace Observational identity I\enspace /\enspace 1.0}
+\newcommand{\git}{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v8}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\Lin}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+\noindent{\color{sea}\atlas\hfill\smallcap{Observational identity I\quad / \quad 1.0}}\par
+\vspace{7mm}
+\noindent{\fontsize{23}{28}\selectfont\bfseries When Are Two Universes the Same?}\par
+\medskip\noindent{\large Identity, experiments and adaptive inference}\par
+\bigskip\noindent\textbf{Albert Tan Sin Hon}\hfill 28 December 2026\\
+\href{https://orcid.org/0009-0001-8996-7933}{\color{slate}\small ORCID 0009-0001-8996-7933}\hfill{\small Mathematical working paper}
+\par\bigskip
+\noindent\includegraphics[width=\linewidth]{identity.pdf}
+\par\smallskip{\footnotesize\color{slate}A reading fixes a level set. Another intersects it. Error bars thicken the sets. The dotted line separates opposite signs of a quantity of interest. This two-dimensional sketch illustrates the definitions, not the hypotheses of the infinite-dimensional theorem.}
+\lead{Abstract}
+An observer may be unable to distinguish two objects and yet know with certainty whether a given quantity is positive. A useful obstruction must therefore concern the quantity itself. I give a sufficient condition on the derivatives of analytic measurements on an open ball of a real Banach space. If a specified linear functional is absent from a common linear space containing every partially evaluated derivative, no deterministic procedure that terminates everywhere can decide its sign, even when successive questions depend arbitrarily on earlier exact answers. The proof retains an analytic set of candidates crossing the decision boundary. I examine randomisation, separation at a fixed margin and the difference between a common signal and a common probability law. A sequence model gives a sharp worst-case error with bounded measurement noise. In the accompanying cosmological application the functional is present acceleration and the admissible questions include projected lensing powers.
+\vfill
+\noindent{\small\color{sea}\href{\git}{Research archive}\quad / \quad
+\href{https://github.com/Albertito-AI/atlas-open-mathematics/blob/research/null-cross-energy/research/null_cross/v8/Five_Spheres_VIII.pdf}{Application to Five Spheres VIII}}\hfill{\small\color{slate}CC BY 4.0}
+
+\bpage{An observer who may change the question}
+I propose to give the observer an advantage. She may decide what to measure after seeing the results of the first experiment. She may do so again and again. Her apparatus returns a real number with infinitely many places. Her rule for choosing the next instrument need have no continuity whatever.
+
+She has one obligation. When brought an object from the class under discussion she must eventually give an answer.
+
+What could stand in her way? It is tempting to answer that an object with infinitely many degrees of freedom cannot be identified by a finite series of readings. But she does not wish to identify the object. She wishes to learn on which side of a given surface it lies. One measurement suffices if we let her read the defining function of that surface. And a real number has room for a great deal of information.
+
+\lead{A preliminary example}
+Write $x=(x_1,x_2,\ldots)$ in the unit ball of $\ell^2$. Let
+\[
+ q(x)=\sqrt{3}\sum_{j\ge1}2^{-j}x_j .
+\]
+The permitted question is the value of a coordinate of the observer's choosing. Every two distinct sequences differ at some coordinate. Yet if all answers so far have been zero, she may choose any unused coordinate and assign to it either sign without disturbing her record. Even if her only aim is to classify the two nonzero signs, any finite stopping rule at the origin can be defeated.
+
+We shall see why the same phenomenon can occur for nonlinear experiments, including measurements that depend on every coordinate at once. The zero record need no longer be the right one. We will construct a record as the questions arrive.
+
+\feature{Two statements are at stake. For every fixed pair, an experiment may separate it. For every finite experiment, there may be a pair it fails to separate. The second statement becomes much stronger when the experiment is a conversation with the object.}
+
+\lead{Why this question arose}
+A demand that two model universes reproduce identical growth invites a preliminary mathematical enquiry. What equality is being imposed, and which other equalities follow from it? The argument below is independent of the gravitational equations.
+
+\bpage{Four relations which ought to be distinguished}
+Let $\mathcal X$ be a state space. Each instrument $o$ has an outcome map $F_o$ with a specified codomain. If $A$ is a family of instruments, write
+\[
+ x\sim_A y\quad\Longleftrightarrow\quad
+ F_o(x)=F_o(y)\quad\text{for every }o\in A.
+\]
+The identity of states is the diagonal. The identity of records is the kernel equivalence of the product map $F_A$. Equality of probability laws uses probability measures as outcomes. Agreement within an error bound usually fails to be an equivalence relation.
+
+\begin{proposition}[The meaning of sufficient information]\label{factor}
+A quantity $Q$ can be read from the exact record if and only if $\sim_A$ is contained in the kernel equivalence of $Q$. Equivalently $Q=g\circ F_A$ for some function $g$ on the realised records.
+\end{proposition}
+\begin{proof}
+Necessity is immediate. For sufficiency assign to a realised record the common value of $Q$ on its preimage. No continuity, measurability or numerical stability follows from this construction.
+\end{proof}
+If one enlarges $A$, the equivalence classes can only get smaller. But equality of a statistic is not always comparable with equality of a realisation. Let $Z$ be a standard normal variable. The signals $Z$ and $-Z$ have the same law and disagree almost surely under this coupling. Further, the two vectors $(Z,Z)$ and $(Z,-Z)$ agree on each marginal law but disagree on the law of the pair. The product of marginal comparisons is weaker than a comparison of the joint law.
+
+\lead{What an error bar means}
+For real outputs with absolute errors bounded by $\epsilon_o$, two states admit at least one common record exactly when
+\[
+ |F_o(x)-F_o(y)|\le 2\epsilon_o\quad(o\in A).
+\]
+This uses independently selectable errors in the stated intervals. Proximity need not be transitive. On the line, $0,2\epsilon,4\epsilon$ supply a counterexample for one reading. Taking the transitive closure can be catastrophic. Every two real numbers then become equivalent by a sufficiently long chain. The relevant object for a given observation is its entire set of possible states.
+
+\bpage{The measurements excluded by a derivative}\label{assumptions}
+Let $E$ be a real Banach space, $U$ an open ball meeting the hyperplane $q=0$ of a continuous affine functional $q$, and $b=\dif q\ne0$. Let $\Lin$ be a linear subspace of the continuous dual $E^*$ with $b\notin\Lin$. The space $\Lin$ need not be closed. Every available scalar question $F$ is real analytic on $U$ and satisfies
+\begin{equation}
+ v\longmapsto D^mF(x)[v,v_2,\ldots,v_m]\quad\in\Lin
+ \qquad (x\in U,\ m\ge1) .\label{free}
+\end{equation}
+The fixed directions are arbitrary. One may assemble new questions from finite analytic combinations of old ones wherever defined on the domain, by the chain rule. The condition asks for a common space even when there are uncountably many possible questions.
+
+\lead{A warning about derivatives}
+Merely checking $DF$ at one point fails. The map $q^3$ decides the sign and has zero first derivative everywhere on the boundary. Even requiring $DF(x)\in\Lin$ everywhere can leave a gap in an argument that passes to limits, since a nonclosed $\Lin$ need not contain a derivative obtained by taking a difference quotient of its elements. We impose \eqref{free} explicitly.
+
+\begin{lemma}[Constancy]\label{flat}
+If $F$ is constant on a relatively open patch of the hyperplane inside $U$, it is constant on $U$.
+\end{lemma}
+\begin{proof}
+At a point of the patch every positive derivative vanishes on tuples tangent to the hyperplane. With all arguments except the first fixed tangent, the remaining functional annihilates $\ker b$. It is a multiple of $b$ and belongs to $\Lin$, so is zero. Release the next direction, keeping all later ones tangent. Repetition leaves each derivative zero on arbitrary tuples. The power series and continuation on segments conclude the proof.
+\end{proof}
+
+This argument does not require a common vector invisible to every question. Coordinate functionals on $\ell^2$ already have zero common kernel. Their algebraic span excludes the functional of the opening example. Its norm closure contains it.
+
+\bpage{What happens after the first answer}\label{chart}
+On fixing some readings, we must not assume that subsequent questions retain their derivative property in arbitrary coordinates. The following choice of coordinates is useful precisely because it keeps the target affine.
+
+\begin{lemma}[Restriction to a regular fibre]\label{restriction}
+Suppose $R=(R_1,\ldots,R_r)$ consists of admissible readings with independent differentials at $x_0$, $q(x_0)=0$. Let $K=\ker DR(x_0)$. There is an analytic chart $\varphi$ of the local level set $R=R(x_0)$ on a ball in $K$ about zero such that $q\circ\varphi=b|_K$. Every other admissible reading pulled back to the chart satisfies \eqref{free} for $\Lin|_K$, and $b|_K\notin\Lin|_K$.
+\end{lemma}
+\begin{proof}
+Independence persists after restriction to $\ker b$. Indeed a combination annihilating that kernel would be a multiple of $b$ lying in $\Lin$. Choose $e_1,\ldots,e_r$ in $\ker b$ such that $DR(x_0)e_j$ are the coordinate vectors. Put $E_0 c=\sum e_jc_j$. Write
+\[
+ \varphi(v)=x_0+v+E_0c(v),\qquad R(\varphi(v))=R(x_0).
+\]
+The analytic implicit function theorem applies since $DR(x_0)E_0=I$. We have $c(0)=0$ and $Dc(0)=0$. Moreover $K^\perp$ in the dual is precisely the span of the rows of $DR(x_0)$, so restriction cannot put $b$ in $\Lin|_K$.
+
+Differentiate the constraint. Then
+\[
+ Dc(v)=-[DR(\varphi(v))E_0]^{-1}DR(\varphi(v))|_K .
+\]
+For order $m\ge2$, move the term $DR(\varphi)E_0D^mc$ to the left. On the right each term is a derivative of $R$ applied to lower derivatives of the chart. The one free argument either enters directly as a vector of $K$, giving a restriction of \eqref{free}, or enters a lower derivative of $c$, already covered by induction. Multiplication by a fixed inverse matrix preserves the property. The chain rule for any further $F\circ\varphi$ is identical. Only finite sums were used.
+\end{proof}
+
+One may replace $K$ by any closed complement to the correction directions. The annihilator of such a complement need not lie in $\Lin$. In that case project the complement isomorphically onto $K$ along the corrections and use the transported space of functionals.
+
+\bpage{The adaptive obstruction}\label{adapt}
+A deterministic protocol either stops at a finite history or chooses the next admissible scalar question as a function of that history. No continuity is required of this choice. Each answer is exact. The empty history is allowed.
+
+\begin{theorem}[Adaptive sign obstruction]\label{ad}
+Under \eqref{free}, any such protocol terminating at every input with $q=0$ has a finite terminal record shared by a local analytic curve on which $q$ ranges through an interval about zero. In particular it cannot correctly classify all strictly positive and strictly negative inputs. The same holds in every smaller open ball meeting the boundary.
+\end{theorem}
+\begin{proof}
+Begin on a small ball centred on the boundary. After a finite history keep a relatively open part of an exact regular fibre of the selected independent readings. It crosses $q=0$. Every previous answer is constant there, including any dependent answers. For the first history take the entire small ball.
+
+The history fixes the next question. Pull it back by Lemma~\ref{restriction}. If it is constant on a neighbourhood, record its value and shrink there. Otherwise there is a point of the boundary in the chart at which its tangential derivative is nonzero. For if this derivative vanished throughout a small boundary ball, integration along segments and Lemma~\ref{flat} would give constancy on a neighbourhood. At the selected point append the question to the independent rows. Its derivative is nonzero on a vector annihilated by the old rows and $b$, so independence and a crossing persist. Record the value there and take another regular chart.
+
+To justify termination when the length has no common bound, carry a closed ball in the ambient space at each step, centred on the new boundary point. Choose each centre in the interior of the preceding ball on the retained fibre. Make the new ball lie in that interior and in a neighbourhood where the fibre description holds, with radius at most $2^{-j}$ at step $j$. The centre at every later step satisfies all the preceding readings. If the procedure never stops, completeness gives a limiting boundary point inside every preceding chart neighbourhood. Each fixed question on the constructed branch has the specified value there by continuity. Induction on the length of the record forces exactly that infinite branch, contrary to termination at this point.
+
+At stopping, take a line in the final chart with $b|_K$ equal to its line parameter. Its image is the required curve.
+\end{proof}
+
+\bpage{What the theorem would lose without its hypotheses}
+\lead{A promise to stop}
+If termination is required only off the boundary, the conclusion can fail. For the opening sequence read coordinates in order. The omitted contribution is at most $2^{-n}$ after $n$ readings by Cauchy--Schwarz. Stop as soon as the partial sum has magnitude greater than this number. Every nonzero target eventually produces its correct sign. A zero target never does.
+
+\lead{A smooth instrument that defeats the theorem}
+We can keep \eqref{free} at every order and still decide the sign in one step if we relax analyticity. On the open unit ball write $p_n=\sqrt3\sum_{j=1}^n2^{-j}x_j$. Choose a smooth function $\rho$ positive on $(1,7)$ and zero elsewhere, for instance $\exp(-1/[(s-1)(7-s)])$ inside. Let $\psi(s)=\rho(s)-\rho(-s)$ and put
+\[
+ F(x)=\sum_{n\ge1}2^{-n^2}\psi(2^np_n).
+\]
+The derivative series of every order $m$ converges uniformly by $C_m2^{-n^2+nm}$. At $q=0$, $2^n|p_n|<1$ for every $n$, so every derivative vanishes. Off that boundary $2^n|p_n|$ tends to infinity, so only finitely many summands have nonzero derivatives at a given point. Thus \eqref{free} holds for the algebraic span of the coordinate functionals everywhere.
+
+Every nonzero summand has the sign of $q$ by the tail bound. For $q\ne0$ take the least $n$ with $2^n|q|\ge3$. Then $2<2^n|p_n|<7$. At least this term contributes. The single smooth instrument $F$ returns the correct sign everywhere.
+
+\lead{The importance of the chosen target}
+If $\Lin$ contains $b$, the theorem is silent. It could contain $b$ for the trivial reason that a measurement is $q$ itself. If one omits the higher derivatives and tests only at the origin, $q^3$ is another decisive instrument. Conversely, failure of \eqref{free} does not prove that any instrument succeeds.
+
+\lead{A comparison with a topological obstruction}
+Ullrich's adaptive Borsuk--Ulam result \cite{ullrich} produces an antipodal pair with equal answers for $n$ continuous questions under the dimension condition $2^n\le m$. Both members of such a pair can belong to the equator $q=0$. In the present theorem the target is specified in advance, and the record contains a curve through the boundary. This gain requires a different restriction on the measurements. In finite dimensions a proper linear subspace of the dual has a common invisible direction for $b$ whenever $b$ is outside it. The interesting case here is that an infinite family separates all points.
+
+\bpage{An exact model with noise}\label{radius}
+Take the closed unit ball of $\ell^2$ and $b_j=\sqrt3\,2^{-j}$. For $q(x)=\sum b_jx_j$ the observer may ask at most $n$ coordinate questions. Each answer has an adversarial error at most $\epsilon\ge0$, including on repeated readings. The loss is absolute error. The observer can adapt.
+
+\begin{theorem}[Sharp radius]\label{exact}
+The least worst-case error is
+\[
+ R_n(\epsilon)=\sum_{j\le n}b_j\min(\epsilon,\lambda b_j)+\lambda\,4^{-n},
+\quad
+ \sum_{j\le n}\min(\epsilon,\lambda b_j)^2+\lambda^2 4^{-n}=1 .
+\]
+The positive solution $\lambda$ is unique. In particular $R_n(0)=2^{-n}$.
+\end{theorem}
+\begin{proof}
+Follow the all-zero branch and let $S$ be the set of queried coordinates. Every $x$ of norm at most one with $|x_j|\le\epsilon$ for $j\in S$ can be paired with $-x$ on that branch. Thus the worst loss is at least the support of this symmetric set in direction $b$. Conversely for a fixed $S$, take the midpoint of the extreme feasible target values, attained by weak compactness. Half the difference of two feasible vectors belongs to the same symmetric set, so this bound is attained.
+
+For fixed $S$ maximise $q(x)-\|x\|_2^2/(2\lambda)$ under the coordinate caps alone. Completing squares gives $x_j=\min(\epsilon,\lambda b_j)$ on $S$ and $\lambda b_j$ elsewhere. Choose $\lambda$ to attain norm one. The unobserved tail is nonempty, so the norm is continuous, strictly increasing from zero to infinity. This vector maximises $q$ on the constrained ball by comparison of penalised values.
+
+It remains to choose $S$. Adding a cap cannot increase the maximum. Moving a cap from a smaller coefficient to an uncapped larger one cannot increase it either. Given any nonnegative feasible vector after the move, retain it if the newly free coordinate is below the cap and otherwise exchange the two coordinates. This gives a vector feasible before the move with at least as large a target. Hence the first $n$ coordinates are optimal. Their squared tail is $4^{-n}$.
+\end{proof}
+The same zero branch gives opposite signs of magnitude $R_n$. If a promised lower bound on $|q|$ is strictly larger than $R_n$, the midpoint rule decides the sign. The strict inequality is essential.
+
+\bpage{An observer with a fixed tolerance}
+\fig{radius.pdf}{Exact worst-case absolute loss from Theorem~\ref{exact}. The curves for nonzero bounded errors level off. Repeating a question does not compel an adversary to change the error.}
+After ten exact answers the radius is $0.0009765625$. If each answer may be wrong by $0.001$, it is about $0.002707$. In the plotted range $3(1-n\epsilon^2)>\epsilon^2$, all $n$ caps bind, giving $R_n=\sqrt3\,\epsilon(1-2^{-n})+2^{-n}\sqrt{1-n\epsilon^2}$. The very same apparatus can exclude large sign reversals yet leave the boundary undecided.
+
+\begin{proposition}[Finite separation at a fixed margin]\label{compact}
+On a compact space let $q$ and all scalar readings be continuous. Suppose equality of the complete record forces equality of $q$. For every $\delta>0$ there is a finite subfamily and a common tolerance $\eta>0$ such that agreement within $\eta$ on those readings forces $|q(x)-q(y)|<\delta$.
+\end{proposition}
+\begin{proof}
+The pairs with difference at least $\delta$ form a compact subset of the square. At each such pair some instrument separates the two by a positive amount. Half that difference persists on a neighbourhood. Take a finite subcover and the smallest of the resulting positive bounds. The empty case is vacuous.
+\end{proof}
+
+The converse implication, as $\delta$ runs to zero, is immediate. This compactness statement is qualitative. It gives no practical number of measurements. The closed unit ball in the sequence example is compact for the weak topology and all its coordinate readings and $q$ are weakly continuous. There we know the exact quantitative answer. The cosmological profile ball is open. Applying this proposition to it without a compact restriction would be an error.
+
+\bpage{Does a coin help?}\label{coins}
+There is a trap in reasoning from deterministic impossibility to a randomised lower bound. The difficult pair may depend on the random seed. If two distinct real analytic histories differ on an interval, a single random evaluation with a density there separates that particular pair almost surely. This does not identify the sign against all possible alternatives.
+
+For a countably supported seed there is a short proof. Select finitely many seeds of total mass greater than $1-\epsilon$. Run their deterministic protocols one after another on the same input. If each stops at every boundary point, the combined protocol does too. Theorem~\ref{ad} supplies a pair with opposite signs and identical transcripts for all the selected seeds. The sum of their two error probabilities is at least $1-\epsilon$. Thus the supremum of the error probability off the boundary is at least $1/2$.
+
+Here is a more general statement. Its proof uses an auxiliary distribution of inputs within the boundary. This distribution is a proof device. It has nothing to do with the primordial Gaussian law in the physical application.
+
+\begin{theorem}[Randomised questions]\label{rand}
+Assume \eqref{free} on a separable real Banach space. Use a standard Borel random seed independent of the input. At each step require the evaluation of the chosen question to be jointly Borel in the seed, previous real answers and input, and analytic as specified in the input with the other arguments fixed. Stopping and decisions are Borel functions of seed and previous answers. If the protocol stops almost surely at each boundary input, the supremum of the error probability on $q\ne0$ is at least $1/2$. Failure to answer counts as error.
+\end{theorem}
+
+\lead{Choice of nearby distributions}
+Choose a boundary point $x_*$ and $e$ with $b(e)=1$. Take a sequence $v_j$ in $\ker b$ with dense linear span there and $\sum\|v_j\|$ so small that
+\[
+ x(t,u)=x_*+te+\sum_{j\ge1}u_jv_j\in U,\qquad |t|<t_*,\quad |u_j|\le1 .
+\]
+Use independent uniform coordinates $u_j$ on $[-1,1]$. Then $q(x(t,u))=t$. We prove that the laws of the first $n$ answers, including the seed, converge in total variation to their law at zero as $t\to0$, for every finite $n$. Pad stopped paths with zero questions.
+
+\bpage{Why exceptional transcripts have zero weight}\label{pivots}
+Work first at a fixed seed. After some questions we keep the answers $y$ and, for the proof only, a finite list of coordinate indices used to solve the independent equations and local chart labels. Write $p$ for these indices and $u'$ for all remaining coordinates. The labels take countably many values. On a chart the input is obtained from $x(t,u)$ by solving the selected equations for $u_p$ at their recorded values. In this calculation \emph{all} earlier answers are held fixed when choosing the equations. They are ordinary analytic functions of the input, even if the protocol itself is discontinuous. The matrix of derivatives in the selected coordinates is invertible.
+
+At $t=0$ maintain the following property. Conditional on $y$ and the labels, the unused coordinates have a density with respect to their product uniform law. This is true initially. The derivatives of the constrained input with respect to those coordinates span densely the tangent directions of the exact fibre within $\ker b$. Indeed they project the $v_j$ along the solved pivot vectors. The projection annihilates the removed directions and maps $\ker b$ onto the intersection with the kernels of the selected rows. At the same time the coordinate $t$ supplies the missing direction transverse to $q=0$.
+
+Fix the history. At points where the next fixed question is locally constant on the current exact fibre there is no new equation to solve. At any other point its restriction to the boundary fibre has a nonzero jet of positive order by Lemmas~\ref{flat} and \ref{restriction}. Some mixed derivative in finitely many remaining coordinates is nonzero. To see this, take the first nonzero intrinsic derivative. Lower derivatives vanish, so the chain rule leaves just that multilinear form on the dense tangent directions.
+
+Consequently almost every such point has a nonzero \emph{first} derivative in an unused coordinate. Indeed fix the finite list witnessing a nonzero jet and condition on all other unused coordinates under product measure. On this finite slice the function is analytic on open chart domains. At points of nonzero jet it is locally nonconstant. Its critical set there has Lebesgue measure zero, by applying the analytic zero-set theorem \cite{zero} to a nontrivial first partial on each of countably many balls. Fubini, a countable union over lists and absolute continuity prove the assertion. Endpoints of the uniform coordinates have zero probability.
+
+\bpage{Changing one coordinate at a time}\label{tv}
+We give the details of the induction because weak convergence under a continuous choice of questions would be insufficient. Use total variation in the convention $\sup_A|P(A)-Q(A)|$. Keep both the reference variables at $t=0$ and the chart representation of paths at $t\ne0$. After each finite step their augmented laws in $(y,\text{labels},u')$ differ by $o(1)$ in total variation, allowing an exceptional failed-chart state with probability $o(1)$. This holds initially, with no answers yet recorded.
+
+Use the reference law of the current variables as input to the next step at parameter $t$. Replacing the true current law this way costs at most its total variation error, since applying the same measurable map contracts that distance. For each fixed current record and unused coordinates in the reference set, the implicit chart continues to small $t$. Previously redundant readings remain locally constant on the retained fibre. Thus a failed continuation has probability tending to zero by dominated convergence. For a locally constant next reading append its fixed answer. At fixed old history and labels these answers take at most countably many values. Different values occupy disjoint nonempty open patches in the unused product cube, which is second countable. Continuity in that cube follows from summability and the local implicit solution. Conditioning on this branch and its answer therefore only restricts and renormalises the density.
+
+Otherwise choose an unused pivot $j$ from \S\ref{pivots}. Write $s=u_j$ and $w$ for the remaining unused coordinates. Conditional on the old history and $w$, exchange $s$ for the new answer $F_t(s)$. On a sufficiently small closed interval about the reference $s$, the map at zero is strictly monotone with derivative bounded away from zero. For fixed history and $w$, the maps $F_t$ converge in $C^1$ there, by the implicit function theorem with the previous questions fixed. The new pivot matrix is invertible by elimination.
+
+For any integrable density on that interval the pushforward densities converge in $L^1$. First take a continuous density. The inverse maps and their derivatives converge in the interior of the limiting image, the endpoints are null and the densities are uniformly bounded on a common compact interval. Then approximate in $L^1$ and use contraction. A piece selected by a measurable restriction is included by multiplying the input density by its indicator. In particular at zero the new joint law has a density relative to old history law times Lebesgue measure in the answer times the remaining product law. This restores conditional absolute continuity. Integrating the convergence in the other variables and summing over pieces proves the induction.
+
+\bpage{The measurable choices in the argument}
+For precision, the chart labels used above can be chosen as follows. Store the pivot indices, rational isolating boxes for the solved coordinates and rational subintervals of $(-1,1)$ for each new pivot exchange. All choices are made from the current \emph{reference} variables at zero, also when the transition is evaluated at $t\ne0$. Retain earlier labels. They are never furnished to the observer.
+
+On any regular solution choose a rational matrix $A$ approximating the inverse pivot Jacobian. On a small closed rational box the iteration
+\[
+ s\longmapsto s-A(R(x)-y_R)
+\]
+maps the box strictly inside itself with Lipschitz constant strictly below one. Here $s$ is the vector of solved coordinates and $y_R$ denotes the selected answers. Require strict bounds with rational slack. Use the first successful choice in an enumeration, requiring the actual reference solution in the interior. These tests are Borel by countable dense evaluation of the continuous functions and their coordinate derivatives, obtained by differences. Iteration gives a Borel solution and strict margins give persistence for small $t$. For a pivot exchange use a closed rational interval in the new coordinate where the previous boxes work, the new derivative has one strict sign and the enlarged pivot box works with the new varying answer. Uniform tests over these intervals are again countable. One can shrink the old boxes on the reference path before this step. Require consistency with the old solutions. Use disjoint pieces by the first successful choice, restricting the density on each piece as in \S\ref{tv}.
+
+Local constancy can be tested by the vanishing of all positive coordinate derivatives of the constrained question at zero in the unused directions. The density of the tangent directions and Lemma~\ref{flat} give the equivalence. Equivalently one may use a countable dense set in a local analytic chart. On an exchange interval solve the previous equations with previous readings fixed and compute only the next question. Check any earlier redundant answers at the actual point of continuation. A disagreement is sent to the failed state. At almost every reference point all those checks succeed eventually. Dropping their indicators in an $L^1$ comparison costs $o(1)$.
+
+Keep a common transition rule on the entire augmented space. Missing charts, inconsistent inversions or invalid continuations enter the same absorbing failure state. On success the enlarged inverse must recover the original pivots and the exchanged coordinate. Previous labels describe inverse branches and are not selected afresh. On true paths the answers agree with the actual protocol up to failure. On reference paths the additional checks succeed eventually by interior margins and uniqueness. The error after forgetting failed paths costs at most their probability. Each piece in the density comparison costs at most twice its reference mass, allowing the countable sum.
+
+This explains why a discontinuity in a rule that selects the next instrument creates no continuity assumption on the transcript. Convergence of the densities is established with previous answers fixed. Changing the answer first and then comparing two instruments chosen at nearby histories would not justify the proof.
+
+\bpage{From distributions to a worst case}
+For each seed the finite-transcript assertion follows after forgetting the auxiliary labels and unused coordinates. The total variation of two laws on the finite real answer space is the supremum over a countable generating algebra, by approximation under their sum. Thus these conditional distances are measurable in the seed. Integrating and applying bounded convergence gives the assertion with the seed retained.
+
+Under the auxiliary law at $t=0$, stopping occurs almost surely by the hypothesis and Fubini. Choose $n$ so that the probability of no decision by step $n$ is below $\epsilon$. Let $A_+$ and $A_-$ be the disjoint events of declaring the respective signs by that time. Under the two input laws at $t$ and $-t$, $t>0$, the respective probabilities of eventual correctness sum to at most
+\[
+ P_0(A_+)+P_0(A_-)+2\epsilon+o(1)\le1+2\epsilon+o(1).
+\]
+The error supremum over individual inputs is at least their averaged error. Send $t$ to zero and then $\epsilon$ to zero. This proves Theorem~\ref{rand}. \hfill$\square$
+
+\lead{What the probability argument does and does not supply}
+A fair coin already attains the minimax error $1/2$ on the two nonzero signs. This says nothing about an average success rate under a specified astrophysical prior. Nor does it produce a fixed pair with the same answers for almost every random seed. The nuisance distribution was chosen to make a worst-case comparison of two sides approaching the boundary. No positive decision margin has been assumed.
+
+\lead{Why the technical hypotheses appear}
+Separability permits a countable spanning family of small directions. Analyticity prevents a question from being flat to every order on a boundary patch while varying on arbitrarily close fibres. Joint measurability allows the changes of variables and conditioning. A common stopping bound was never used. Without stopping on the boundary there is no uniform truncation step of the kind just made.
+
+The deterministic result is enough for the main application in Five Spheres VIII. The extension to arbitrary random seeds has additional measure-theoretic obligations. The local changes of variables and the treatment of redundant questions in particular warrant separate external scrutiny.
+
+\bpage{The application to a pair of universes}
+The companion cosmology paper \cite{eight} uses a ball of $C^2$ changes $g$ of the present energy density on a compact interval $I$ of squared speeds strictly between zero and one. These changes and their first two derivatives vanish at the endpoints. The space is a separable Banach space. Positivity and strict log-concavity of the underlying momentum density hold on a sufficiently small ball. The question is the sign of present deceleration, with derivative
+\[
+ b(v)=\tfrac12\int_I(3+x)v(x)\dd x .
+\]
+For this application take $\Lin$ to consist of the functionals with kernels
+\[
+ c\sqrt{1-x}+A(x),\qquad A\text{ real analytic on }(0,\infty),
+ \quad A(x)=O(1+\sqrt x).
+\]
+Equality with $b$ on $I$ would propagate to $(0,1)$. Bounded derivatives at one would force $c=0$. Analytic continuation to infinity would then require a linear function to grow only like a square root. Thus $b$ is excluded, although a sequence of kernels from $\Lin$ can approximate its restriction arbitrarily well on $I$, as $x/(1+x/n)\to x$ uniformly there.
+
+The work in the cosmology paper is to prove \eqref{free} after solving a singular early perturbation system, a chemical evolution and the projection of the Weyl potential along a light ray. An observer choosing exact angular powers after inspecting growth readings is covered. The stochastic theorem concerns randomisation of that choice. It is distinct from equality in law of Gaussian sky signals.
+
+\lead{A precise limitation on the conclusion}
+Adding the common vacuum, particle count and early moments as preceding questions produces a pair agreeing in their answers. The proof chooses those answers along the branch. A prescribed numerical value could select a singular fibre or even a unique state. Restricting the theorem to an arbitrarily selected level set requires its own chart and separation check. This is one reason why proving existence of an ambiguous sky cannot by itself cast doubt on a measurement of our sky.
+
+\feature{If identical means the very same initial state under a deterministic evolution, the question ends before the first observation. If it means the same record, its answer depends on the instruments, their normalisation, the stopping rule and the target.}
+
+\bpage{Points of comparison and open questions}
+The factorisation criterion is elementary. The fixed-margin proposition is a finite subcover argument. No novelty is attributed to either. Nor is support-function optimisation on a symmetric ball a new technique. The coordinate problem was chosen because the radius, the decision threshold and the effect of noise can all be calculated without a hidden constant.
+
+Sontag's finite-experiment result for analytically parametrised systems with $r$ parameters \cite{sontag} makes the contrast with the present infinite-dimensional setting particularly useful. In our problem the span of the questions can be dense in the dual relevant to approximation while excluding the target algebraically. Work on adaptive approximation \cite{krieg,noise} and adaptive antipodal coincidences \cite{ullrich} helps locate the question. An indistinguishable pair need not disagree on a prespecified property. The additional aim here is to force an exact local crossing of that property's boundary.
+
+The proposed contributions are the persistence of the partially evaluated derivative condition under conditioning on regular records, the adaptive crossing argument and the comparison of nearby input laws by successive changes of coordinates. The last of these is the most delicate. This targeted review does not establish priority.
+
+\lead{Questions for a contrary example}
+Can real analyticity be replaced by a quasianalytic class closed under the relevant implicit functions? Can one bound the length of the retained target interval by a quantity computable from the measurement family? What remains if an apparatus returns a whole curve at one step? A curve contains infinitely many values. Counting it as one reading without specifying its resolution would change the problem.
+
+\lead{A problem for the reader}
+A student claims that if every positive gap can be resolved by a finite experiment, the sign must be decidable by one protocol stopping everywhere. Ask the student to run the coordinate experiment on the zero sequence, and to name the last coordinate at which she is entitled to stop. Then allow a promise $|q|\ge2^{-10}$. Do ten readings suffice? By Theorem~\ref{exact} ten admit a tie at the promised endpoints. Eleven exact questions suffice.
+
+\smallskip\noindent{\small\textbf{Working status.} OpenAI Codex assisted with development, writing, adversarial checks and computation. The proofs are offered for independent criticism. Numerical checks concern the sequence example. They do not certify the abstract theorems.}
+
+\clearpage
+\renewcommand{\refname}{Sources and related problems}
+\begin{thebibliography}{99}\setlength\itemsep{8pt}
+\bibitem{ullrich} M. Ullrich. A Borsuk--Ulam theorem for adaptive continuous measurements. \arx{2610.33781}.
+\bibitem{zero} B. Mityagin. The zero set of a real analytic function. \arx{1512.07276}.
+\bibitem{eight} Albert Tan Sin Hon. \emph{What the First Light Leaves Undecided. Primordial growth, recombination and gravitational lensing}. Five Spheres VIII, working paper 8.0. \href{https://github.com/Albertito-AI/atlas-open-mathematics/blob/research/null-cross-energy/research/null_cross/v8/Five_Spheres_VIII.pdf}{Text and calculations}, \S\S13--19.
+\bibitem{sontag} E. D. Sontag. For differential equations with $r$ parameters, $2r+1$ experiments are enough for identification. \arx{math/0111135}.
+\bibitem{krieg} D. Krieg, E. Novak and M. Ullrich. On the power of adaption and randomization. \arx{2406.07108}.
+\bibitem{noise} D. Krieg, E. Novak, L. Plaskota and M. Ullrich. Noisy nonlinear information and entropy numbers. \arx{2510.23213}.
+\end{thebibliography}
+
+\lead{A note on reproduction}
+In the accompanying archive run \textsf{python -B experiments.py} and compare the rows headed by the number of coordinates with the values given by the formula in \S\ref{radius}. The file \textsf{figures.py} renders the curves. The laboratory can be opened offline. Its coordinate experiment permits a choice of readings and exhibits two compatible states. Neither the laboratory nor the computation requires downloading observations.
+
+\lead{How to cite this study}
+Albert Tan Sin Hon. \emph{When Are Two Universes the Same? Identity, experiments and adaptive inference}. Observational identity I, version 1.0, 28 December 2026. Companion to Five Spheres VIII. This is a separate mathematical research question within the \href{https://doi.org/10.5281/zenodo.25683498}{Five Spheres archive}.
+\end{document}

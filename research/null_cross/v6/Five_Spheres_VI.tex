@@ -1,0 +1,679 @@
+\input{style}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\git}{https://github.com/Albertito-AI/atlas-open-mathematics/tree/research/null-cross-energy/research/null_cross/v6}
+\newcommand{\dataurl}{https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\noindent{\color{sea}\atlas\hfill\smallcap{Five Spheres VI\quad / \quad 6.0}}\par
+\vspace{9mm}
+\noindent{\fontsize{28}{33}\selectfont\bfseries How Cold Is the Ambiguity?}\par
+\medskip\noindent{\large Finite light distances, collisionless matter and the sign\\of cosmic acceleration}\par
+\bigskip\noindent\textbf{Albert Tan Sin Hon}\hfill 28 December 2026\\
+\href{https://orcid.org/0009-0001-8996-7933}{\color{slate}\small ORCID 0009-0001-8996-7933}\hfill{\small Working paper for independent scrutiny}
+\par\medskip
+\noindent\includegraphics[width=\linewidth]{opening.pdf}
+\lead{Abstract}
+Five exact distances can admit two expanding universes with opposite signs of acceleration today. How much freedom survives when matter is cold? In a flat universe with a cosmological constant, I prove that twice as many calibrated distances as the maximum number of Maxwell momentum scales per model suffice to distinguish such mixtures. One additional distance suffices against unrestricted mixtures. Below the respective thresholds opposite signs remain possible at arbitrarily low dispersion for suitable backgrounds. For unrestricted mixtures I obtain the sharp limiting set of vacuum and acceleration differences as the velocity scale and observational errors vanish together. A bound on mean squared speed alone gives a different rate. I then remove the absolute distance calibration. Six transverse acoustic measurements, treated as a Gaussian vector, exclude present deceleration within the stated matter class. A shape constraint gives an upper endpoint of approximately $-0.368$ for the present deceleration parameter in a simultaneous 95 per cent region. A change confined below the first observed redshift reverses the conclusion once the matter restriction is removed.
+\vfill
+\noindent{\small\color{sea}\href{\git}{Source and calculations}\quad / \quad
+\href{https://doi.org/10.5281/zenodo.25683498}{Series archive}\quad / \quad
+\href{https://doi.org/10.5281/zenodo.25700755}{Previous paper}}\hfill {\small\color{slate}CC BY 4.0}
+\bpage{The distance between possible and plausible}
+Let a light signal yield five distances. Suppose we could remove every defect of the instrument and arrange to know the present expansion rate exactly. If two universes still gave the same readings, what would follow about the motion of the matter through which we see them?
+
+The previous paper \cite{tan} gave a pair. Its most conspicuous freedom was the speed allowed to the particles, almost seven eighths of the speed of light. Its least conspicuous freedom was the number of ways in which their present energies could be distributed. I remove the first liberty and then restrict the second. They have very different effects.
+
+\feature{\textbf{Five distances, three answers.} In the model below, five exact calibrated distances determine any mixture of at most two Maxwell scales among all scale mixtures. Three scales on each side suffice to conceal opposite signs. At sufficiently low dispersions those opposite signs must both be exceedingly close to zero.}
+
+There is a further distinction. An example answers a question about some possible sky. An observer faces the inverse question for the sky already seen. In the last part of the paper I take six measured transverse distances and allow the common length scale to be entirely unknown. No pair of the preceding kind fits the specified error region with opposite signs. The argument uses a property of pressure which is worth exposing because one can reverse the inference by removing it.
+
+\lead{Guide to the experiment}
+\begin{center}
+\begin{tabular}{@{}p{.24\linewidth}p{.31\linewidth}p{.36\linewidth}@{}}
+\toprule
+Question & Information held fixed & Result\\\midrule
+Exact recovery & Absolute distances, a bound on component count & A threshold and a stability theorem\\[3pt]
+Size of ambiguity & A speed or dispersion scale and fixed redshifts & A sharp joint limit, with and without noise\\[3pt]
+Actual sky & Six transverse data, free common scale & A conditional bound on $q_0$\\[3pt]
+Failure test & Same six data, variable pressure history & An exact sign reversal\\
+\bottomrule
+\end{tabular}
+\end{center}
+A reader chiefly interested in the measurements may start at \S\ref{sec:sky}. The source package includes an offline laboratory, high-precision examples and a rational arithmetic check of the observational inequalities. Throughout, $c$ denotes a fixed local light speed.
+
+\bpage{The objects that are free to vary}
+Use a spatially flat, expanding, homogeneous and isotropic spacetime in general relativity. Set $a_0=1$, $1+z=a^{-1}$, $h=H/H_0$ and
+\[
+ u=(1+z)^2-1,\quad v(u)=(1+u)^{-3/2},\quad g(u)=1-v(u).
+\]
+Let $B$ denote known pressureless matter, $R$ known radiation and $V$ constant vacuum energy, all as nonnegative present fractions of the critical energy density. Write $\alpha=1-B-R>0$. The other matter is an isotropic collisionless gas of massive particles. The positive measure $\mu$ on $0\le x<1$ assigns \emph{present energy fractions} to squared speeds $x=(v_0/c)^2$ and has mass $\alpha-V$, where $0\le V\le\alpha$.
+
+For comoving momentum magnitude $p_0$, put $y=p_0/(mc)$. Then $x=y^2/(1+y^2)$. The physical momentum is $p_0/a$ and the ratio of particle energies is $\sqrt{1+ux}$. Dilution supplies $a^{-3}$ \cite[eqs.~(39)--(43)]{gas}. Consequently
+\begin{align}
+ F(u)&=a^3h^2=B+R\sqrt{1+u}+Vv(u)+\int\sqrt{1+ux}\,\dd\mu(x)\notag\\
+ &=1+R(\sqrt{1+u}-1)-Vg(u)+\int(\sqrt{1+ux}-1)\,\dd\mu(x).
+ \label{F}
+\end{align}
+In particular $F(0)=1$ and $F\ge v$ on the past interval. Set $m_j=\int x^j\dd\mu$. The acceleration convention is
+\begin{equation}
+ q_0=-\frac{\ddot a_0}{H_0^2}=\left.\frac{\dd h}{\dd z}\right|_0-1
+ =\tfrac12+F'(0)=\frac{1+R+m_1-3V}{2}.
+ \label{q}
+\end{equation}
+A prime on $F$ refers to $u$, the negative of the time variable used in \cite{tan}. Acceleration means $q_0<0$. Whenever opposite signs are asserted in the cold limit assume
+\[
+ 0<v_*=(1+R)/3<\alpha .
+\]
+Otherwise \eqref{q} excludes acceleration. A known background cannot simply be removed from a distance by subtraction. It stays in $F$ throughout this paper.
+
+\lead{The instrument}
+The calibrated comoving distance in units $c/H_0$ is \cite[eqs.~(15)--(16)]{hogg}
+\begin{equation}
+ D(z)=\int_0^z\frac{\dd t}{h(t)}
+     =\int_0^{u(z)}\frac{(1+w)^{-5/4}}{2\sqrt{F(w)}}\,\dd w .
+ \label{D}
+\end{equation}
+The first experiment fixes $H_0$ and $0=z_0<z_1<\cdots<z_n$. The final experiment instead measures a common multiple of $D$.
+\bpage{Three meanings of cold}\label{cold}
+A ceiling on today's particle speeds, a bound on the temperature of each population and a bound on a single average are three different assumptions. The first is a useful mathematical control. The second permits particles at every finite momentum. The third can hide a small energetic minority.
+
+\lead{A gas with a Maxwell distribution of momentum}
+Let the three components of $p_0/(mc)$ under the number law be independent centred normal variables of variance $\tau$. Equivalently $y^2=\tau W$ with $W$ chi-squared on three degrees of freedom. The present \emph{energy} law $\nu_\tau$ of $x$ is obtained by weighting number by $\sqrt{1+\tau W}$ and normalising. Thus
+\begin{align}
+ K_\tau(u)&=\int\sqrt{1+ux}\,\dd\nu_\tau(x)
+ =\frac{\mathbb E\sqrt{1+(1+u)\tau W}}{\mathbb E\sqrt{1+\tau W}},\notag\\
+ M_j(\tau)&=\int x^j\,\dd\nu_\tau(x)=
+ \frac{\tau^j\mathbb E[W^j(1+\tau W)^{1/2-j}]}{\mathbb E\sqrt{1+\tau W}}
+ \le (2j+1)!!\,\tau^j,\quad j\ge1 .
+ \label{max}
+\end{align}
+Here $(2j+1)!!=1\cdot3\cdots(2j+1)$ follows by integration against the gamma density. At $\tau=0$ use a rest atom. Mix the $\nu_\tau$ with positive energy weights of total $\alpha-V$. A scale counts once after equal scales have been merged and zero weights discarded.
+
+The model uses a frozen momentum law transported exactly, including its high-momentum tail. Nonrelativistic kinetic decoupling motivates its shape \cite[eqs.~(6)--(8)]{ap}. An equilibrium gas at each later epoch would have another evolution. Mixed relics have physical precedent \cite{boy}, but free weights and freely chosen temperatures need not result from a common production history.
+
+\feature{\textbf{Which speed?} Armendariz-Picon and Neelakanta \cite[eq.~(64)]{ap} obtained a conditional 95 per cent credible bound $T_0/m\le1.07\,10^{-14}$ in natural units. Their extrapolated temperature motivates a numerical stress test at $\tau\le10^{-14}$. This transfers no credibility level to mixtures. A single component at $\tau=10^{-14}$ has nonrelativistic number root-mean-square speed about $52\,\mathrm{m/s}$. No local halo speed is inferred.}
+
+Later $s$ will denote either the maximum $x$ or the maximum $\tau$, as specified. Equal values of $s$ in these experiments do not imply equal mean kinetic energy.
+\bpage{What equality of distances really says}
+For a pair $P,Q$ use $\Delta=Q-P$, except that the observed residual is oriented as $P-Q$. Put $u_i=u(z_i)$, $I_i=[u_{i-1},u_i]$, $U=u_n$ and $d_i=D(z_i)-D(z_{i-1})$. Direct rationalisation gives
+\begin{equation}
+ e_i=d_i(P)-d_i(Q)=\int_{I_i} b(u) f(u)\,\dd u,\quad f=F_Q-F_P,\quad
+ b=\frac{(1+u)^{-5/4}}{2\sqrt{F_P F_Q}(\sqrt{F_P}+\sqrt{F_Q})}.
+ \label{bins}
+\end{equation}
+For zero residual, $f$ vanishes at zero and at some $r_i$ inside each bin. The weight $b$ is positive and depends on both unknown models. It can be held fixed when examining a pair already given. A pair constructed from the integral constraints has to produce its own weight.
+
+\begin{proposition}[A bound requiring no cut-off]\label{rough}
+Write $T_j=\max(m_j(P),m_j(Q))$, $c_j=\binom{1/2}{j}$, $a_j=(3/2)(5/2)\cdots(j+1/2)/j!$. At $n\ge1$ equal calibrated distances,
+\begin{align}
+ |\Delta V|&\le \frac{(1+z_n)^{2n+3}}{4n^2-1}\,T_n,\label{roughV}\\
+ |\Delta q_0|&\le\left(\prod_{i=1}^n u_i\right)
+       (a_{n+1}|\Delta V|+|c_{n+1}|T_{n+1}).\label{roughq}
+\end{align}
+\end{proposition}
+\begin{proof}
+Repeated Rolle gives $f^{(n)}(\xi)=0$. Divide by $n!$. The absolute vacuum coefficient is $a_n(1+\xi)^{-n-3/2}$. The gas term is $c_n$ times a difference of two integrals of $x^n(1+\xi x)^{1/2-n}$, both in $[0,T_n]$. Now $|c_n|/a_n=1/(4n^2-1)$. For the second inequality subtract
+\[
+ f'(0)u\prod_{i=1}^n(1-u/r_i)
+\]
+from $f$. The double zero at zero and $n$ further zeros give a zero of the derivative of order $n+1$. Bound it as above and use $f'(0)=\Delta q_0$.
+\end{proof}
+With $x\le s$, take $T_j\le s^j$. With $\tau\le s$, use $(2j+1)!!\,s^j$. At $s=0$ one distance determines $V$. For $s>0$ these inequalities alone give no example and no sharp constant.
+
+\bpage{How many populations can light distinguish?}
+\begin{theorem}[A counting threshold]\label{count}
+Fix the background and calibration. For mixtures of at most $k\ge1$ Maxwell scales on each side, $2k$ distinct positive distances suffice to identify all scales and energy fractions, hence $V$ and $q_0$. If only one side is so restricted, $2k+1$ suffice against any positive mixture in the same kernel family. Both counts are best possible. With one fewer distance, opposite nonzero $q_0$ of equal magnitude can occur with every occupied scale strictly positive and as small as desired, provided $v_*<\alpha$.
+\end{theorem}
+The proof also works for speed shells. In that version replace the label $\tau$ by $x$ and $K_\tau$ by $\sqrt{1+ux}$. The more difficult case is the continuous momentum distribution in each Maxwell population.
+
+\lead{Step one. A determinant for shells}
+Consider the functions $v,\sqrt{1+ux_1},\ldots,\sqrt{1+ux_m}$ for distinct increasing $x_j\in[0,1)$. In the Wronskian divide each column by its function value and derivative row $r$ by the falling factorial $(1/2)^{\underline r}$. The entries become
+\[
+ (1-4r^2)Y^r,\quad y_j^r,\qquad Y=(1+u)^{-1},\quad y_j=x_j/(1+ux_j)<Y .
+\]
+Taking the first column as a polynomial functional leaves, up to sign, the gas Vandermonde times
+\[
+ P(Y)-4YP'(Y)-4Y^2P''(Y),\qquad P(t)=\prod_j(t-y_j).
+\]
+This is negative for $m\ge1$ since $YP'(Y)/P(Y)\ge m$ and $P''(Y)\ge0$. The first column alone is positive. Thus every initial Wronskian is nonzero.
+
+For completeness, divide a linear combination by the first function and differentiate. The successive Wronskians of the transformed remaining functions are the original extended initial Wronskians divided by the corresponding powers of the first function, by triangular row reduction. Induction and Rolle's theorem now bound the original zero count by $m$, including multiplicities. A combination constant after division is immediate. Evaluation determinants on ordered times therefore never vanish and have constant sign by continuity. Repeated times mean consecutive derivatives.
+
+The same argument permits repeated shell labels below one. Divide by their within-group Vandermondes and pass to the limit. The residual factors include positive powers of $\partial_x[x/(1+ux)]$, and the polynomial inequality remains strict. Repeated columns are successive derivatives in the label divided by factorials.
+\bpage{From speeds to temperatures}
+\lead{Step two. Integration of columns}
+Write $w=y^2$. At positive $\tau$ the energy density in this variable is
+\[
+ L(w,\tau)=C(\tau)\sqrt{w(1+w)}\,\exp[-w/(2\tau)],\qquad C(\tau)>0 .
+\]
+For increasing positive $w_i,\tau_j$ the determinant $[L(w_i,\tau_j)]$ is positive. Remove positive row and column factors. The remaining exponentials have increasing exponents $-1/(2\tau_j)$, hence positive initial Wronskians by the ordinary Vandermonde formula. The zero count of the preceding page and the limit of coalescing evaluation points give the sign.
+
+Expand the determinant with columns $v,K_{\tau_1},\ldots,K_{\tau_m}$ on ordered times. Multilinearity, followed by partitioning the $w$-integral into order regions and permuting columns, gives its integral over $w_1<\cdots<w_m$ as the shell determinant at $x_j=w_j/(1+w_j)$ times $\det L$. Bounded kernels on the time interval and exponentially decreasing tails justify the integrations. The product has one strict sign. A zero-scale atom may be held first among the gas columns, integrating only the others.
+
+\lead{Coincident scales}
+At a positive repeated label, consecutive $\tau$ derivatives give triangular combinations of $w^rL$, with positive top factors. Exponential polynomials $w^r\exp(\lambda w)$ grouped in order of $\lambda$ and then $r$ have strictly positive initial Wronskians by taking Vandermonde limits in $\lambda$. Hence the density determinant retains its sign.
+
+At zero the first $j$ derivatives exist from the right by dominated differentiation in \eqref{max}. Taylor expansion of the shell kernel in $x$ and \eqref{max} express column $j$ (derivative divided by $j!$) as a triangular combination of shell columns at $x=0$. Its diagonal is $(2j+1)!!$ for the similarly normalised columns. The Taylor remainder is $O(\tau^{j+1})$ because the next energy moment has that order. These conclusions also hold for the time derivatives needed here. No convergent series in temperature is assumed.
+
+\lead{Step three. The matrix attached to a pair}
+Append the time zero before $m$ ordered positive times. For distinct labels subtract $v$ from every gas column and expand on the first row. Take confluent limits afterwards, so only value columns require the subtraction. Thus $G_\tau=K_\tau-v$ gives a nonsingular determinant at those $m$ times. Integrating successive rows over $m$ ordered bins against any common strictly positive continuous $b$ preserves strict sign by multilinearity. This includes confluent columns. One may also place a first derivative at time zero immediately after the original zero row, replacing one bin. These statements will be used with the particular weight of \eqref{bins}.
+
+\bpage{Identifying a mixture and bounding the error}
+Let $\lambda$ denote the mixing measure of gas energy over scales. Since $V=\alpha-\int\dd\lambda$,
+\[
+ f(u)=\int G_\tau(u)\,\dd(\lambda_Q-\lambda_P)(\tau).
+\]
+If the combined support has $m\le n$ points, apply the first $m$ rows $H_i(\tau)=\int_{I_i}bG_\tau$ to the difference. Step three makes the square matrix invertible. This proves the $2k$ assertion of Theorem~\ref{count}.
+
+For a reference with $l\le k$ scales, use the first $2l+1$ functions $H_i$. Form a determinant whose first $2l$ columns are their values and first derivatives at each reference scale. The last column is their value at a variable $\tau$. Its sign outside the reference scales is constant since each interchange with a pair of columns is even. Choose the sign positive. The resulting linear combination of the $H_i$ vanishes at the reference scales and nowhere else. Its integral against any competitor with the same distances is zero. Positivity confines the competitor to those scales. The preceding inversion finishes the argument. For an empty reference use $H_1>0$. This applies also to measures with unbounded finite scale support, since each $G_\tau$ is uniformly bounded on the time interval. The linear counterpart is familiar from positive sparse recovery \cite[Prop.~8]{tanner}.
+
+\begin{corollary}[Stable physical quantities]\label{lip}
+For fixed bins and $\tau\in[0,T]$, $T<\infty$, in the class with at most $k$ scales per world and $n\ge2k$, a constant independent of the separation and weights of the scales satisfies
+\[
+ |\Delta V|+|\Delta q_0|\le C\max_i |e_i| .
+\]
+\end{corollary}
+\begin{proof}
+For the union of $m$ distinct labels use the first $m$ rows. Change the basis $G_{\tau_j}$ to Newton divided differences on successive initial segments of the ordered labels. The resulting matrix extends continuously to coincident labels. At a collision it is the derivative-column matrix up to invertible triangular transformations within and between the distinct groups. Equivalently its determinant is the original determinant divided by the label Vandermonde, with a nonzero confluent limit by step three. The model simplices and label intervals are compact, as is the family of induced $b$. Thus the inverse norms are bounded. So are the new basis functions' time derivatives at zero. Summing gas masses corresponds to applying the same divided differences to the constant function one. Hence both desired linear functionals of the transformed coefficients are bounded. Take the largest bound over $1\le m\le2k$. Empty unions are trivial.
+\end{proof}
+This gives no uniform accuracy for the individual temperatures. A population of vanishing mass can change temperature almost undetected.
+
+\bpage{Making the two skies agree}
+\lead{Step four. Necessity in Theorem \ref{count}}
+Fix $n+1$ distinct positive scales, all below a small $s$. Take any trial pair of gas mass vectors, each nonnegative with sum at most $\alpha$. Complete each with vacuum. Form the $n$ by $n+1$ matrix $H_i(\tau_j)$ from the resulting $b$. Its consecutive signed maximal minors give a null vector $w$, normalised to $\sum |w_j|=1$. Every minor has the same strict sign before the alternating factors, so the positive and negative supports interlace. Choose the same orientation throughout.
+
+Write $w^+,w^-$ for its positive and negative parts, both nonnegative, and set
+\begin{equation}
+ L=\frac{2(3\alpha-1-R)}{\sum_j(3+M_1(\tau_j))|w_j|},
+ \qquad \lambda_Q=Lw^+,\quad\lambda_P=Lw^- .
+ \label{brouwer}
+\end{equation}
+These are the \emph{outputs} of a continuous map. Indeed $G_\tau=g+O(su)$ by \eqref{max} and $g(u)/u$ is bounded below by a positive constant on the fixed interval. The first row, divided by $\int_{I_1}bg$, has entries $1+O(s)$ uniformly in the trial pair. Hence $\sum w_j=O(s)$ and each output mass tends uniformly to $\alpha-v_*$. For small $s$ both lie strictly between zero and $\alpha$.
+
+Brouwer's fixed point theorem applies to the product of the two closed simplices. At a fixed point \eqref{bins} gives exact equality of distances. Substituting \eqref{brouwer} in \eqref{q} gives $q_0(P)+q_0(Q)=0$. If both were zero, the row $G'_{\tau_j}(0)$ could be added to the bins while retaining a nonzero null vector. Step three forbids this. Adding any other positive distance would similarly yield $n+1$ ordered bins and an invertible matrix.
+
+For $n=2k-1$ the split has $k$ scales per side. For $n=2k$ it has $k$ against $k+1$. For fewer distances enlarge the schedule first. If $\alpha\le v_*$, take $L=\alpha/2$ instead. The same map is then admissible and still gives distinct mixtures and unequal $q_0$, without a sign reversal. This proves necessity in both assertions. For shells use $M_1=x$ throughout. \hfill$\square$
+
+\feature{\textbf{A consequence for the sixth sphere.} Every sixth distinct calibrated distance separates the constructed three-against-three Maxwell pair. For unrestricted mixtures one can instead build a new pair matching all six. The two statements have different quantifiers.}
+
+The fixed-point proof supplies no convergence guarantee for iteration. The numerical example later tests convergence separately. 
+\lead{The price of an unknown common multiplier}
+With $B=R=0$ and at most $k$ scales per side, exactly $2k+1$ distances suffice when only $K D$ is known for unknown $K>0$. Indeed, equality of products gives by Rolle one zero per bin of $K_P^2 F_Q-K_Q^2 F_P$. The mixed determinant bounds the number of zeros by $2k$ unless this function vanishes identically. Evaluation at zero then recovers $K$, and calibrated uniqueness applies.
+
+Conversely, for $2k$ readings choose $k$ distinct positive scales, positive masses and interior vacuum. The calibrated increment Jacobian in the masses and labels has columns $-H_i(\tau_j)$ and $-\lambda_j H_i'(\tau_j)$ at the coincident pair by \eqref{bins}. Step three gives full rank. Local inversion therefore accommodates a small change in $K$ while keeping all products fixed. This necessity argument also allows fixed backgrounds. It proves nonuniqueness of parameters, without asserting an opposite-sign pair.
+\bpage{The scale at which errors enter}\label{joint}
+The number of populations is now unrestricted. Use $t\in[0,1]$ to label either a shell $x=st$ or a Maxwell component $\tau=st$, with mixing measures $\lambda$ on $t$. Denote the component moments by $M_j(st)$ and put
+\[
+ \frac{M_j(st)}{s^j}=d_j^*t^j+O(s),\qquad
+ d_j^*=\begin{cases}1&\text{shells},\\ (2j+1)!!&\text{Maxwell}.\end{cases}
+\]
+Use $M_0=d_0^*=1$. The errors are uniform by \eqref{max} and finite Gaussian moments. Throughout this section the redshift bins are fixed.
+
+\lead{A polynomial adapted to the observer}
+For a strictly positive continuous weight $b$ define the matrix $A$, vector $p$ and polynomial $P_b$ by
+\begin{equation}
+ A_{ij}=\int_{I_i}bu^j\,\dd u,\quad
+ A p=\left(\int_{I_i}b g\,\dd u\right)_i,\qquad
+ P_b(u)=\sum_{j=1}^n p_j u^j,\quad 1\le i,j\le n .
+ \label{A}
+\end{equation}
+Expanding in rows expresses $\det A$ as the integral of a positive Vandermonde times $\prod u_i'$ at ordered interior points $u_i'\in I_i$, with positive weights. Thus $A$ is invertible. The difference $g-P_b$ has a zero in each open bin and at zero. Interpolating there, $p_n$ has the sign of $g^{(n)}$, which is the sign of $c_n$. Also
+\[
+ \beta_b=3/2-p_1>0 .
+\]
+Indeed the derivative error at zero equals the divided difference of order $n+1$ of $g$ at the same nodes with zero repeated, multiplied by $\prod(-r_i)$. Both factors have sign $(-1)^n$. This divided-difference identity follows by subtracting the interpolant and the corresponding product polynomial, then applying Rolle with multiplicities.
+
+For a limiting vacuum fraction $\omega\in[0,\alpha]$ use the weight
+\[
+ b_{\omega}(u)=\frac{(1+u)^{-5/4}}{4[1+R(\sqrt{1+u}-1)-\omega g(u)]^{3/2}} .
+\]
+All matrices and coefficients evaluated at $b_\omega$ vary continuously with $\omega$.
+
+\bpage{A sharp joint limit}\label{main}
+Let $\mathcal E\subset\R^n$ be a compact convex set symmetric about zero containing zero. It measures allowable \emph{pair differences in the increments}. For example, if each distance is in an absolute error box of radius $\epsilon$, the permitted increments of a pair are the first differences of vectors in $[-2\epsilon,2\epsilon]^n$, with a zero prepended before differencing. Using independent boxes of that same radius on increments would describe another experiment.
+
+\begin{theorem}[Cold matter and errors together]\label{jointtheorem}
+For $s\downarrow0$ consider pairs with $e\in s^n\mathcal E$ and both vacuum fractions tending to $\omega$. Evaluate $A,p,\beta$ at $b_\omega$. The set of all possible limits
+\[
+ (X,Y)=\lim_{s\downarrow0}s^{-n}(\Delta V,\Delta q_0)
+\]
+is exactly the following linear image of an interval and the error set. Choose $h\in\mathcal E$, $r=A^{-1}h$ and $|L|\le(\alpha-\omega)2^{2-2n}$. Then
+\begin{equation}
+ \boxed{\displaystyle X=\frac{c_n d_n^* L-r_n}{p_n},\qquad
+ Y=-\beta X+r_1.}
+ \label{limit}
+\end{equation}
+At $\omega=v_*$ the same set is attained with $q_0(P)+q_0(Q)=0$. In particular for exact data the sharp leading absolute gaps at fixed limiting vacuum are
+\begin{equation}
+ C_\omega s^n,\quad \beta C_\omega s^n,\qquad
+ C_\omega=(\alpha-\omega)2^{2-2n}d_n^*|c_n/p_n|.
+ \label{sharp}
+\end{equation}
+Here a leading gap means the supremal limiting coefficient. A global leading coefficient is obtained by maximising the corresponding expression over $\omega$. For opposite signs the only relevant limit is $v_*$.
+\end{theorem}
+\lead{Why an interval appears}
+In the cold limit, energy distribution is almost invisible. The first $n-1$ scaled moments of the two distributions must agree in the limit. Their next moment can differ. The maximal such difference is the amplitude of an alternating polynomial, counted once on each side. Measurement errors perturb the resulting line segment in directions set by the observer's bins.
+
+The set allows different hypothetical readings for different pairs. It is not the uncertainty region conditional on a particular observed vector. In \S\ref{sec:sky} we change that quantifier.
+
+\bpage{Proof of the outer bound}
+For $\sqrt{1+ux}$ Taylor's formula at $x=0$ through order $n$ has remainder bounded by $|c_{n+1}|(ux)^{n+1}$ for all $ux\ge0$. The bound remains valid beyond the convergence disc of the power series. The moment estimates therefore give a uniform $O(s^{n+1})$ remainder for mixtures in either class.
+
+Insert the finite expansion in \eqref{bins} with its \emph{actual} weight. The matrix inverses are uniformly bounded. Indeed $F$ stays between $v(U)$ and $\sqrt{1+U}$, so $b$ has uniform positive lower and finite upper bounds. The integrated Vandermonde then bounds $\det A$ away from zero and bounds on the entries bound all cofactors. Similarly $|p_n|$ stays positive uniformly by the divided-difference formula and the nonvanishing of $g^{(n)}$ on $[0,U]$. Thus
+\begin{equation}
+ c_j\Delta m_j=p_j(b)\Delta V+(A(b)^{-1}e)_j+O(s^{n+1}),\qquad 1\le j\le n .
+ \label{rows}
+\end{equation}
+The last row implies $\Delta V=O(s^n)$, and every other moment difference through $n$ has this order. For any sequence take a subsequence with weak limits of the two mixing measures on $[0,1]$ and a limit $h$ of $e/s^n$. The limiting vacuum fractions coincide. Both $F$ converge uniformly to the same dust-background expression, hence $b\to b_\omega$ uniformly.
+
+The limiting mixing measures have equal mass $\alpha-\omega$ and equal moments in degrees $1,\ldots,n-1$ by dividing \eqref{rows} through by $s^j$. Let $L$ be their difference in degree $n$, oriented as $Q-P$. On $[0,1]$ the monic polynomial
+\[
+ T(t)=2^{1-2n}\cos(n\arccos(2t-1))
+\]
+has supremum norm $2^{1-2n}$. Lower-degree terms cancel on integration against the limiting signed difference. Hence $|L|\le 2^{2-2n}(\alpha-\omega)$. This argument also covers $n=1$.
+
+Divide the last and first rows of \eqref{rows} by $s^n$. Equation \eqref{q} now gives precisely \eqref{limit}. If the two acceleration signs differ, both $q_0$ must approach zero by the common dust limit. Consequently $\omega=v_*$. This proves necessity, including for subsequential limits.
+
+\feature{\textbf{A boundary of the argument.} The inverse bound depends on the bins. Allowing two redshifts to merge as the errors decrease changes the conditioning. Nothing here asserts a universal constant for every observing schedule.}
+
+\bpage{Proof that the bound is attained}
+Take the $n+1$ extrema $t_j=(1-\cos(j\pi/n))/2$, $0\le j\le n$. The signed masses proportional to $1/\prod_{l\ne j}(t_j-t_l)$ annihilate polynomials of degree below $n$ by Lagrange interpolation. Normalise their positive and negative parts to mass one each, calling the signed vector $\eta$. Its signs match $T$ at the nodes. Thus $\sum t_j^n\eta_j=2^{2-2n}$.
+
+Fix $0<\omega<\alpha$ and $L$ strictly inside its interval. Put $\lambda_Q+\lambda_P=(\alpha-\omega)|\eta|$ node by node. Determine their signed difference $\sigma$ by the $n+1$ linear equations
+\begin{align*}
+ \sum\sigma_j&=-s^n X,\qquad
+ \sum M_i(st_j)\sigma_j=s^n a_i\quad(1\le i<n),\\
+ \sum M_n(st_j)\sigma_j&=s^n d_n^* L .
+\end{align*}
+Here $X,a_1,\ldots,a_{n-1}$ are unknown real parameters. On dividing row $i$ by $s^i$ the matrix tends to a row-scaled Vandermonde. Hence $\sigma$ tends to $L\eta/2^{2-2n}$ uniformly on bounded parameter sets. The half sum and difference give positive weights on both sides. Complete with $V_{Q,P}=\omega\pm s^nX/2$.
+
+The map to $e/s^n$ now tends to
+\[
+ A\big[(c_1a_1,\ldots,c_{n-1}a_{n-1},c_nd_n^* L)^\top-pX\big].
+\]
+This convergence also holds for derivatives in the unknowns. Indeed the scaled moment inversion bounds the derivatives of $\sigma$ and makes them tend to zero. Taylor remainders for each fixed column are $O(s^{n+1})$ even after multiplication by these derivatives. The weight depends smoothly on positive $F$ and its parameter derivatives tend to zero. The displayed affine map is invertible because $p_n\ne0$. For each prescribed $h$, solve the limiting equation and then solve $e/s^n=h$ nearby for all small positive $s$. More explicitly, subtract the inverse limiting Jacobian times the residual from the parameter vector. On a small closed ball about the limiting solution the map becomes a contraction carrying that ball into itself.
+
+For centred signs put $\bar M=\sum|\eta_j|M_1(st_j)/2$ and replace $\omega$ in the construction by $(1+R+\alpha\bar M)/(3+\bar M)$. This makes the mean $q_0$ exactly zero, without changing the limiting argument at $v_*$. For boundary targets approximate by interior ones indexed by $j$. Choose $s_j\downarrow0$ so that choice $j$ works to within $1/j$ of its own limiting pair throughout $(0,s_j]$, and use it on $(s_{j+1},s_j]$. Moving a zero node slightly inwards gives the analogous approximation by positive nodes since the annihilating weights and their last moment converge. This completes Theorem~\ref{jointtheorem}.\hfill$\square$
+\bpage{What the fifth power costs}
+\chap{SYNTHETIC EXPERIMENT I \quad / \quad A LIMIT ON EVERY SPEED}
+Use $B=R=0$, $s=10^{-6}$, $x\le s$ and the same redshifts as in \cite{tan},
+\[
+ z=(0.1,\ 0.3,\ 0.6,\ 1,\ 1.5).
+\]
+The rough bounds \eqref{roughV}--\eqref{roughq} give $1.506\,10^{-27}$ and $1.572\,10^{-26}$ as upward-rounded limits. They are safe but costly. At the sign boundary $\omega=1/3$, numerical integration gives
+\[
+ p_1\simeq1.4725419481,\qquad p_5\simeq0.02826329673,\qquad
+ \beta\simeq0.0274580519 .
+\]
+The leading symmetric magnitude of $q_0$ is half the full gap,
+\begin{equation}
+ \sup_{\text{equal distances},\ q_P=-q_Q}|q_P|
+ = (3.4589458\ldots\,10^{-5}+o(1))\,s^5 .
+ \label{amp}
+\end{equation}
+The coefficient is numerical. The power and the formula for the coefficient are analytic. Halving a speed limit in this regime costs a factor of $2^{10}$ in the leading magnitude.
+
+\fig{cold.pdf}{The leading symmetric magnitude for the indicated redshifts, on logarithmic axes. The point is a separately calculated finite pair. The line extrapolates the small-speed law. It is not a survey sensitivity curve.}
+
+At the six extrema of the degree-five polynomial in the proof, fixed-point iteration gives a pair with $q_0\simeq\pm3.4589260\,10^{-35}$ and vacuum gap $2.5194312\,10^{-33}$. Independent redshift integration returned five discrepancies below $9.1\,10^{-117}$. The difference at $z=2$ is about $-1.39\,10^{-32}$, higher vacuum minus lower. This is a numerical check of an existence statement. It does not identify the exact finite-$s$ maximiser.
+
+\bpage{A cold example with no speed cut-off}
+\chap{SYNTHETIC EXPERIMENT II \quad / \quad SIX MAXWELL SCALES}
+Keep the five redshifts, choose $B=0.05$, $R=0.00009$, $s=10^{-14}$ and set $\tau_j=s(1+2j)/12$, $0\le j\le5$. The background fractions are choices for the example. Here the most energetic particles have no assigned speed ceiling below $c$. The small parameter bounds the variances of the momentum coordinates.
+
+\fig{mixture.pdf}{Energy fractions at the six dispersion parameters. Each bar stands for a continuous momentum population. Alternating bars belong to different universes. The graphic cannot display the minute changes in the last digits of the weights that control the sign.}
+
+The cofactor construction, evaluated to high precision, gives the following diagnostics. The more vacuum-rich model is $Q$.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Numerical value\\\midrule
+$V_Q-V_P$ & $5.98037\,10^{-70}$\\
+$q_0(P)$ and $q_0(Q)$ & $+8.21043\,10^{-72}$ and $-8.21043\,10^{-72}$\\
+Largest absolute target residual & below $4.3\,10^{-170}$\\
+$D_Q(2)-D_P(2)$ & $-3.30663\,10^{-69}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The uniform upper bound on $|\Delta q_0|$ for \emph{all} mixtures at this temperature limit from \eqref{roughq} is $1.634\,10^{-62}$. One must distinguish this conservative bound from the particular pair above.
+
+\feature{\textbf{An attempt to destroy the example.} Round the gas fractions to twenty significant digits and recompute the vacuum by closure. Both deceleration parameters become negative, approximately $-8\,10^{-21}$ and $-5\,10^{-22}$. The rounded models have lost the asserted sign reversal. Exact existence rests on Theorem~\ref{count}, not a table of decimals.}
+
+These models are extraordinarily close to a coasting instant. Neither resembles the measured example in the final part of this paper.
+
+\bpage{When the mean hides a tail}
+Suppose only the gas-normalised mean $m_1/(\alpha-V)$ is at most $s$ whenever gas is present. Since $x^j\le x$ on $[0,1]$, Proposition~\ref{rough} gives $O(s)$ for either gap. One might wish to recover $s^n$ by taking more distances. The following construction prevents this.
+
+\begin{proposition}[Rare populations]\label{tail}
+For every fixed finite schedule and $0<v_*<\alpha$, the worst exact gaps in both $V$ and $q_0$ under this mean constraint have order $s$. Opposite signs can occur with $|q_0|$ of that order.
+\end{proposition}
+\begin{proof}
+Choose $n+1$ distinct fixed shell speeds strictly between zero and one in squared units. Alternatively choose $n+1$ distinct positive Maxwell scales. Denote the corresponding kernels by $K_j$ and their first moments by $m_j^+$. Place mass $s w_j$ on each and put the remaining gas at rest. Write $V=v_*+s a$. The exact scaled change from the zero-temperature reference is
+\[
+ (F-F_*)/s=-a g+\sum_j w_j(K_j-1).
+\]
+Take all $w_j$ positive and $\sum w_j<(\alpha-v_*)/4$. Set $a=\sum w_j m_j^+/3$, giving $q_0=0$. In a fixed neighbourhood of these parameters the mean bound and strict positivity hold for all small $s$.
+
+Map the $n+2$ parameters to the $n$ distance increments, $V$ and $q_0$, subtracting reference values and dividing all changes by $s$. The map extends continuously with continuous parameter derivatives to zero by \eqref{bins}. Its limiting Jacobian is invertible. Indeed a kernel vector has $\delta a=0$ and the remaining combination of $K_j-1$ vanishes at zero, has derivative zero there and has a zero inside each bin. This gives $n+2$ zeros for $n+2$ functions, counting multiplicities. These gas functions including the rest column admit at most $n+1$ by the ordinary gas Vandermonde and the column integration argument without vacuum.
+
+Local inversion as in \S\ref{main} therefore allows small fixed opposite changes to the two scaled physical coordinates with no change in the scaled distances. This proves the lower bounds. One may replace the common rest component by a Maxwell population of scale $s^2$. Adjust the centre $a$ to solve $3a=\sum w_j m_j^++(\alpha-v_*-sa-s\sum w_j)M_1(s^2)/s$. Its limit and the limiting Jacobian are unchanged.
+\end{proof}
+The minority need not be hot in absolute terms. Its dispersion stays fixed as the mean shrinks. A bound on every population specifically forbids this construction.
+
+\bpage{The size of a measurement error}
+\begin{theorem}[Two contributions to worst-case uncertainty]\label{noise}
+For fixed bins, unrestricted mixtures in either scaled class and a fixed compact symmetric convex error body containing a ball about zero, the worst gaps under $e\in\epsilon\mathcal E$ satisfy
+\[
+ \sup|\Delta V|\asymp s^n+\epsilon,\qquad
+ \sup|\Delta q_0|\asymp s^n+\epsilon
+\]
+as $s,\epsilon\downarrow0$, with $0<v_*<\alpha$. The second order also holds with opposite signs of equal magnitude.
+\end{theorem}
+\begin{proof}
+Use \eqref{rows} with $e=O(\epsilon)$, first the last row, then the first. For a lower bound take exact examples from Theorem~\ref{jointtheorem}. Independently use two dust models with $V=v_*\pm c_0\epsilon$, $c_0>0$ sufficiently small. Differentiability of all distances on this compact neighbourhood puts the residual inside the ball. Each supremum is bounded below by the maximum of two positive multiples of $s^n$ and $\epsilon$, hence by a positive multiple of their sum. If rest atoms are excluded take the same single positive temperature $s/2$ on each side, centre using \eqref{q} and vary $V$ with the same bounded derivative argument.
+\end{proof}
+
+\lead{An exact calculation at zero temperature}
+Take $B=R=0$. Write $J_i(V)=D(z_i)$ for a dust universe with vacuum $V$. Its integrand is $[A-(A-1)V]^{-1/2}$ where $A=(1+z)^3$. Thus $J_i$ is strictly increasing and strictly convex. For any gap $d$ the smallest difference $J_i(V+d)-J_i(V)$ occurs at $V=0$, simultaneously at all redshifts. For common absolute distance errors $\epsilon$ the worst vacuum gap is the root $J_n(d)-J_n(0)=2\epsilon$, clipped at one. A midpoint observation attains it. The largest symmetric opposite $q_0$ magnitude $a$ instead solves
+\[
+ J_n((1+2a)/3)-J_n((1-2a)/3)=2\epsilon
+\]
+until it reaches $1/2$. The last distance binds because the integrand difference is positive. On the five-redshift schedule this yields
+
+\begin{center}\begin{tabular}{@{}rrr@{}}\toprule
+Absolute error per distance & Largest vacuum gap & Symmetric $|q_0|$\\\midrule
+$10^{-6}$ & $0.00000868$ & $0.00000421$\\
+$10^{-4}$ & $0.00086738$ & $0.00042104$\\
+$10^{-3}$ & $0.00863640$ & $0.00421038$\\
+$10^{-2}$ & $0.08276799$ & $0.04207988$\\\bottomrule\end{tabular}\end{center}
+
+\bpage{Why the constants depend on the experiment}
+Two observations with the same error bars can describe a different problem if calibration is changed, or if errors move together. Suppose the error in the cumulative vector $(D(z_i))$ lies in a convex centrally symmetric set $E$. A common observation exists for $P,Q$ precisely when $e\in2JE$, where $J$ takes successive differences. The midpoint proves sufficiency. For a positive definite covariance $\Sigma$ and an ellipsoid of radius $\rho$, the maximum of $\ell^\top e$ is $2\rho\sqrt{\ell^\top J\Sigma J^\top\ell}$. For a box of half-width $\epsilon$ it is $2\epsilon\|J^\top\ell\|_1$.
+
+\lead{An order-of-limits trap}
+Use the hard cap experiment of \eqref{amp} with absolute cumulative error $\epsilon=\lambda s^5$ for fixed $\lambda\ge0$. From \eqref{limit}, maximising the linear terms independently over a box and an interval gives the leading full gap between opposite signs as
+\[
+ \sup|\Delta q_0|/s^5
+  =\beta C_{1/3}+2\lambda
+ \left\|\left((A^{-1})_{1,\cdot}+\tfrac{\beta}{p_5}(A^{-1})_{5,\cdot}\right)J\right\|_1+o(1).
+\]
+The two numerical coefficients are about $6.918\,10^{-5}$ and $977.74$. The second is large because the five moment corrections can respond to tiny errors. It cannot be extrapolated to errors fixed as $s$ vanishes. At $s=0$, the previous page gives a small-error full symmetric gap of about $8.421\,\epsilon$. The two procedures answer different limiting questions.
+
+\fig{dust.pdf}{For dust, the distance separation of symmetric opposite signs is largest at the furthest reading. The dashed line is the width shared by two error intervals, each of half-width $0.001$. The example assumes absolute calibration.}
+
+A worst-case error box does not have a probability attached to it. Nor does a pair constructed at the midpoint show that our own sky lies near that midpoint. We now ask what a fixed observation can exclude.
+\bpage{Six distances with no absolute ruler}\label{sec:sky}
+\chap{OBSERVATIONAL EXPERIMENT \quad / \quad TRANSVERSE DISTANCES ONLY}
+The second data release of the Dark Energy Spectroscopic Instrument supplies distance ratios from baryon acoustic oscillations \cite{desi}. Use precisely the six transverse entries of the indicated combined Gaussian likelihood \cite{release}. They measure $D_M(z_i)/r_d$, where $D_M$ is transverse comoving distance and $r_d$ is the comoving sound horizon at the drag epoch. In the flat metric the prediction is
+\begin{equation}
+ t_i=K D(z_i),\qquad K=c/(H_0 r_d)>0 .
+ \label{ruler}
+\end{equation}
+I leave $K$ free. This avoids fixing either scale. It still requires a common ruler and a valid compression of the clustering measurements. Neither the thermal example nor the freedom to vary $K$ supplies an early-universe calculation of that ruler.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Numeric row & Redshift & Measurement $m_i^{\rm obs}$ & Variance $v_i^{\rm obs}$\\\midrule
+2 &0.510&13.58758434&0.0283473742\\
+4 &0.706&17.35069094&0.0323752442\\
+6 &0.934&21.57563956&0.0261732816\\
+8 &1.321&27.60085612&0.105336516\\
+10&1.484&30.51190063&0.583020277\\
+13&2.330&38.988973961958784&0.282685779\\\bottomrule
+\end{tabular}
+\end{center}
+The row numbers start at one after the comment. The last tracer reverses the radial and transverse order. Retain the corresponding covariance submatrix, diagonal for these entries. This marginalises the omitted measurements under the stipulated Gaussian experiment. Conditioning on their observed values would give a different covariance. File precision permits reproduction. It carries no corresponding claim of accuracy. For example the likelihood standard deviation at $0.934$ is about $0.162$ while the paper's Table 4 quotes $0.152$.
+
+Write $m$ for this observed vector and $\Sigma$ for its covariance, distinct from the earlier kinetic moments. The compatibility criterion is
+\begin{equation}
+ \|m-t\|_{\Sigma}^2=(m-t)^\top\Sigma^{-1}(m-t)\le T,
+ \qquad T=\chi^2_{6,\,0.95}\simeq12.59158724 .
+ \label{test}
+\end{equation}
+If $m$ is normal with true mean $t$ and given covariance, this simultaneous region covers the six means with probability $0.95$. I intersect it with model predictions and project onto $q_0$. Fitting $K$ does not reduce six to five in this construction. Projection can make coverage conservative. The survey likelihood alone does not prove this sampling assumption.
+
+\bpage{A shape restriction on the entire past}
+Put $Y=(1+z)^3$ and $E(Y)=h^2$. To give a nonaccelerating model every opportunity, now allow all non-vacuum matter to vary, incorporating $B$ at $x=0$ and $R$ at $x=1$ as needed. For a measure $\rho$ of mass $1-V$,
+\[
+ S_x(Y)=Y\sqrt{1-x+xY^{2/3}},\qquad
+ E(Y)=V+\int S_x(Y)\,\dd\rho(x),\qquad
+ E'(1)=\tfrac23(1+q_0).
+\]
+Here primes are in $Y$. The endpoint $x=1$ represents radiation or a closure of the gas family. A positive prescribed radiation density is incompatible with a hard cap below one on \emph{all} non-vacuum matter.
+
+Compare $E$ with the single-shell history of prescribed $q_0=a$,
+\begin{equation}
+ B_{s,a}=1+\frac{2(1+a)}{3+s}(S_s-1),\qquad
+ d_{s,a}(z)=\int_0^z B_{s,a}((1+t)^3)^{-1/2}\,\dd t .
+ \label{reference}
+\end{equation}
+Use only $0\le2(1+a)/(3+s)\le1$.
+
+\begin{theorem}[Ordered distance ratios]\label{order}
+If $q_0\ge a$, then $D/d_{0,a}$ is nonincreasing on $z>0$. If $q_0\le a$ and all $x\le s$, then $D/d_{s,a}$ is nondecreasing. Both conclusions allow multiplication by any common $K>0$.
+\end{theorem}
+\begin{proof}
+Set $w=xY^{2/3}/(1-x+xY^{2/3})$. Differentiation gives
+\[
+ S'_x=\sqrt{1-x+xY^{2/3}}\,(1+w/3),\qquad
+ \frac{\dd\log S'_x}{\dd\log Y}=\frac{8w}{9(1+w/3)}-\frac{w}{3}.
+\]
+The derivative of the right side with respect to $w$ is at least $1/6$ on $[0,1]$. Thus $S'_x$ is nondecreasing and $S'_x/S'_s$ nonincreasing if $x\le s$. In the first case $E'/B'_{0,a}$ increases weakly from at least one. In the second $E'/B'_{s,a}$ decreases weakly from at most one. Integrating from the common initial value one transfers the ordering to $E/B$ by weighted averaging, with an initial atom of weight one and value one. For $a=-1$ use $E\ge1$ and $E'\ge0$ directly, with equality forced in the lower test. A second weighted average of $\sqrt{B/E}$ against $B^{-1/2}\dd z$ gives the distance ordering.
+\end{proof}
+
+\bpage{A certificate in six numbers}
+Take $d_i=d_{s,a}(z_i)$ and $w_i=1/v_i^{\rm obs}$. In the upper test $s=0$ regardless of the actual speeds. In the lower test $s$ is the ceiling on $x$. Define
+\begin{equation}
+ K_*=\frac{\sum w_i d_i m_i}{\sum w_i d_i^2},\quad
+ r_i=m_i-K_*d_i,\quad P_j=\sum_{i=1}^{j}w_i d_i r_i .
+ \label{prefix}
+\end{equation}
+Suppose the upper test is used and every proper $P_j\le0$. Then $K_*d$ is the least-squares projection on the entire cone of nonincreasing $t_i/d_i$. For $h_i=t_i/d_i$ summation by parts gives
+\[
+ \langle r,t-K_*d\rangle_\Sigma=\sum_{j=1}^{5}P_j(h_j-h_{j+1})\le0,
+\]
+because $P_6=0$. Expanding the squared norm proves the claim. For the lower test use $P_j\ge0$ and reverse the order. This is a special case of order-restricted regression \cite{iso}. The important point here is that the constant fit is itself a physical reference history. The outer approximation is then exact for that test. If the signs fail, an unrestricted constant fit alone cannot justify exclusion.
+
+\fig{sky.pdf}{Each point is a measured transverse distance divided by the dust distance at the boundary $q_0=0$. Bars show one marginal standard deviation after division. A nonaccelerating model must give a nonincreasing sequence. The horizontal fit is optimal even in that larger family.}
+
+At $a=0$ the fitted $K_*$ is about $34.8574$. The five proper prefixes are
+\[
+ (-6.059,\ -14.746,\ -18.070,\ -13.148,\ -10.678)
+\]
+to three decimals. The minimum score over nonaccelerating histories is $56.04462$, above $T$. Conversely the dust model with $q_0=-0.52$, $V=0.68$ and $K\simeq29.93737$ has score $4.70473$ to upward rounding. The compatibility set is nonempty.
+
+\bpage{How far below zero?}
+\begin{theorem}[Conditional endpoints]\label{range}
+In the six-mean experiment \eqref{test}, with free $K$, nonnegative vacuum and arbitrary mixtures on $[0,1]$, the largest feasible $q_0$ lies in
+\[
+ [-0.36775291340,\,-0.36775291339).
+\]
+The same upper bracket holds on $[0,s]$ for every $s\ge0$ up to one. For the lower endpoint the following are certified brackets over the indicated classes.
+\end{theorem}
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+Admissible non-vacuum matter & Lower endpoint\\\midrule
+Entirely at rest & $(-0.63699505752,-0.63699505751]$\\
+All squared speeds at most $10^{-6}$ & $(-0.63699593788,-0.63699593787]$\\
+Maxwell scales in $[0,10^{-14}]$ & $(-0.636995058,-0.63699505751]$\\
+Full closure $0\le x\le1$ & $(-0.79322916734,-0.75974]$\\\bottomrule\end{tabular}\end{center}
+\noindent These endpoint problems allow all non-vacuum fractions to vary, including a rest population. No fixed radiation floor is used in the table. The last bracket is deliberately loose. The printed digits locate inequalities in the specified calculation. For interpretation, the cold bounds are about $-0.637$ and $-0.368$.
+
+\begin{proof}
+Admissible measures form a weakly compact set in each case, using the mixing measure for Maxwell scales. The positive $d_i$ are bounded above and away from zero uniformly for fixed redshifts. The ellipsoid bounds $K$ above and away from zero. Thus extrema exist.
+
+At the left end of the upper bracket a dust fit has score below $T$ and at the right end it is above $T$. All proper prefixes at the right end are negative, including the nearest to zero at about $-0.07636$. Theorem~\ref{order} and \eqref{prefix} exclude that end and all larger values. For the first two lower brackets use the cap shell at the right end as witness. At the left end the score exceeds $T$ and all proper prefixes are positive. For the full closure use only the first four points with $s=1$ at the left end and retain the six-dimensional cut. Failure on that subset excludes the whole vector. At the right end an $x=0.6$ shell gives score $12.591443$ to six decimals. The arithmetic checks are given in \S\ref{num}. The Maxwell case follows on the next page.
+\end{proof}
+
+\bpage{Putting a tail back into the data}
+\lead{Completion of Theorem \ref{range}}
+Compare a Maxwell mixture to the dust history of the same $q=q_0$ and $K$. In this class the dust comparator is admissible whenever $q\le-0.636995058$, the case of interest. For $Y=(1+z)^3$ one has
+\[
+ 0\le E-B_{0,q}
+ =\int [S_x-Y-(x/3)(Y-1)]\,\dd\rho(x)
+ \le \tfrac12 m_1Y((1+z)^2-1) .
+\]
+Convexity of $S_x$ gives the first inequality by its tangent at one, and concavity of the square root gives the last. With $m_1\le3\,10^{-14}$, let $\delta$ denote the final upper bound with $m_1$ so replaced and $z=2.33$. Since $B_{0,q}\ge1$, the dust distances are between the actual distances and $\sqrt{1+\delta}$ times those distances. Thus a compatible Maxwell prediction forces its dust comparator to satisfy
+\[
+ \|m-Kd_{0,q}\|_\Sigma\le\sqrt T+\tfrac{\delta}{2}(\|m\|_\Sigma+\sqrt T).
+\]
+Here the componentwise comparison uses diagonal covariance. At $q=-0.636995058$ the lower cone test for dust has positive proper prefixes. Its least norm exceeds $3.5484626700$ whereas the right side is below $3.5484626600$. This excludes every smaller $q$ as well. The rest witness in the first row supplies the other end of the Maxwell bracket. \hfill$\square$
+
+\lead{A model with specified ordinary matter and radiation}
+The upper exclusion applies immediately with $B=0.05$, $R=0.00009$, because this is a subclass of the full closure. Check that compatibility is not lost by insisting on both positive radiation and a positive dispersion. Start from the $V=0.68$ dust fit, keeping its $K$. Put $0.05$ into ordinary dust, $0.00009$ into radiation and the remaining $0.26991$ into one Maxwell population at $\tau=10^{-14}$. For $z\le2.33$ the fractional increase of $E$ above $0.68+0.32Y$ is at most
+\[
+ [Rz+3\,10^{-14}((1+z)^2-1)/2]/0.32 <0.000656 .
+\]
+The change in norm is bounded by $0.000328(\|m\|_\Sigma+\sqrt{4.705})<0.10$ by the table. Its score remains below $T$. The high-precision lower endpoints on the preceding page should not be transferred to this narrower model.
+
+\bpage{How much error would alter the verdict?}
+The error model deserves an attack at least as severe as the matter model. Three changes have distinct interpretations.
+
+\lead{1. Enlarge every reported standard error}
+Replace $\Sigma$ by $\gamma^2\Sigma$. The constant fit at $a=0$ remains the projection. Present nonacceleration first enters the compatibility region at
+\[
+ \gamma=\sqrt{56.04462256\ldots/T}\simeq2.10973 .
+\]
+This is a sensitivity calculation. The data do not themselves warrant a change in the published uncertainties.
+
+\lead{2. Change all correlations but keep the variances}
+With $A=d_{0,0}(2.33)/d_{0,0}(0.510)\simeq2.57387$, any $q_0\ge0$ predicts $t_6-A t_1\le0$. The observed contrast is $4.01636$. Whatever the correlations, its standard deviation is at most $\sqrt{v_6^{\rm obs}}+A\sqrt{v_1^{\rm obs}}\simeq0.96504$. Hence the discrepancy exceeds $4.16$ such units, greater than $\sqrt T\simeq3.54846$. The support function of any covariance ellipsoid with these marginals excludes the null, even in the singular limit when the region is defined by a matrix square root. This is not a discovery significance. Removing any single entry of the diagonal experiment gives minimum score at least $22.7375$ at $a=0$, retaining the original cut.
+
+\lead{3. Introduce a different bias at each redshift}
+Allow a free shift $|b_i|\le\delta m_i$ of the observed centre in addition to the Gaussian region, holding the original covariance fixed. At prediction $K d_i$ the optimised signed residual is
+\[
+ r_i=\sgn(m_i-Kd_i)(|m_i-Kd_i|-\delta m_i)_+ .
+\]
+The squared positive-part loss is convex and differentiable with gradient $-2w_i r_i$ in each prediction. Hence the same prefix argument proves global optimality on the order cone whenever $\sum w_i d_i r_i=0$ and the proper prefixes are nonpositive. Near the transition entries 1 and 2 shift up, 5 and 6 shift down, and 3 and 4 can be fitted exactly. Solving \eqref{prefix} on those four active entries with shifted centres and checking all six inequalities brackets the first feasible relative bias between
+\[
+ 0.02652705550\quad\text{and}\quad0.02652705551 .
+\]
+The error sets are nested. A common multiplicative scale alone is absorbed in $K$ at prediction level. A redshift-dependent discrepancy of this particular adversarial form is a different vulnerability.
+
+\bpage{A counterexample with ordinary positive energy}\label{break}
+The upper test used convexity of $E(Y)$. In a flat Friedmann solution in critical units conservation gives $p=YE'-E$, hence $p'=YE''$. A total pressure that does not decrease towards the past suffices. Cold particles with constant vacuum obey it. Can an energy condition alone replace it?
+
+Start from the admissible dust distance $D_*=d_{0,-0.52}$, so $E_*=0.68+0.32Y$. Put $\delta=0.01$ and, for $z\ge0$, define
+\begin{equation}
+ D(z)=D_*(z)-0.31\delta^2 b(z/\delta),\qquad
+ b(t)=t^2(1-t)_+^5 .
+ \label{bump}
+\end{equation}
+This $b$ is unrelated to the bin weight. The distance is $C^4$. It agrees identically with $D_*$ for $z\ge0.01$, together with the expansion rate there. At zero $D'(0)=1$ and $D''(0)=-0.48-0.62=-1.10$. Using $h=1/D'$ gives
+\[
+ q_0=-1-D''(0)=+0.10 .
+\]
+The same six predictions, the same present expansion rate, the same common ruler and the same score now describe a decelerating present.
+
+\fig{reversal.pdf}{Left, the changed deceleration history. Right, the distance correction in millionths of $c/H_0$. The entire perturbation ends by redshift $0.01$. The nearest of the six measurements is at $0.510$.}
+
+The construction targets the unobserved interval. Its purpose is to exhibit an assumption that cannot be discarded. There is no reason to infer such a rapid transition from the six observations. The next calculation checks that the example is more than a formal prescription of distances.
+
+\bpage{A field that realises the counterexample}
+On $[0,1]$,
+\[
+ b''=2(1-t)^3(1-12t+21t^2),\qquad
+ b'''=-30(1-t)^2(7t^2-6t+1).
+\]
+The endpoints and the two roots $(3\pm\sqrt2)/7$ give $-0.60<b''\le2$. On $0\le z\le0.01$ the reference second derivative is
+\[
+ D_*''=-0.48(1+z)^2/(0.68+0.32Y)^{3/2}\in[-0.49,-0.47].
+\]
+Hence $-1.11\le D''\le-0.28$, $0.988\le D'\le1$ and
+\[
+ 0.16<E'(Y)=\frac{-2D''}{3(1+z)^2(D')^3}<0.78.
+\]
+The new Hubble function is positive. Reserve $0.10Y$ for separately conserved dust. With $c=1$ denote the residual energy and pressure in present critical units by $\rho_\phi=E-0.10Y$, $p_\phi=YE'-E$. Throughout the change,
+\[
+ \rho_\phi>0.896,\qquad 0<\rho_\phi+p_\phi=Y(E'-0.10)<0.71<2\rho_\phi .
+\]
+After the change $\rho_\phi=0.68+0.22Y$, $p_\phi=-0.68$. Thus the dominant energy condition holds for each component.
+
+For a canonical scalar field let $\rho_*$ be the present critical energy density. Set
+\[
+ \frac{\dd\phi}{\dd z}=\frac{\sqrt{\rho_*(\rho_\phi+p_\phi)}}{(1+z)H(z)},\qquad
+ U_\phi(\phi(z))=\tfrac12\rho_*(\rho_\phi-p_\phi).
+\]
+Strict monotonicity defines a single-valued potential along this interval, of class at least $C^2$. Substitution gives the required kinetic and potential energies. Conservation of the residual component, divided by the nonzero field velocity, gives the homogeneous scalar equation. Thus the matter admits a canonical realisation. What matters is monotonicity of pressure towards the past. A barotropic law with nonnegative $\dd p/\dd\rho$ and increasing density would suffice. Barotropy alone does not. A canonical field can evade that pressure restriction \cite{scalar}.
+
+One can even assign the same conserved dust fraction $0.10$ to the reference history. Reconstruct its field with $\rho_\phi=0.68+0.22Y$, $p_\phi=-0.68$ at all redshifts. Match the field values at the join and choose the same derivative sign. The potentials then agree on the earlier sampled arc. They are allowed to differ on the later arc. This is no violation of uniqueness for a fixed potential and fixed initial data.
+
+\feature{\textbf{Scope.} This changes the source law. The scalar is engineered for the background. Its perturbations, growth history and observational acceptability beyond the six compressed distances have not been established. A common numerical ruler in \eqref{ruler} need not emerge from two self-consistent early-universe calculations.}
+\bpage{Arithmetic a reader can challenge}\label{num}
+\lead{Certificates for the six measurements}
+The script \textsf{sky.py} takes the printed input decimals as rationals. For a dust or cap reference \eqref{reference} it encloses each distance by composite Simpson quadrature on $N=32768$ equal subintervals. Write $t=1+z$, $S=\sqrt{1-s+st^2}$ and $B=1-b+bt^3S$, $0\le b\le1$. For $w=st^2/S^2\in[0,1]$ the ratios $t^jS^{(j)}/S$ for $j=1,\ldots,4$ are
+\[
+ w,\quad w(1-w),\quad-3w^2(1-w),\quad -3w^2(1-w)(1-5w).
+\]
+Their absolute values are bounded by $1,1/4,3/4,3$. The product rule gives bounds $4,13,27,45$ on $|B^{(j)}|/B$ for $t\ge1$. Since $B\ge1$, a bound on the absolute fourth derivative of $B^{-1/2}$ is
+\[
+ (105/16)4^4+(15/8)6\cdot4^2\cdot13
+ +(3/4)(3\cdot13^2+4\cdot4\cdot27)+45/2<5000 .
+\]
+For dust substitute $3,6,6,0$ to obtain $1300$. Add and subtract this bound times $z(z/N)^4/180$. At each node integer square roots enclose $S$ on a grid of spacing $10^{-22}$, then enclose the reciprocal square root at the correct endpoints. Positive quadrature weights preserve enclosure.
+
+The six-dimensional upper tail is $\exp(-t)(1+t+t^2/2)$ at $t=T/2$. Summing the exponential through degree 80 and bounding the remainder by the next term times $(1-t/82)^{-1}$ brackets $T$ between $12.59158724374$ and $12.59158724375$. All prefix signs and score comparisons used for the endpoint brackets use rational intervals. \textsf{tests.py} also checks the Maxwell norm comparison.
+
+\lead{Diagnostics for the synthetic pairs}
+\textsf{cold\_limit.py} and \textsf{maxwell\_pair.py} use independent quadrature in $u$ and $z$. The latter represents $\mathbb E\sqrt{1+aW}$ by a finite Taylor polynomial with error at most $|c_{m+1}|(2m+3)!!a^{m+1}$. An independent computation uses the integral representation of Tricomi's function. The Maxwell test compares degrees 17 and 23 at 108 and 152 nodes. All reported residuals here concern numerical realisations. None is used as an equality proof.
+
+\bpage{The objections that survive the proofs}
+\lead{Is the gas physically realistic?}
+The kinetic law is recognisable and its matter densities are positive. A Maxwell component obeys a precise decoupled prescription. Three independently variable temperatures, however, assume freedom in production and abundance. Structure formation, a particular relic calculation or an independent measurement of density may remove it. The construction does not fit a relic abundance to particle physics. The angular multipole hierarchy of the phase-space perturbation requires information absent from the background integral \cite[\S5.4, eqs.~(52)--(57)]{ma}.
+
+\lead{What is new enough to test independently?}
+Gravitational ambiguity of the dark components is established \cite{kunz}. The gas integral \cite{gas}, moment matching by polynomial approximation \cite[eqs.~(13)--(14)]{wu} and sparse uniqueness for positive measures \cite{tanner} all precede this paper. The proposed contributions are the sharp two-sided and one-sided counts for these nonlinear distance integrals, the separation-free stability of two functionals, the attainable joint limit \eqref{limit} and the distinction between dispersion constraints and a single mean. The shell calculation extends \cite{tan}. The new question is which parts persist for momentum distributions without a speed ceiling.
+
+There is likewise extensive work on acceleration tests. The variable $(1+z)^3$ appears in the diagnostic of Sahni, Shafieloo and Starobinsky \cite[eq.~(2.9)]{om}. Seikel and Schwarz \cite[eq.~(5)]{seikel} and Sutherland \cite[eq.~(15)]{suth} developed earlier tests. Lu, Gao and Gong \cite{lu}, Sapone and Nesseris \cite{sapone} and Herold, Addison and Riess \cite{herold} consider acoustic measurements. The narrower claim here concerns ordered \emph{transverse} distances at fixed present $q_0$ under a pressure restriction, both bounding shell histories and a directly checkable projection certificate. This is a targeted literature comparison. Historical priority is unresolved.
+
+\lead{Could the observation test be too generous or too strict?}
+Omitting the radial data and fitting a free scale weaken restrictions at a common squared-residual cut. Changing dimension also changes the simultaneous 95 per cent cut. It simultaneously assumes flatness, a Gaussian experiment at specified effective redshifts and a common ruler. The \emph{published} compression may not remain valid for a radically different source history. The systematic checks vary particular errors and cannot prove that no other error exists. The construction in \S\ref{break} defeats a model-independent reading.
+
+\feature{\textbf{A proposed falsification.} Fix a production law, solve its perturbations and predict its ruler rather than fitting $K$. Ask whether two admissible models can retain the angular and radial measurements together with a common growth history. The background proof makes no promise that they can.}
+
+\bpage{What remains when the dust settles}
+I began with two universes indistinguishable by five measurements. I end with two reasons why it would be wrong to say that a telescope must therefore be unable to settle the question.
+
+The first is a matter of size. For every positive temperature ceiling there is a pair with opposite signs. In the cold regime the two signs approach zero with a speed that can be calculated. Under a bound on every component's variance, a fifth distance changes a fourth power into a fifth. A single average cannot buy that improvement. It leaves room for a small population which carries nearly all the freedom.
+
+The second is a matter of position. The narrow region where the signs can disagree need not contain the measured distances. In the conditional six-mean experiment the permitted models disagree substantially over how strongly expansion accelerates. All accelerate today. A change in the allowed pressure history takes the same six predictions across the boundary.
+
+There is an asymmetry here. To conceal a difference one must arrange the whole distribution. To expose a difference it can suffice to examine the order of two distances. What the observer learns depends upon the regularity assumed of the world between the observations.
+
+\lead{Three questions left open}
+\noindent\textbf{Calibration.} With the absolute scale lost and fixed nonzero ordinary matter and radiation, do $2k+1$ distances still suffice? The simple zero count in \S8 then acquires additional columns.
+
+\noindent\textbf{Stability.} What is the sharp finite-error constant for two-component mixtures on specified bins? The compactness proof shows finiteness without giving an instrument design.
+
+\noindent\textbf{Dynamics.} What lower bound on the duration of a change in pressure follows from a specified potential and bounds on its first two derivatives? Such a result would put a physical scale into the counterexample.
+
+\bigskip
+\lead{Research record}
+This is a working paper for independent assessment. The article, interactive laboratory, calculation scripts, assumptions, source register and reproduction instructions are kept in the \href{\git}{Atlas Open Mathematics repository}. OpenAI Codex assisted with mathematical development, literature comparisons, adversarial tests, drafting, numerical work and figures. The internal checks do not constitute external peer review. No endorsement by the survey collaboration is implied.
+
+\clearpage
+\renewcommand{\refname}{Sources and prior work}
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength\itemsep{4.5pt}
+\bibitem{tan} Albert Tan Sin Hon. \emph{What Can Light Tell Us About the Dark Sector?} Five Spheres V, working paper 5.1, 2026. \href{https://doi.org/10.5281/zenodo.25700755}{doi:10.5281/zenodo.25700755}.
+\bibitem{gas} F. Astorga, O. Sarbach and T. Zannias. The evolution of a spatially homogeneous and isotropic universe filled with a collisionless gas. \arx{1405.2173}.
+\bibitem{hogg} D. W. Hogg. Distance measures in cosmology. \arx{astro-ph/9905116}.
+\bibitem{ap} C. Armendariz-Picon and J. T. Neelakanta. How cold is cold dark matter? \arx{1309.6971}.
+\bibitem{boy} D. Boyanovsky. Free streaming in mixed dark matter. \arx{0711.0470}.
+\bibitem{tanner} A. Eftekhari, J. Tanner, A. Thompson, B. Toader and H. Tyagi. Sparse non-negative super-resolution, simplified and stabilised. \arx{1804.01490}.
+\bibitem{desi} DESI Collaboration. DESI DR2 results II. Measurements of baryon acoustic oscillations and cosmological constraints. \href{https://arxiv.org/html/2503.14738v3}{arXiv:2503.14738v3}, Table 4, \S X and Appendix B.
+\bibitem{release} CobayaSampler. \href{\dataurl}{\textsf{bao\_data}, DESI DR2 Gaussian files}, revision \textsf{bb0c1c9009dc76d1391300e169e8df38fd1096db}. The mean and covariance files have prefix \textsf{desi\_gaussian\_bao\_ALL\_GCcomb\_}.
+\bibitem{iso} A. Guntuboyina and B. Sen. Nonparametric shape-restricted regression. \arx{1709.05707}.
+\bibitem{scalar} E. V. Linder and R. J. Scherrer. Aetherizing Lambda. Barotropic fluids as dark energy. \arx{0811.2797}.
+\bibitem{ma} C.-P. Ma and E. Bertschinger. Cosmological perturbation theory in the synchronous and conformal Newtonian gauges. \arx{astro-ph/9506072}.
+\bibitem{kunz} M. Kunz. The dark degeneracy. On the number and nature of dark components. \arx{astro-ph/0702615}.
+\bibitem{wu} Y. Wu and P. Yang. Chebyshev polynomials, moment matching, and optimal estimation of the unseen. \arx{1504.01227}.
+\bibitem{om} V. Sahni, A. Shafieloo and A. A. Starobinsky. Two new diagnostics of dark energy. \arx{0807.3548}.
+\bibitem{seikel} M. Seikel and D. J. Schwarz. Model- and calibration-independent test of cosmic acceleration. \arx{0810.4484}.
+\bibitem{suth} W. Sutherland. A cosmic speed-trap. A gravity-independent test of cosmic acceleration using baryon acoustic oscillations. \arx{1105.3838}.
+\bibitem{lu} X. Lu, S. Gao and Y. Gong. Cosmic acceleration and the Hubble tension from baryon acoustic oscillation data. \arx{2409.13399v3}.
+\bibitem{sapone} D. Sapone and S. Nesseris. A calibration-free null test from anisotropic BAO. \arx{2603.18986}.
+\bibitem{herold} L. Herold, G. E. Addison and A. G. Riess. Model-independent and reconstruction-free evidence for cosmic acceleration from DESI baryon acoustic oscillations. \arx{2610.40785}. \href{https://papers.cool/arxiv/2610.40785}{Abstract comparison only}.
+\end{thebibliography}
+\endgroup
+\end{document}

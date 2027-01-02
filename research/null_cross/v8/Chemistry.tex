@@ -1,0 +1,72 @@
+\bpage{Let hydrogen keep its own time}\label{chem}
+The electron fraction $X$ and matter temperature $M$ now evolve separately in each model. Write $\mathsf H=H_0H$ in inverse seconds, $n=n_0t^3$, $T_\gamma=T_0t$. Use pure hydrogen, a blackbody bath, a case B rate and a three-level atom with escape by expansion. Energies $E_i$ below denote positive binding energies divided by Boltzmann's constant. With $h_{\rm P}$ Planck's constant and $m_r$ the electron-proton reduced mass, put
+\begin{align*}
+ P(T)&=(2\pi m_r k_{\rm B}T/h_{\rm P}^2)^{3/2},\quad
+ \beta_B^*=\alpha(T_\gamma)P(T_\gamma)e^{-E_2/T_\gamma},\\
+ N_c&=n\alpha(M) X^2-\beta_B^* e^{-(E_1-E_2)/T_\gamma}(1-X),\\
+ A&=\lambda_\alpha^3n(1-X)\Lambda/(8\pi),\qquad
+ B_c=A+\lambda_\alpha^3n(1-X)\beta_B^*/(8\pi),\\
+ \Gamma&=\frac{8\sigma_T a_{\rm rad}T_\gamma^4}{3m_ec}\frac{X}{1+X} .
+\end{align*}
+Use $t$ as the independent variable. The system is
+\begin{equation}
+ \boxed{\quad tX'=G=N_c\frac{\mathsf H+A}{\mathsf H(\mathsf H+B_c)},\qquad
+ tM'=2M+\frac{\Gamma}{\mathsf H}(M-T_\gamma).\quad}\label{chemistry}
+\end{equation}
+Here $\beta_B^*$ is four times $\beta_B$ of \cite[eqs.~(1)--(5), (10)--(12)]{hyrec}. The factor four accounts for the excited shell. The positive sign in the first equation is due to decreasing redshift with time. We use the simple model reviewed there. The multilevel radiative transfer in that paper is considerably more complete.
+
+With $u=T/(10^4{\rm K})$ take
+\[
+ \alpha(T)=10^{-19}\frac{4.309\,u^{-0.6166}}{1+0.6703\,u^{0.5300}}
+ \ {\rm m^3\,s^{-1}},
+\]
+setting the empirical multiplier to unity \cite[eq.~(3) and following parameters]{seager}. Start at $t_i=3001$ with $M=T_\gamma$ and $N_c=0$ (Saha balance). For $t>t_i$ set $X=1$ in the scattering rate. The tiny jump is at a fixed epoch. The continuation to low temperature is part of the stipulated model. Helium, late reionisation, atomic energy feedback on the background and baryon thermal pressure in the perturbations are omitted.
+
+\bpage{An acoustic ruler with a moving lower limit}
+Take $T_0=2.7255$ K, $H_0=70$ kilometres per second per megaparsec, $\Omega_b=.049$, $R=.00009$ and $B=.05$. In mass units let $\rho_*=3H_0^2/(8\pi G_{\rm N})$, $n_0=\Omega_b\rho_*/m_p$ and $\Omega_\gamma=a_{\rm rad}T_0^4/(\rho_* c^2)$. Use $k_{\rm B}E_1=13.598$ electron volts, $E_2=E_1/4$, $\lambda_\alpha=h_{\rm P}c/[k_{\rm B}(E_1-E_2)]$ and $\Lambda=8.22458$ per second. These are illustrative inputs. Define
+\[
+ L_b=3\Omega_b/(4\Omega_\gamma),\qquad
+ \kappa=c\sigma_T n_0/H_0,\qquad K=\kappa t^2 X.
+\]
+The baryon drag depth and the dimensionless integral sound horizon are \cite[eqs.~(2)--(5)]{bao}
+\begin{equation}
+ 1=\int_1^{1+d}\frac{\kappa t^3 X}{L_b H}\,\dd t,\qquad
+ r=\int_{1+d}^{\infty}\frac{\dd t}{H\sqrt{3(1+L_b/t)}} .\label{ruler}
+\end{equation}
+The first integrand is $K/(R_b H)$, $R_b=L_b/t$. Each solution supplies its own $X,H,d$ and $r$. Multiplying $r$ by $c/H_0$ restores length. A processed galaxy correlation peak is a different observable.
+
+\lead{Existence and simplicity}
+In forward time $0<X<1$ is invariant by the inward signs at zero and one. Comparing the heat equation with the radiation and freely cooling solutions gives
+$T_0t^2/t_i\le M\le T_0t$. These bounds keep the evolution in a regular compact region. For $2000\le t\le t_i$ the ratio of the ionising coefficient to $n\alpha(M)$ is at least
+\[
+ \frac{P(2000T_0)e^{-E_1/(2000T_0)}\alpha(t_iT_0)}
+ {n_0t_i^3\alpha(2000^2T_0/t_i)}>10^4 .
+\]
+Thus $X>.9$ there by the inward derivative at $.9$. Since $1\le H\le t^2$ from \eqref{fried}, the depth by $t_i$ exceeds $.9\kappa(t_i^2-2000^2)/(2L_b)>7$. It increases strictly. Its unique unit crossing is interior with nonzero derivative. The rates are real analytic along the solution below $t_i$. Consequently the root varies analytically with the profile.
+
+\bpage{The electron fraction as an inverse experiment}\label{inversechem}
+\begin{theorem}[One chemical history]\label{chemrigid}
+Equality of $X$ on a set accumulating inside $(1,t_i)$ determines the whole expansion in \eqref{fried}. Even the three numbers $X(1),X'(1),X''(1)$ alone determine $q_0$.
+\end{theorem}
+\begin{proof}
+For the history argument use analyticity to extend equality to release from below. If the two analytic $\mathsf H$ differ, let the first order of the difference at $t_i$ be $m\ge0$. Subtract the temperature equations. The forcing difference contains $(M-T_\gamma)\Delta(1/\mathsf H)$ and vanishes to order at least $m+1$. Thus $\Delta M=O((t-t_i)^{m+2})$.
+
+At release $X'=0$, $t_iM'=2M$. With $s(T)=\dd\log\alpha/\dd\log T$, the normalised derivative $tN_c'/(n\alpha(M)X^2)$ there equals $3/2+s(T_\gamma)-E_1/T_\gamma<0$. Hence $N_c$ has a simple zero. But
+\[
+ \partial_{\mathsf H}\frac{\mathsf H+A}{\mathsf H(\mathsf H+B_c)}
+ =-\frac{\mathsf H^2+2A\mathsf H+AB_c}{\mathsf H^2(\mathsf H+B_c)^2}<0 .
+\]
+The difference in the right hand side for $X$ has a nonzero term of order $m+1$. The temperature difference cannot cancel it. This contradicts identical $X$. Continue $H$ analytically on $a>0$.
+
+For the endpoint claim we need $N_c>0$ down to $t=1$. Until any first return to zero, $\gamma=\Gamma/\mathsf H$ increases with $t$ because $X'\ge0$ and $tH'/H\le2$ by \eqref{fried}. Then $y=M/T_\gamma$ satisfies $ty'=(1+\gamma)y-\gamma$. Starting at one and integrating towards smaller $t$, it stays strictly above the decreasing barrier $\gamma/(1+\gamma)$. Hence $1<tM'/M\le2$. At a first return the normalised derivative would be
+\[
+ 3/2+s(M)tM'/M-s(T_\gamma)-E_1/T_\gamma<0 ,
+\]
+since $-1.1466\le s\le-.6166$ and $E_1/(T_0t_i)>19$. That sign contradicts positivity immediately to the right of a return.
+
+At $t=1$, $\mathsf H=H_0$ is known. The strictly decreasing $\alpha(M)$ and $X>0$ make $G=X'$ invertible in $M$. Find $M'$ by \eqref{chemistry}. Now $G_{\mathsf H}<0$, so
+\[
+ q_0=\frac{X'+X''-G_t-G_X X'-G_M M'}{H_0G_{\mathsf H}}-1 .
+\]
+This last formula belongs to the unreionised model only.
+\end{proof}
