@@ -1,0 +1,6 @@
+Singleton rows, columns 1096 741
+Trapped rows, actual neighbours, rank ceiling 1212 805 1780
+All positive, binary rank 1714
+Matching, trapped, neighbours 1758 1140 711
+Power, modular rank 0 1746
+Power, modular rank 1 1758
