@@ -1,0 +1,6 @@
+Leading 242 by 242 minor has determinant 1.
+Singular values strictly below 0.01951105: 1
+Singular values strictly below 0.01951107: 3
+Singular values strictly below 1.9641759: 241
+Singular values strictly below 1.9641761: 243
+Exactly one zero, rank 242 over the reals.

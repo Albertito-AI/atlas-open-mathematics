@@ -1,5 +1,9 @@
 # Tan Rank Lab
 
+[**Seventeen terms for 242 directions**](dec15/) · [Working paper](dec15/Paper.md) · [Five-dimensional explorer](https://alberttansinhon.com/tan-rank-lab/results/) · [Applications](https://alberttansinhon.com/tan-rank-lab/physics/)
+
+Three 17-term supports reach rank 242. The proposed lower bound is open for external review. General formula and priority unresolved.
+
 **Albert Tan Sin Hon · Project director and publisher** · [ORCID](https://orcid.org/0009-0001-8996-7933) · [Cite](CITATION.cff) · [Rights](RIGHTS.md)
 
 [Interactive lab](https://alberttansinhon.com/tan-rank-lab/) · [Field manual](manual.md) · [21-term certificate](signed.md) · [Five-tile proof](five.md) · [Prior work](PRIOR_WORK.md) · [Agent instructions](start.json) · [Submit a review](REVIEW.md)

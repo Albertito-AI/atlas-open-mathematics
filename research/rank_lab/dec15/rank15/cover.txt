@@ -1,0 +1,4 @@
+Four-sets 1663740, representatives 144
+Missing 0: AC options 3189, ABC cases 9668, minimum row loss 13
+Missing 1: AC options 25001, ABC cases 9824, minimum row loss 12
+No 5+5+4 support has row loss below two.

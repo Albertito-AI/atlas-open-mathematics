@@ -1,0 +1,84 @@
+{
+  "trials_per_design": 256,
+  "fractional_weight_range": [
+    -0.01,
+    0.01
+  ],
+  "zero_tolerance": 1e-10,
+  "target_Frobenius_norm_squared": 242,
+  "signed21": {
+    "tiles": 21,
+    "nonzero_pairs": 336,
+    "nominal_rank": 242,
+    "number_of_components": 3,
+    "largest_component_size": 239,
+    "isolated_pairs": 2,
+    "first_isolated_pair": [
+      8,
+      129
+    ],
+    "first_isolated_J_rc": -0.6000992,
+    "lowest_omega": 0.0037877753,
+    "highest_omega": 2.0278055,
+    "longest_period_in_reference_cycles": 264.00722,
+    "slow_pairs_below_0.01": 1,
+    "seed": 20261236,
+    "gap_min_median_max": [
+      0.0033028363,
+      0.0038131578,
+      0.0043407778
+    ],
+    "largest_observed_relative_gap_change": 0.14599665,
+    "runs_with_extra_zero_pair_at_tolerance": 0
+  },
+  "positive18": {
+    "tiles": 18,
+    "nonzero_pairs": 288,
+    "nominal_rank": 242,
+    "number_of_components": 14,
+    "largest_component_size": 217,
+    "isolated_pairs": 13,
+    "first_isolated_pair": [
+      15,
+      137
+    ],
+    "first_isolated_J_rc": 0.64818122,
+    "lowest_omega": 0.0005137301,
+    "highest_omega": 2.0099032,
+    "longest_period_in_reference_cycles": 1946.5474,
+    "slow_pairs_below_0.01": 1,
+    "seed": 20261233,
+    "gap_min_median_max": [
+      1.1185201e-05,
+      0.0005096848,
+      0.0010796725
+    ],
+    "largest_observed_relative_gap_change": 1.1016338,
+    "runs_with_extra_zero_pair_at_tolerance": 0
+  },
+  "positive17": {
+    "tiles": 17,
+    "nonzero_pairs": 272,
+    "nominal_rank": 242,
+    "number_of_components": 8,
+    "largest_component_size": 225,
+    "isolated_pairs": 5,
+    "first_isolated_pair": [
+      36,
+      85
+    ],
+    "first_isolated_J_rc": 0.66697297,
+    "lowest_omega": 0.01951106,
+    "highest_omega": 1.964176,
+    "longest_period_in_reference_cycles": 51.252982,
+    "slow_pairs_below_0.01": 0,
+    "seed": 20261232,
+    "gap_min_median_max": [
+      0.018577285,
+      0.019512348,
+      0.020492063
+    ],
+    "largest_observed_relative_gap_change": 0.050279357,
+    "runs_with_extra_zero_pair_at_tolerance": 0
+  }
+}

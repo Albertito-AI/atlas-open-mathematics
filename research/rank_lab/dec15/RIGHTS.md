@@ -1,0 +1,7 @@
+# Tan Rank Lab rights and credit
+
+© 2026 Albert Tan Sin Hon. All rights reserved to the extent protected. This notice applies to the new Tan Rank Lab material in research/rank_lab and research/receipts, the two companion files research/olympiad/labs/rank.md and check_rank.py, and the new field manual. It is an express exception to the default repository licences for this material. Any pre-existing component retains its original terms, including material from earlier public work by other contributors. This notice does not restrict existing rights, legal exceptions, platform rights or licences already granted.
+
+Anyone may read, cite, run and check these files for research, teach the underlying ideas using their own materials, publish their own calculations and corrections, and link to this edition. For other copying, distribution or adaptation of protected material, [contact Albert Tan Sin Hon](https://alberttansinhon.com/). The separate Atlas Quant software retains its MIT licence. Other contributors keep their own rights and credit.
+
+Albert Tan Sin Hon directs and publishes this programme. OpenAI Codex assisted with design, constructions, experiments, software, checking and exposition. The name identifies the programme. The record does not assert exclusive rights in facts, mathematical relationships or methods, sole human authorship of AI output, or priority over any earlier work. Cite the exact version used.

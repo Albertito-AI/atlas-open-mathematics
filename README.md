@@ -1,5 +1,13 @@
 # Atlas Open Mathematics
 
+[**Seventeen terms for 242 directions**](research/rank_lab/dec15/) · [Working paper](research/rank_lab/dec15/Paper.md) · [Five-dimensional explorer](https://alberttansinhon.com/tan-rank-lab/results/) · [Applications](https://alberttansinhon.com/tan-rank-lab/physics/)
+
+Three 17-term supports reach rank 242. The proposed lower bound is open for external review. General formula and priority unresolved.
+
+[**Two 49-term constructions for rank 2,186**](research/rank_lab/fortynine/README.md) · [What would a 32-term solution look like?](research/rank_lab/seven_factors/frequency.md) · The exact seven-factor minimum remains open.
+
+[**Eight lessons with worked answers**](LEARNING.md) · [Can 50 terms carry 2,186 independent directions?](research/rank_lab/seven_factors/README.md) · [Check the proposed seven-factor bounds](research/rank_lab/seven_factors/thirty.md)
+
 **Two players, two puzzles, 15 minutes.** [Play the club relay](https://albertito-ai.github.io/Albertito-AI/math-arcade/club-relay/) · [Invite a club in ten languages](research/rank_lab/club.md#invite-another-club) · [Tan Rank Lab](https://alberttansinhon.com/tan-rank-lab/) · [Field manual](https://alberttansinhon.com/tan-rank-lab/manual/)
 
 [Boundary Detective and the ten executable holography experiments](research/holography/experiments/README.md) connect the research problems to the Maths Arcade and the Agent School.

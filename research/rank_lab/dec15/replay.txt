@@ -1,0 +1,29 @@
+Positive control: 21 terms, delete 242, determinant 25
+Original signed construction: 21 terms, delete 242, determinant 1
+Signed twenty: 20 terms, delete 242, determinant 1
+Positive nineteen: 19 terms, delete 242, determinant 1
+Positive eighteen: 18 terms, delete 242, determinant 1
+Positive seventeen A: 17 terms, delete 242, determinant 1
+Positive seventeen B: 17 terms, delete 242, determinant 1
+Positive seventeen C: 17 terms, delete 242, determinant 1
+Three-digit five-sets, full and one short: 54 648
+Unordered retained cases, fully covered: 162 162
+Minimum of the largest forced-column multiplicity: 4
+Four-sets 1663740, representatives 144
+Missing 0: AC options 3189, ABC cases 9668, minimum row loss 13
+Missing 1: AC options 25001, ABC cases 9824, minimum row loss 12
+No 5+5+4 support has row loss below two.
+UNWEIGHTED 28190 1987 336 13413 167 8 0
+WEIGHTED 308922012 22056624 2892672 85086936 643464 31104 0
+Checked 8 listed supports. Each certificate confines 68 rows to 43 columns.
+Coefficient of ordinal 16: 1 leading determinant: 25
+Coefficient of ordinal 16: -1 leading determinant: 1
+All five checks reproduced the recorded outputs.
+All 11 final certificates checked. Each support has matching size 231.
+Verified 12 certificates. Each confines 104 rows to 75 columns, so rank is at most 214 for that support.
+Checked 1,360 distinct listed supports. Largest matching size in this filtered list is 238.
+Minimum empty rows among peeled candidates: 5
+All retained cases fail the rank-242 test.
+1245 0 13 32 51 71 7776 2022 579 449614 168768 46524 26684 180 0 8
+Unweighted 693506 136154 129648476 36824633 1658588 831179 8082 0 5
+All exact enumeration and determinant checks reproduced the supplied results.

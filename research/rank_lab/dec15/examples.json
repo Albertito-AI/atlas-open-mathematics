@@ -1,0 +1,10 @@
+[
+  {"name": "Positive control", "terms": [0, 3, 16, 47, 49, 55, 80, 114, 119, 129, 147, 151, 154, 155, 166, 182, 184, 204, 205, 224, 228], "negative": [], "expected": 25},
+  {"name": "Original signed construction", "terms": [0, 3, 16, 47, 49, 55, 80, 114, 119, 129, 147, 151, 154, 155, 166, 182, 184, 204, 205, 224, 228], "negative": [16], "expected": 1},
+  {"name": "Signed twenty", "terms": [0, 16, 21, 30, 49, 53, 68, 69, 96, 100, 112, 137, 160, 164, 185, 195, 203, 209, 225, 232], "negative": [68], "expected": 1},
+  {"name": "Positive nineteen", "terms": [0, 32, 37, 67, 78, 87, 93, 97, 108, 134, 139, 155, 170, 174, 188, 200, 204, 211, 235], "negative": [], "expected": 1},
+  {"name": "Positive eighteen", "terms": [0, 14, 16, 31, 46, 77, 92, 100, 113, 142, 152, 159, 165, 192, 205, 213, 225, 236], "negative": [], "expected": 1},
+  {"name": "Positive seventeen A", "terms": [0, 16, 39, 47, 52, 64, 90, 109, 113, 150, 158, 160, 166, 182, 186, 211, 224], "negative": [], "expected": 1},
+  {"name": "Positive seventeen B", "terms": [0, 40, 58, 65, 69, 91, 93, 101, 111, 115, 161, 187, 199, 204, 212, 224, 235], "negative": [], "expected": 1},
+  {"name": "Positive seventeen C", "terms": [0, 11, 33, 44, 46, 93, 112, 143, 144, 158, 160, 170, 178, 180, 203, 220, 237], "negative": [], "expected": 1}
+]

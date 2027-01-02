@@ -1,0 +1,8 @@
+Positive control: 21 terms, delete 242, determinant 25
+Original signed construction: 21 terms, delete 242, determinant 1
+Signed twenty: 20 terms, delete 242, determinant 1
+Positive nineteen: 19 terms, delete 242, determinant 1
+Positive eighteen: 18 terms, delete 242, determinant 1
+Positive seventeen A: 17 terms, delete 242, determinant 1
+Positive seventeen B: 17 terms, delete 242, determinant 1
+Positive seventeen C: 17 terms, delete 242, determinant 1

@@ -1,0 +1,6 @@
+Smallest group size 2. Labelled sets 3240, representatives 4, AC covered 8903, unique forced columns 992
+ABC covered 580914, distinct forced columns 0, unresolved 0
+Smallest group size 3. Labelled sets 85320, representatives 20, AC covered 4177, unique forced columns 714
+ABC covered 5246493, distinct forced columns 2, minimum loss after pivots 23, unresolved 0
+Smallest group size 4. Labelled sets 1663740, representatives 144, AC covered 3189, unique forced columns 500
+ABC covered 25336064, distinct forced columns 1358, minimum loss after pivots 5, unresolved 0

@@ -1,0 +1,5 @@
+Rows lost on single deletion, minimum and maximum 4 13
+Remove 1 and 21, empty row labels 1087 1104 1198 1200 1333 1335 1425 2066 2068 2073 2081 2144 2148 2183
+Blocked coordinates, zero-based 4 5 6
+Pairs 1176
+Number of blocked coordinates and count [(1, 3), (2, 45), (3, 213), (4, 278), (5, 326), (6, 242), (7, 69)]

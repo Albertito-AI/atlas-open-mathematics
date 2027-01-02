@@ -1,0 +1,3 @@
+Original signed construction: entropy 7.21977654 bits, maximum at rank 242 7.91886324
+Positive eighteen: entropy 7.27669477 bits, maximum at rank 242 7.91886324
+Positive seventeen A: entropy 7.26426594 bits, maximum at rank 242 7.91886324
